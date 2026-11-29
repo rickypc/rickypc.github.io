@@ -97,9 +97,9 @@ export const faqItems: FaqItems[] = [
     answer: oneLine(`Four things in one person: engineering leadership, full-stack delivery,
       smart-creative product thinking, and a forward-looking Innovator's eye. The same person who
       owns the architecture also ships the code and runs the AI-native, spec-driven development loop
-      with the team. I'd rather ship the boring choice that's still running five years from now than
-      the fashionable one that needs replacing next quarter - an instinct that pays off concretely
-      across the Portfolio and Resume pages.`),
+      with the team. I pick the technology that's still running in five years over the fashionable
+      one that needs replacing next quarter - a habit that pays off concretely across the Portfolio
+      and Resume pages.`),
     question: 'What makes Ricky different from a million other senior engineers?',
   },
   {
@@ -362,8 +362,8 @@ export const hats = [
             <Link href="/stories" title="forward-looking mindset">
               forward-looking mindset
             </Link>
-            grounded in practical experience, so teams adopt new technology thoughtfully instead of
-            reactively and stay ahead of change while keeping reliability and trust.
+            grounded in decades of hands-on experience, so teams adopt new technology thoughtfully
+            instead of reactively and stay ahead of change while keeping reliability and trust.
           </p>
         </>
       ),
@@ -441,9 +441,9 @@ export const intro: IntroProps = {
 };
 
 export const layout: LayoutProps = {
-  description: oneLine(`Ricky Huang: engineering leader and full stack architect -
-    ${humanizeYears(total, 'over')} of durable cloud-native platforms and mission-critical proof.
-    See systems, say hello.`),
+  description: oneLine(`Ricky Huang - engineering leader and full stack architect with
+    ${humanizeYears(total, 'over')} of durable cloud-native platforms, one running at a 50 ms p99.
+    Reach out anytime.`),
   faq: { items: faqItems, slug: '' },
   keywords: [
     'engineering leader',

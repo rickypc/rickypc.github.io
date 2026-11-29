@@ -53,7 +53,7 @@ describe('data.timeline.intro', () => {
 
 describe('data.timeline.layout', () => {
   test('description', () => {
-    expect(layout.description).toMatch(/^Ricky Huang's career timeline: 30\+ years/);
+    expect(layout.description).toMatch(/^Thirty-plus years in date order/);
   });
 
   test('title', () => {

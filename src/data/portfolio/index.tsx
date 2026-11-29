@@ -714,8 +714,8 @@ export const faqItems: FaqItems[] = [
       ticketing (Yahoo! Tickets, RazorGator with FOX Sports, Tickets.com, MSN partners), media
       (GigaOm with millions of monthly visitors), retail (Rainbow Guitars, AnchorBlue, S&M Bikes,
       WheelBuilder, Fortini Home), logistics (Exhibit Transport), and engineering (Pacifica
-      Services). Together they are the core body of work where the rising action on the Timeline
-      proved itself under real load.`),
+      Services). Together they are the core body of work: every one of them proved itself under
+      real load.`),
     question: 'What breadth of systems has Ricky actually shipped?',
   },
   {
@@ -838,8 +838,8 @@ export const intro: IntroProps = {
 export const schema: SchemaType = 'CollectionPage';
 
 export const layout: LayoutProps = {
-  description: oneLine(`Ricky Huang's software engineering portfolio: 15 systems shipped, from
-    billion-email scale to a mission-critical Experian service. See proof, then say hello.`),
+  description: oneLine(`Fifteen shipped production systems, from a billion emails a day at
+    CheetahMail to a mission-critical Experian service at 50 ms p99. Every entry links to proof.`),
   faq: { items: faqItems, slug: 'portfolio' },
   keywords: [
     'software engineering portfolio',

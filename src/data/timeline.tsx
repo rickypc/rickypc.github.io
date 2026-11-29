@@ -42,7 +42,7 @@ export const faqItems: FaqItems[] = [
       Automation Engineer, and Senior / Principal-level Software Engineer. The recognition kept
       coming: the Platinum Aspire Award (top 1% performance) and roughly 20 EMF Hero and Spot
       Awards. Long tenure is the point - the same hands keep maintaining the architecture, so the
-      choices I ship stay dependable and still run five years later.`),
+      choices I ship stay dependable years after shipping.`),
     question: 'How long has Ricky been at Experian, and in what roles?',
   },
   {
@@ -71,9 +71,9 @@ export const faqItems: FaqItems[] = [
     question: 'What did Ricky build before Experian Consumer Services?',
   },
   {
-    answer: oneLine(`No gaps. I joined Experian Consumer Services in 2013 and have been promoted and
-      wearing multiple hats across roles there ever since. The earlier Experian CheetahMail tenure
-      fed directly into that move. My real-time GPS work at AirIQ taught the telemetry and
+    answer: oneLine(`No gaps. I joined Experian Consumer Services in 2013, have been promoted twice,
+      and have worn multiple hats across roles there ever since. The earlier Experian CheetahMail
+      tenure fed directly into that move. My real-time GPS work at AirIQ taught the telemetry and
       high-frequency data patterns I now apply to high-volume pipelines. The record is continuous;
       the role and scope keep growing.`),
     question: 'Are there any unexplained gaps in the timeline?',
@@ -126,8 +126,8 @@ export const intro: IntroProps = {
 export const schema: SchemaType = 'ProfilePage';
 
 export const layout: LayoutProps = {
-  description: oneLine(`Ricky Huang's career timeline: 30+ years from architecture roots to today's
-    cloud platforms, every role and award in order. Trace the years, then say hello.`),
+  description: oneLine(`Thirty-plus years in date order: architecture roots to current cloud
+    platforms, every role and award verifiable at its own entry. Trace the arc, then check it.`),
   faq: { items: faqItems, slug: 'timeline' },
   keywords: [
     'career timeline',

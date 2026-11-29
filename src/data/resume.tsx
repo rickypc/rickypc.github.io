@@ -641,20 +641,20 @@ export const experiences = {
 export const faqItems: FaqItems[] = [
   {
     answer: oneLine(`Principal Engineer in practice, running AI-native, spec-driven development
-      loops. The depth: specialist-level, cloud-native, event-driven backends
-      (AWS Kinesis/EventBridge/SQS/SNS, Go/Python/C#). The breadth: React, databases
+      loops. The depth: specialist-level, cloud-native, event-driven backends (AWS
+      Kinesis/EventBridge/SQS/SNS, Go/Python/C#). The breadth: React, databases
       (DynamoDB/MySQL/Oracle/SQL Server), observability (Datadog), and AI tooling (Bedrock, agentic
       loops, SDD). One person owns the system end-to-end, from architecture to on-call.`),
     question: "What is Ricky's technical architecture footprint?",
   },
   {
-    answer: oneLine(`I own and maintain mission-critical, mission-critical enterprise systems, and
-      the production metrics are rigorous. Throughput: 50K requests per minute average, surging over
-      1M per minute. Speed: 50 ms latency at p99. Scale: 300K-400K records processed per minute.
-      Stability: zero production defects for over 5 consecutive years. Earlier at Experian
-      CheetahMail, I engineered infrastructure sustaining 1 billion emails per day with minimal
-      error rates. I also rescue unstable systems: I inherited an essential service crashing every
-      2-4 hours and stabilized it to month-long continuous uptime within 30 days.`),
+    answer: oneLine(`I own and maintain mission-critical enterprise systems, and the production
+      metrics are rigorous. Throughput: 50K requests per minute average, surging over 1M per minute.
+      Speed: 50 ms latency at p99. Scale: 300K-400K records processed per minute. Stability: zero
+      production defects for over 5 consecutive years. Earlier at Experian CheetahMail, I engineered
+      infrastructure sustaining 1 billion emails per day with minimal error rates. I also rescue
+      unstable systems: I inherited an essential service crashing every 2-4 hours and stabilized it
+      to month-long continuous uptime within 30 days.`),
     question: "What are Ricky's core production metrics and system reliability records?",
   },
   {
@@ -755,11 +755,11 @@ export const faqItems: FaqItems[] = [
     question: 'Why would Ricky leave his current role?',
   },
   {
-    answer: oneLine(`Listen first, ship second. I would start by learning the existing architecture,
-      observability, and team rituals, then find the highest-leverage bottleneck (latency,
-      throughput, or reliability) and deliver a measurable fix within the first month. The second
-      month scales that pattern; the third month drives team-wide adoption. Day one is for the
-      biggest pain point; the wider re-architecture follows the evidence.`),
+    answer: oneLine(`Learn the system, then fix what hurts. I would start by learning the existing
+      architecture, observability, and team rituals, then find the highest-leverage bottleneck
+      (latency, throughput, or reliability) and deliver a measurable fix within the first month. The
+      second month scales that pattern; the third month drives team-wide adoption. Day one is for
+      the biggest pain point; the wider re-architecture follows the evidence.`),
     question: 'What would Ricky focus on in his first 90 days at a new company?',
   },
 ];
@@ -810,8 +810,8 @@ export const header = ({ siteConfig }: HeaderProps) => {
 export const schema: SchemaType = 'ProfilePage';
 
 export const layout: LayoutProps = {
-  description: oneLine(`Ricky Huang's principal engineer resume: 30+ years of shipped systems, from
-    billion-email scale to today's AWS platforms. Scan the record, then say hello.`),
+  description: oneLine(`Ricky Huang's principal engineer resume: 30+ years, billion-email scale,
+    today's AWS platforms, one mission-critical service at a 50 ms p99. Scan the record.`),
   faq: { items: faqItems, slug: 'resume' },
   keywords: [
     'principal engineer resume',

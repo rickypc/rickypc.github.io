@@ -138,8 +138,8 @@ export const intro: IntroProps = {
 export const schema: SchemaType = 'Review';
 
 export const layout: LayoutProps = {
-  description: oneLine(`Ricky Huang's developer testimonials: four peers in their own words - clean
-    code, rescue work, depth across stacks. Read the quotes, then say hello.`),
+  description: oneLine(`Four peers describe working with Ricky Huang: clean code, rescue work, and
+    depth across stacks. Their words, tied to the projects you can check for yourself.`),
   faq: { items: faqItems, slug: 'stories' },
   keywords: [
     'developer testimonials',

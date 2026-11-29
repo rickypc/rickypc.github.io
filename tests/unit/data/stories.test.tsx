@@ -48,7 +48,7 @@ describe('data.stories.intro', () => {
 
 describe('data.stories.layout', () => {
   test('description', () => {
-    expect(layout.description).toMatch(/^Ricky Huang's developer testimonials/);
+    expect(layout.description).toMatch(/^Four peers describe working with Ricky Huang/);
   });
 
   test('title', () => {

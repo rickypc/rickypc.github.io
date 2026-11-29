@@ -45,8 +45,8 @@ export const faqItems: FaqItems[] = [
   {
     answer: oneLine(`A Transformer on the people axis - high influence and high adaptability - and a
       Transactor on the task axis - thoughtful analysis combined with the driven pursuit of goals.
-      Influence was earned the slow way: by listening first. Adaptability was earned by shipping the
-      boring choice that still runs years later. The dual position is a working stance, and the
+      Influence was earned the slow way: by listening first. Adaptability was earned by shipping
+      systems that are still running years later. The dual position is a working stance, and the
       graphs on this page show exactly where it sits.`),
     question: 'How does Ricky actually work, in measurable terms?',
   },
@@ -110,12 +110,12 @@ export const headline = 'Leadership with People Skills - and Results You Can Che
 export const intro: IntroProps = {
   description: (
     <>
-      You need a leader whose people skills show up in the numbers, and most profiles can&#39;t
-      prove either half. This page can. The two graphs below plot where I actually land on a people
-      axis and a task axis: a Transformer on people, a Transactor on tasks. That position is an
-      operating philosophy built in four places - the structural discipline from architecture, the
-      telemetry rigor from AirIQ, the planet-scale ceiling from CheetahMail, and the durability bar
-      from the mission-critical Experian service. Check the systems behind it on the
+      You need a leader whose people skills show up in the numbers. The two graphs below make that
+      case, plotting where I actually land on a people axis and a task axis: a Transformer on
+      people, a Transactor on tasks. That position is an operating philosophy built in four places -
+      the structural discipline from architecture, the telemetry rigor from AirIQ, the planet-scale
+      ceiling from CheetahMail, and the durability bar from the mission-critical Experian service.
+      Check the systems behind it on the
       <Link href="/portfolio" title="Portfolio">
         Portfolio
       </Link>
@@ -133,8 +133,8 @@ export const intro: IntroProps = {
 export const schema: SchemaType = 'ProfilePage';
 
 export const layout: LayoutProps = {
-  description: oneLine(`Ricky Huang's leadership profile: a Transformer on people, a Transactor on
-    tasks - two measured graphs, real evidence. Check the proof, then say hello.`),
+  description: oneLine(`Leadership that shows up in measurable quadrants: a Transformer on people,
+    a Transactor on tasks. Check the graphs against what runs behind them, then decide.`),
   faq: { items: faqItems, slug: 'about' },
   keywords: [
     'leadership',

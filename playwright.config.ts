@@ -47,8 +47,7 @@ export default defineConfig({
       testMatch: /.*webmcp\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
-        // biome-ignore lint/security/noSecrets: the WebMCP feature flag strings trip the heuristic
-        launchOptions: { args: ['--enable-features=WebMCPTesting', '--enable-webmcp-testing'] },
+        launchOptions: { args: ['--enable-features=WebMCP'] },
         viewport,
       },
     },

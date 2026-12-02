@@ -57,7 +57,7 @@ describe('data.timeline.layout', () => {
   });
 
   test('title', () => {
-    expect(layout.title).toBe('Career Timeline - 30+ Years, One Continuous Arc');
+    expect(layout.title).toBe('Career Timeline - 30+ Years, Continuous Arc');
   });
 
   test('keywords', () => {

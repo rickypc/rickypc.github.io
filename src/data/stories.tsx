@@ -51,42 +51,46 @@ export const faqItems: FaqItems[] = [
     question: 'Which testimonial carries the most weight, and why?',
   },
   {
-    answer: oneLine(`Phillip Lin (Pacifica Services and Experian CheetahMail coworker), Christos
-      Kakris (Experian CheetahMail coworker), and Vlad Podgurschi (Experian CheetahMail coworker).
-      All three worked with me at Experian CheetahMail, so their testimonials are Experian
+    answer:
+      oneLine(`Phillip Lin, Christos Kakris, and Vlad Podgurschi all worked with me at Experian
+      CheetahMail. Phillip also worked with me at Pacifica Services. All three testimonials are
       CheetahMail-specific. Esteban's spans the broader independent work body across many portfolio
       projects. Together the four cover both halves of the story: CheetahMail-era and Pacifica work
       on one side, independent projects on the other.`),
     question: 'Who are the other recommenders and what is their context?',
   },
   {
-    answer: oneLine(`Versatility, reliability, and partnership. Esteban calls out clean, functional,
+    answer:
+      oneLine(`Versatility, reliability, and partnership. Esteban calls out clean, functional,
       expertly crafted code across multiple projects. Phillip calls me a master of all trades on
-      every side of the stack and says it would be your loss not to hire me. Vlad recalls me
+      every side of the stack. He says it would be your loss not to hire me. Vlad recalls me
       rescuing a frontend component with a clean, flexible, timely implementation. Christos notes a
       year of depth across multiple languages, frameworks, and environments. The About page plots
       these same attributes on its two axes - here they are in other people's words.`),
     question: 'What themes repeat across all four testimonials?',
   },
   {
-    answer: oneLine(`They're roughly a decade old - I note that openly. The relationships and the
-      work were genuine, and the performance has compounded since. The person those recommenders
-      describe now maintains a mission-critical service with 5+ years of zero production defects and
-      received a Platinum Aspire Award (top 1% performance) plus roughly 20 EMF Hero and Spot Awards
-      since. The trust didn't peak. It kept compounding - which is exactly what makes the years
-      ahead worth talking about.`),
+    answer:
+      oneLine(`They're roughly a decade old. I note that openly. The relationships and the work were
+      genuine, and the performance has compounded since. The person those recommenders describe now
+      maintains a mission-critical service with 5+ years of zero production defects and received a
+      Platinum Aspire Award (top 1% performance) plus roughly 20 EMF Hero and Spot Awards since. The
+      trust didn't peak. It kept compounding - which is exactly what makes the years ahead worth
+      talking about.`),
     question: 'Are these testimonials current, or dated?',
   },
   {
-    answer: oneLine(`Yes - early in my tenure on high-throughput systems, I integrated a popular
+    answer:
+      oneLine(`Yes - early in my tenure on high-throughput systems, I integrated a popular
       open-source dependency for a complex data processing component. It looked like the perfect
-      shortcut. When traffic surged to enterprise scale, the library's architecture proved
-      inefficient - bottleneck latencies and unexpected bugs. To protect uptime, I pivoted
-      immediately: stripped out the dependency and rolled out a much simpler, custom-built internal
-      script tailored exactly to our performance needs. Lesson: never let library popularity
-      substitute for deep architectural validation. Today I treat external dependencies as a last
-      resort for mission-critical services, preferring lightweight, highly optimized internal code
-      that we fully control and can scale predictably. Paid for once, learned for good.`),
+      shortcut. When traffic surged to enterprise scale, the architecture of that library proved
+      inefficient. Bottleneck latencies and unexpected bugs followed. To protect uptime, I pivoted
+      immediately. I stripped out the dependency and rolled out a much simpler, custom-built
+      internal script tailored exactly to our performance needs. Lesson: never let library
+      popularity substitute for deep architectural validation. Today I treat external dependencies
+      as a last resort for mission-critical services. I prefer lightweight, highly optimized
+      internal code that we fully control and can scale predictably. Paid for once, learned for
+      good.`),
     question: 'Has Ricky ever bet on the wrong technology, and what happened?',
   },
 ];
@@ -97,11 +101,11 @@ export const intro: IntroProps = {
       Anyone can write their own praise. References are harder to fake.
       {humanizeYears(total, 'decades')} of engineering leaves two kinds of proof: systems that keep
       running, and colleagues whose trust keeps compounding. The four testimonials below are the
-      second kind - each one named, linked, and tied to work you can check (independent work
-      breadth, CheetahMail scale, rescue work, depth across stacks). The person those peers describe
-      now maintains a mission-critical service with 5+ years of zero production defects, received a
-      Platinum Aspire Award (top 1% performance) and roughly 20 EMF Hero and Spot Awards since, and
-      was first in his company to set up
+      second kind. Each one is named, linked, and tied to work you can check: independent work
+      breadth, CheetahMail scale, rescue work, and depth across stacks. The person those peers
+      describe now maintains a mission-critical service with 5+ years of zero production defects. He
+      received a Platinum Aspire Award (top 1% performance) and roughly 20 EMF Hero and Spot Awards
+      since. He was also first in his company to set up
       <Link
         href="https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/#what-is-spec-driven-development"
         title="Spec-Driven Development"
@@ -172,7 +176,7 @@ export const layout: LayoutProps = {
   ],
   */
   schema,
-  title: 'Developer Testimonials - Four Peers in Their Own Words',
+  title: 'Developer Testimonials - Peers in Own Words',
 };
 
 export const stories: StoryProps[] = [

@@ -18,9 +18,9 @@ export const catalog = [
         <Link href="https://www.experian.com/money/experian-smart-money/" title="Smart Money">
           Smart Money
         </Link>
-        extends it into digital banking - checking and savings accounts, pre-approved credit cards,
-        and personalized loan options - while a mission-critical service inside holds 50 ms p99 on
-        tens of billions of records monthly, 5+ years of zero production defects, at roughly 5% of a
+        extends it into digital banking: checking and savings accounts, pre-approved credit cards,
+        and personalized loan options. A mission-critical service inside holds 50 ms p99 on tens of
+        billions of records monthly, 5+ years of zero production defects, at roughly 5% of a
         licensed replacement's cost per year.
       </>
     ),
@@ -84,10 +84,12 @@ export const catalog = [
       },
     ],
     prefix: 'experian',
-    summary: oneLine(`The flagship I maintain today: a mission-critical platform serving millions of
-      users across web and mobile with secure credit reports, credit scores, identity monitoring,
-      and Smart Money digital banking. High availability, strong security, real-time financial
-      insights - all built around a 50 ms p99 essential service with a zero-defect five-year run.`),
+    summary:
+      oneLine(`The flagship I maintain today: a mission-critical platform serving millions of users
+      across web and mobile with secure credit reports, credit scores, identity monitoring, and
+      Smart Money digital banking. High availability, strong security, and real-time financial
+      insights all come built around a 50 ms p99 essential service with a zero-defect five-year
+      run.`),
     tags: ['Python', 'React', 'AWS', 'Linux', 'C#', 'TypeScript', 'Go', 'MySQL', 'PHP', 'REST'],
     title: 'Consumer Credit & Financial Wellness Platform',
   },
@@ -117,7 +119,7 @@ export const catalog = [
         ran targeted, personalized, data-driven campaigns on this B2B platform, at billions of
         emails per day. Segmentation, tracking, and reporting let marketing teams orchestrate
         campaigns and measure performance across diverse audiences. The structural-design instinct
-        met planet-scale traffic here for the first time - the Pinnacle Award on the
+        met planet-scale traffic here for the first time. The Pinnacle Award on the
         <Link href="/timeline" title="Timeline">
           Timeline
         </Link>
@@ -182,7 +184,7 @@ export const catalog = [
         <Link href="https://www.yahoo.com" title="Yahoo!">
           Yahoo!
         </Link>
-        's high-traffic ecosystem on a flexible
+        's high-traffic ecosystem, on a flexible
         <Link href="https://en.wikipedia.org/wiki/SOAP" title="SOAP">
           SOAP
         </Link>
@@ -192,7 +194,7 @@ export const catalog = [
         <Link href="https://www.tickpick.com" title="RazorGator">
           RazorGator
         </Link>
-        met its public-scale test here - one team owning the call on both sides of the wire.
+        met its public-scale test here. One team owned the call on both sides of the wire.
       </>
     ),
     href: undefined,
@@ -223,9 +225,10 @@ export const catalog = [
       },
     ],
     prefix: 'yahoo-tickets',
-    summary: oneLine(`Public-scale ticketing: sellers pushed live event inventory across Yahoo!'s
-      ecosystem, with high-traffic volume, flexible integrations, and reliable performance. The
-      full-stack vision from RazorGator met a global audience here.`),
+    summary:
+      oneLine(`Public-scale ticketing: sellers pushed live event inventory across Yahoo!'s
+      ecosystem. It handled high-traffic volume, flexible integrations, and reliable performance.
+      The full-stack vision from RazorGator met a global audience here.`),
     tags: ['C#', 'TypeScript', 'SQL Server', 'PHP', 'REST', 'XML'],
     title: 'Yahoo! Tickets',
   },
@@ -247,8 +250,8 @@ export const catalog = [
         <Link href="/stories" title="Stories">
           Stories
         </Link>
-        page was earned here, and across the independent retail and logistics entries below -
-        outside any single employer.
+        page was earned here, and across the independent retail and logistics entries below - all of
+        it outside any single employer.
       </>
     ),
     href: 'https://gigaom.com',
@@ -399,17 +402,19 @@ export const catalog = [
       },
     ],
     prefix: 'razorgator',
-    summary: oneLine(`A B2B/B2C ticket marketplace covering sports, concerts, theater, and travel
-      packages - my first transactional commerce role. Built for transactional reliability,
-      multi-model commerce, and high-volume search and purchasing flows.`),
+    summary:
+      oneLine(`A B2B/B2C ticket marketplace covering sports, concerts, theater, and travel packages.
+      My first transactional commerce role. Built for transactional reliability, multi-model
+      commerce, and high-volume search and purchasing flows.`),
     tags: ['C#', 'TypeScript', 'SQL Server', 'MySQL', 'ASP.NET', 'REST', 'XML'],
     title: 'RazorGator Ticket Marketplace',
   },
   {
-    description: oneLine(`A 33-year music retailer, opened to the world. This digital storefront
-      carried the shop's detailed product information and diverse inventory to musicians worldwide,
-      with rich browsing and the same passion for instruments and sound. Every independent retail
-      entry in this catalog taught one lesson in a different skin: the system serves the brand.`),
+    description:
+      oneLine(`A 33-year music retailer, opened to the world. This digital storefront carried the
+      shop's detailed product information and diverse inventory to musicians worldwide, with rich
+      browsing and the same passion for instruments and sound. Every independent retail entry in
+      this catalog taught the same lesson in a different skin: the system serves the brand.`),
     href: 'https://www.rainbowguitars.com',
     images: [
       {
@@ -433,7 +438,7 @@ export const catalog = [
         Handmade goods ask for a quiet, confident stage. This lifestyle commerce experience framed
         handcrafted, artisan products with the brand's own values and aesthetic - rich visual
         storytelling, a premium shopping experience, authentic and curated. It is one of the four
-        catalog entries no longer live today; businesses change, the rigor that built them stays,
+        catalog entries no longer live today. Businesses change, the rigor that built them stays,
         and the
         <Link href="/stories" title="Stories">
           Stories
@@ -463,9 +468,9 @@ export const catalog = [
       <>
         A trade show is logistics with a deadline. This global system served exhibitors, exhibit
         houses, and event organizers. International shipping workflows, operational visibility, and
-        seamless coordination let clients manage complex logistics and deliver standout event
-        experiences worldwide. Many moving parts, tight coordination - a recurring pattern in this
-        body of work, and a direct antecedent of the event-driven architectures on the
+        coordination let clients manage complex logistics and deliver standout event experiences
+        worldwide. Many moving parts, tight coordination. That is a recurring pattern in this body
+        of work, and a direct antecedent of the event-driven architectures on the
         <Link href="/resume" title="Resume">
           Resume
         </Link>
@@ -500,9 +505,9 @@ export const catalog = [
           S&M Bikes
         </Link>
         needed a storefront as bold as its brand, showcasing rugged, high-performance BMX products
-        built for real-world demand, with robust product management and customer engagement. These
-        systems had to take hard use and keep running - the same durability bar I later applied to
-        mission-critical services.
+        built for real-world demand, with strong product management and customer engagement. These
+        systems had to take hard use and keep running. That is the same durability bar I later
+        applied to mission-critical services.
       </>
     ),
     href: 'https://www.sandmbikes.com',
@@ -530,9 +535,9 @@ export const catalog = [
           Clipper Corp
         </Link>
         used this platform to deliver tailored solutions that increase revenue and reduce
-        operational costs - flexible, client-facing, and scalable enough to keep innovating for a
-        global audience. It is the cost-design discipline in one line: build the thing that
-        increases revenue and reduces cost, then keep it running for years.
+        operational costs. The work was flexible, client-facing, and scalable enough for a global
+        audience. It is the cost-design discipline in one line: build the thing that increases
+        revenue and reduces cost, then keep it running for years.
       </>
     ),
     href: 'https://www.clippercorp.com',
@@ -556,15 +561,15 @@ export const catalog = [
     description: (
       <>
         Tracking a fleet in real time, before that was normal. This wireless asset-management system
-        followed vehicles and high-value equipment continuously.
+        followed vehicles and high-value equipment continuously. The work ran on
         <Link href="https://en.wikipedia.org/wiki/Global_Positioning_System" title="GPS">
           GPS
         </Link>
-        -based monitoring, internet-enabled telemetry, and a robust backend and user interface layer
-        did the work. Clients got location intelligence, alerts, and operational visibility. It set
-        the groundwork for connected mobility and large-scale fleet tracking. The telemetry
-        discipline learned here later took a mission-critical service from frequent production
-        issues to month-long stability within a month (see
+        -based monitoring, internet-enabled telemetry, and a solid backend and user interface layer.
+        Clients got location intelligence, alerts, and operational visibility. It set the groundwork
+        for connected mobility and large-scale fleet tracking. The telemetry discipline learned here
+        later took a mission-critical service from frequent production issues to month-long
+        stability within a month (see
         <Link href="/resume" title="Resume">
           Resume
         </Link>
@@ -709,88 +714,97 @@ export const catalogMap = Object.fromEntries(catalog.map((item) => [item.prefix,
 
 export const faqItems: FaqItems[] = [
   {
-    answer: oneLine(`15 production systems, spanning cloud (Experian Credit & Financial Wellness),
-      email marketing (CheetahMail powering Yahoo!, Starbucks, Walgreens, SiriusXM, Carnival),
-      ticketing (Yahoo! Tickets, RazorGator with FOX Sports, Tickets.com, MSN partners), media
-      (GigaOm with millions of monthly visitors), retail (Rainbow Guitars, AnchorBlue, S&M Bikes,
-      WheelBuilder, Fortini Home), logistics (Exhibit Transport), and engineering (Pacifica
-      Services). Together they are the core body of work: every one of them proved itself under
-      real load.`),
+    answer:
+      oneLine(`15 production systems. They span cloud (Experian Credit & Financial Wellness), email
+      marketing (CheetahMail powering Yahoo!, Starbucks, Walgreens, SiriusXM, Carnival), ticketing
+      (Yahoo! Tickets, RazorGator with FOX Sports, Tickets.com, MSN partners), media (GigaOm with
+      millions of monthly visitors), retail (Rainbow Guitars, AnchorBlue, S&M Bikes, WheelBuilder,
+      Fortini Home), logistics (Exhibit Transport), and engineering (Pacifica Services). Together
+      they are the core body of work. Every one of them proved itself under real load.`),
     question: 'What breadth of systems has Ricky actually shipped?',
   },
   {
-    answer: oneLine(`The catalog's biggest numbers sit at both ends. CheetahMail pushed a billion
-      emails a day, a decade ago, at minimum error rate; the mission-critical Experian service I
-      maintain today holds 50 ms p99, tens of billions of records monthly, and 5+ years of zero
-      production defects. The first taught planet-scale; the second taught that durability is a
-      design choice - the 5%-of-replacement-cost discipline running through the whole site.`),
+    answer:
+      oneLine(`The catalog's biggest numbers sit at both ends. CheetahMail pushed a billion emails a
+      day, a decade ago, at minimum error rate. The mission-critical Experian service I maintain
+      today holds 50 ms p99, tens of billions of records monthly, and 5+ years of zero production
+      defects. The first taught planet-scale. The second taught that durability is a design choice -
+      the 5%-of-replacement-cost discipline running through the whole site.`),
     question: 'Can Ricky point to systems that operate at real scale?',
   },
   {
-    answer: oneLine(`Eight plus languages in production: Python, Go, C#, PHP, TypeScript, Node.js,
-      SQL Server, MySQL, and Oracle, plus cloud infrastructure (AWS Fargate, Lambda, Kinesis,
-      EventBridge, SQS/SNS) and front-end React. I'm also learning Rust for fun. The breadth is what
-      lets one person own end-to-end - the ownership model introduced on the Home page and
-      quantified on the Resume.`),
+    answer:
+      oneLine(`Eight plus languages in production: Python, Go, C#, PHP, TypeScript, Node.js, SQL
+      Server, MySQL, Oracle. Cloud infrastructure: AWS Fargate, Lambda, Kinesis, EventBridge,
+      SQS/SNS. React on the front end. I am also learning Rust for fun. The breadth lets one person
+      own a system end to end - the ownership model from the Home page, quantified on the Resume.`),
     question: 'What technology stack does Ricky cover across these projects?',
   },
   {
-    answer: oneLine(`End-to-end ownership: the same person designs the architecture, writes the
-      code, and runs the on-call. On the mission-critical Experian service, that meant turning a
-      system with production issues every 2-4 hours into one sustaining multi-day, then monthly,
-      stability within a month. The stability and consistency pattern from the Home page is a live
-      architecture with concrete proof inside.`),
+    answer:
+      oneLine(`End-to-end ownership: the same person designs the architecture, writes the code, and
+      runs the on-call. On the mission-critical Experian service, that meant turning a system with
+      production issues every 2-4 hours into one sustaining multi-day, then monthly, stability
+      within a month. The stability and consistency pattern from the Home page is a live
+      architecture, proven here.`),
     question: "What is Ricky's role on each project - lead, IC, or something else?",
   },
   {
-    answer: oneLine(`Concrete and recurring: the mission-critical Experian service runs for roughly
-      5% of what a licensed replacement would cost per year - operations included, licensing alone
-      far higher. An internal tool I built ground-up for a tenant grew from under $100K a year in
-      revenue to hundreds of millions of dollars, and my systems still back that business today.
-      This is the dollar shape of the cost-design discipline the Resume page itemizes as a strategic
+    answer:
+      oneLine(`Concrete and recurring: the mission-critical Experian service runs for roughly 5% of
+      what a licensed replacement would cost per year - operations included, licensing alone far
+      higher. An internal tool I built ground-up for a tenant grew from under $100K a year in
+      revenue to hundreds of millions of dollars. My systems still back that business today. This is
+      the dollar shape of the cost-design discipline the Resume page itemizes as a strategic
       appendix.`),
     question: 'Are there measurable cost or revenue impacts tied to these projects?',
   },
   {
-    answer: oneLine(`Every catalog entry maps to a company in my timeline: Experian Consumer
-      Services, Experian CheetahMail, AirIQ, RazorGator, and Yahoo! Tickets. The independent
-      projects - GigaOm, Rainbow Guitars, Fortini, S&M, Clipper, AnchorBlue, WheelBuilder, Pacifica
-      Services - were delivery I ran with my partners across those same years, with no employment
-      gaps between them. Read the Timeline and this Portfolio as two views of one continuous arc.`),
+    answer:
+      oneLine(`Every catalog entry maps to a company in my timeline: Experian Consumer Services,
+      Experian CheetahMail, AirIQ, RazorGator, and Yahoo! Tickets. The independent projects -
+      GigaOm, Rainbow Guitars, Fortini, S&M, Clipper, AnchorBlue, WheelBuilder, Pacifica Services -
+      were delivery I ran with my partners across those same years. There were no employment gaps
+      between them. Read the Timeline and this Portfolio as two views of one continuous arc.`),
     question: 'How do these projects map back to the timeline and companies?',
   },
   {
-    answer: oneLine(`Both, by design: the enterprise CheetahMail platform powered Yahoo!, Starbucks,
+    answer: oneLine(`Both, by design. The enterprise CheetahMail platform powered Yahoo!, Starbucks,
       Walgreens, SiriusXM, and Carnival with advanced segmentation, tracking, and reporting. The
-      WheelBuilder custom wheel platform and the GigaOm publishing system show the productized
-      side - global ordering and multi-channel media (Apple, Clean Tech, Cloud, Mobile, Video,
-      Events, TV). The span is deliberate: it forces the breadth that later makes the depth useful.`),
+      WheelBuilder custom wheel platform and the GigaOm publishing system show the productized side:
+      global ordering and multi-channel media (Apple, Clean Tech, Cloud, Mobile, Video, Events, TV).
+      The span is deliberate, because it forces the breadth that later makes the depth useful.`),
     question: "Does Ricky's portfolio include both enterprise and consumer work?",
   },
   {
-    answer: oneLine(`Every catalog entry carries its tags. The range runs from Python, React, AWS,
-      C#, TypeScript, Go, MySQL, PHP, REST (Experian Consumer Services) to Python, Linux, Oracle,
-      Perl (Experian CheetahMail). Then C#, SQL Server, ASP.NET, XML (RazorGator) to PHP,
-      TypeScript, MySQL (media and retail).`),
+    answer:
+      oneLine(`Every catalog entry carries its tags. The range runs from Python, React, AWS, C#,
+      TypeScript, Go, MySQL, PHP, REST (Experian Consumer Services) to Python, Linux, Oracle, Perl
+      (Experian CheetahMail). Then C#, SQL Server, ASP.NET, XML (RazorGator) to PHP, TypeScript,
+      MySQL (media and retail).`),
     question: 'Can I scan the technology stack for each project quickly?',
   },
   {
-    answer: oneLine(`Every project ships with its gallery - production screenshots, images, or both:
-      7 for Experian Consumer, 9 for GigaOm, 5 each for CheetahMail and RazorGator, 3 each for
-      Yahoo! Tickets and AirIQ. You can see the work itself. Visual proof is part of the rigor, and
-      the trust it built shows up in human voices on the Stories page.`),
+    answer:
+      oneLine(`Every project ships with its gallery: production screenshots, images, or both. The
+      counts run from 7 for Experian Consumer, 9 for GigaOm, 5 each for CheetahMail and RazorGator,
+      to 3 each for Yahoo! Tickets and AirIQ. Visual proof is part of the rigor, and the trust it
+      built shows up in human voices on the Stories page.`),
     question: 'Is there visual proof for each project, not just descriptions?',
   },
   {
-    answer: oneLine(`Four catalog items have no live href today - Yahoo! Tickets, Fortini, Exhibit
+    answer:
+      oneLine(`Four catalog items have no live link today: Yahoo! Tickets, Fortini, Exhibit
       Transport, and AnchorBlue. The rest link to live production sites. Every underlying claim
-      stays verifiable through the testimonial authors on the Stories page, who worked on these projects with me.`),
+      stays verifiable through the testimonial authors on the Stories page, who worked on these
+      projects with me.`),
     question: 'What if a project is no longer live - can I still verify it?',
   },
   {
-    answer: oneLine(`Early in my career, my team built a highly visible data transformation feature.
-      We shipped it on time. I had designed an elegant, decoupled architecture to scale into a
-      long-term roadmap. Shortly after launch the business shifted direction; the feature went
+    answer:
+      oneLine(`Early in my career, my team built a highly visible data transformation feature. We
+      shipped it on time. I had designed an elegant, decoupled architecture to scale into a
+      long-term roadmap. Shortly after launch, the business shifted direction. The feature went
       obsolete, and we scrapped the codebase. A hard lesson in over-engineering for an unverified
       future. Since then I design MVP-first: meet today's requirements, keep tomorrow's roadmap at
       arm's length, and accept that it may never materialize. That lesson drives the
@@ -806,9 +820,9 @@ export const intro: IntroProps = {
     <>
       Hiring managers see inflated portfolio claims everywhere - big names, vague scale, and no way
       to check either. This catalog is built to be checked: 15 production systems across cloud,
-      media, commerce, logistics, and ticketing, each one shipped, run under real load, and shown
-      with the technology stack that brought it to life, the impact it delivered, and the lesson it
-      taught. The
+      media, commerce, logistics, and ticketing. Each one was shipped, run under real load, and
+      shown with the technology stack that brought it to life, the impact it delivered, and the
+      lesson it taught. The
       <Link href="/timeline" title="Timeline">
         Timeline
       </Link>
@@ -819,7 +833,7 @@ export const intro: IntroProps = {
       </Link>
       service I maintain today at 50 ms p99, 5+ years of zero production defects, at roughly 5% of
       what a licensed replacement would cost per year. One internal tool here grew its business from
-      under $100K a year to hundreds of millions in revenue; my systems still back that business
+      under $100K a year to hundreds of millions in revenue. My systems still back that business
       today. Read these as the proof behind the promises made on the
       <Link href="/" title="Home">
         Home
@@ -870,5 +884,5 @@ export const layout: LayoutProps = {
   ],
   */
   schema,
-  title: 'Software Engineering Portfolio - 15 Proven Systems',
+  title: 'Software Engineering Portfolio - 15 Systems',
 };

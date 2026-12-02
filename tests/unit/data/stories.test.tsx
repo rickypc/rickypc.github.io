@@ -52,7 +52,7 @@ describe('data.stories.layout', () => {
   });
 
   test('title', () => {
-    expect(layout.title).toBe('Developer Testimonials - Four Peers in Their Own Words');
+    expect(layout.title).toBe('Developer Testimonials - Peers in Own Words');
   });
 
   test('keywords', () => {

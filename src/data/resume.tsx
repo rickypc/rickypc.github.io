@@ -640,51 +640,56 @@ export const experiences = {
 
 export const faqItems: FaqItems[] = [
   {
-    answer: oneLine(`Principal Engineer in practice, running AI-native, spec-driven development
-      loops. The depth: specialist-level, cloud-native, event-driven backends (AWS
-      Kinesis/EventBridge/SQS/SNS, Go/Python/C#). The breadth: React, databases
-      (DynamoDB/MySQL/Oracle/SQL Server), observability (Datadog), and AI tooling (Bedrock, agentic
-      loops, SDD). One person owns the system end-to-end, from architecture to on-call.`),
+    answer:
+      oneLine(`Principal Engineer in practice, running AI-native, spec-driven development loops.
+      Depth: specialist-level, cloud-native, event-driven backends (AWS Kinesis/EventBridge/SQS/SNS,
+      Go/Python/C#). Breadth: React, databases (DynamoDB/MySQL/Oracle/SQL Server), observability
+      (Datadog), and AI tooling (Bedrock, agentic loops, SDD). One person owns the system end to
+      end, from architecture to on-call.`),
     question: "What is Ricky's technical architecture footprint?",
   },
   {
-    answer: oneLine(`I own and maintain mission-critical enterprise systems, and the production
-      metrics are rigorous. Throughput: 50K requests per minute average, surging over 1M per minute.
-      Speed: 50 ms latency at p99. Scale: 300K-400K records processed per minute. Stability: zero
+    answer:
+      oneLine(`I own and maintain mission-critical enterprise systems, and the production metrics
+      are rigorous. Throughput: 50K requests per minute average, surging over 1M per minute. Speed:
+      50 ms latency at p99. Scale: 300K-400K records processed per minute. Stability: zero
       production defects for over 5 consecutive years. Earlier at Experian CheetahMail, I engineered
       infrastructure sustaining 1 billion emails per day with minimal error rates. I also rescue
-      unstable systems: I inherited an essential service crashing every 2-4 hours and stabilized it
+      unstable systems. I inherited an essential service crashing every 2-4 hours and stabilized it
       to month-long continuous uptime within 30 days.`),
     question: "What are Ricky's core production metrics and system reliability records?",
   },
   {
-    answer: oneLine(`I use modern AI for real engineering efficiency; code generation is the
-      smallest part of it. I was the first engineer at Experian to establish Spec-Driven Development
-      (SDD): autonomous, agentic AI loops working against technical specifications. That made my
-      group the company's pioneer SDD team. We dropped manual scaffolding and shipped measurably
-      faster. It is the same learn-the-rigor-then-ship-against-it cadence that took me back to
-      Stanford mid-career, now applied to a whole team.`),
+    answer:
+      oneLine(`I use modern AI for real engineering efficiency. Code generation is the smallest part
+      of it. I was the first engineer at Experian to establish Spec-Driven Development (SDD):
+      autonomous, agentic AI loops working against technical specifications. That made my group the
+      company's pioneer SDD team. We dropped manual scaffolding and shipped measurably faster. It is
+      the same learn-the-rigor-then-ship-against-it cadence that took me back to Stanford
+      mid-career, now applied to a whole team.`),
     question: 'How does Ricky actually use AI to improve engineering outcomes?',
   },
   {
-    answer: oneLine(`Across 20 years spanning Experian CheetahMail and Experian Consumer Services,
-      the recognition has stayed consistent. The honors include the Platinum Aspire Award (top 1%
+    answer:
+      oneLine(`Across 20 years spanning Experian CheetahMail and Experian Consumer Services, the
+      recognition has stayed consistent. The honors include the Platinum Aspire Award (top 1%
       performance), the Pinnacle Award for Engineering Excellence, and over 20 Spot Awards. In 2026
       alone, I received three Collaborate to Win Spot Awards for serving as the heart and brains of
       the engineering team. The measurable business value behind it: (1) Built an internal tool
-      ground-up for a tenant that scaled from under $100K to hundreds of millions in revenue; (2)
+      ground-up for a tenant that scaled from under $100K to hundreds of millions in revenue. (2)
       Designed a mission-critical service operating at just 5% of a licensed third-party replacement
-      cost; (3) Scaled CheetahMail to sustain 1 billion emails daily; (4) Transformed a service
-      crashing every 2-4 hours into month-long stability within 30 days; (5) Designed, tested, and
+      cost. (3) Scaled CheetahMail to sustain 1 billion emails daily. (4) Transformed a service
+      crashing every 2-4 hours into month-long stability within 30 days. (5) Designed, tested, and
       deployed an emergency incident fix in under two hours (2026 Spot Award).`),
     question: "What is the breadth of Ricky's impact and recognition at Experian?",
   },
   {
-    answer: oneLine(`Two clean examples: (1) an internal tool I built ground-up for a tenant grew
-      from under $100K a year in revenue to hundreds of millions of dollars, and my systems still
-      back that business today; (2) the mission-critical service runs at roughly 5% of the yearly
-      cost of a licensed third-party replacement (licensing alone far higher, operations included).
-      That is the cost-design discipline, in dollars.`),
+    answer:
+      oneLine(`Two clean examples: (1) an internal tool I built ground-up for a tenant grew from
+      under $100K a year in revenue to hundreds of millions of dollars, and my systems still back
+      that business today. (2) The mission-critical service runs at roughly 5% of the yearly cost of
+      a licensed third-party replacement (licensing alone far higher, operations included). That is
+      the cost-design discipline, in dollars.`),
     question: 'Can Ricky show dollar impact or avoided cost?',
   },
   {
@@ -696,9 +701,10 @@ export const faqItems: FaqItems[] = [
     question: 'Is Ricky a generalist or a specialist?',
   },
   {
-    answer: oneLine(`Across a US-Hyderabad split (10.5-hour gap), I protect overlapping hours for
+    answer:
+      oneLine(`Across a US-Hyderabad split (10.5-hour gap), I protect overlapping hours for
       high-impact Agile ceremonies and Parking Lot sessions, keeping them for complex architectural
-      alignment and blockers; basic status updates live in writing. Async continuity is
+      alignment and blockers. Basic status updates live in writing. Async continuity is
       non-negotiable: every US evening, we drop detailed context, PR links, and clear priorities
       into organized Slack threads so the IST team can start immediately without waiting on us. That
       async discipline creates a predictable follow-the-sun cycle - high autonomy on both sides,
@@ -706,27 +712,30 @@ export const faqItems: FaqItems[] = [
     question: 'How does Ricky actually build trust and velocity on a distributed team?',
   },
   {
-    answer: oneLine(`Yes: a greedy data-ingestion service was capped at 500 records per batch, and
-      the downstream data came out fragmented. The sprint was two weeks, and the fastest fix was a
+    answer:
+      oneLine(`Yes: a greedy data-ingestion service was capped at 500 records per batch, and the
+      downstream data came out fragmented. The sprint was two weeks. The fastest fix was a
       hardcoded second loop - heavy tech debt, brittle against volume spikes. I chose a configurable
       rate-limiter that dynamically maximized intake based on resource availability inside a set
       window. We more than doubled target capacity, delivered within the sprint, and gave users an
-      uninterrupted customer-journey view. The shortcut would have been fashionable; the boring
+      uninterrupted customer-journey view. The shortcut would have been fashionable. The boring
       choice was built to run for five years.`),
     question: 'Can Ricky describe a time he had to choose speed over quality?',
   },
   {
-    answer: oneLine(`Yes: on a recent production incident, I designed, tested, and deployed a
-      mitigating fix in less than two hours (recognized in a 2026 Spot Award). I also build deep
-      observability into services with Datadog, so incidents are detected and resolved faster.`),
+    answer:
+      oneLine(`Yes: on a recent production incident, I designed, tested, and deployed a mitigating
+      fix in less than two hours (recognized in a 2026 Spot Award). I also build deep observability
+      into services with Datadog. Incidents are then detected and resolved faster.`),
     question: 'Does Ricky lead incidents and on-call work?',
   },
   {
-    answer: oneLine(`30+ years hands-on, including 20+ years at Experian: 7+ at Experian
-      CheetahMail, where I received the Pinnacle Award for engineering excellence, then 13+ at
-      Experian Consumer Services across three roles. Before that, AirIQ and RazorGator, with
-      independent work running in parallel across 9 portfolio projects since 1995. The Timeline page
-      tells the story in order.`),
+    answer:
+      oneLine(`30+ years hands-on, including 20+ years at Experian: 7+ at Experian CheetahMail,
+      where I received the Pinnacle Award for engineering excellence. Then 13+ at Experian Consumer
+      Services across three roles. Before that, AirIQ and RazorGator, with independent work running
+      in parallel across 9 portfolio projects since 1995. The Timeline page tells the story in
+      order.`),
     question: 'How much experience does Ricky have, and is it stable?',
   },
   {
@@ -759,7 +768,7 @@ export const faqItems: FaqItems[] = [
       architecture, observability, and team rituals, then find the highest-leverage bottleneck
       (latency, throughput, or reliability) and deliver a measurable fix within the first month. The
       second month scales that pattern; the third month drives team-wide adoption. Day one is for
-      the biggest pain point; the wider re-architecture follows the evidence.`),
+      the biggest pain point. The wider re-architecture follows the evidence.`),
     question: 'What would Ricky focus on in his first 90 days at a new company?',
   },
 ];
@@ -844,7 +853,7 @@ export const layout: LayoutProps = {
   ],
   */
   schema,
-  title: 'Principal Engineer Resume - 30+ Years, Proven at Scale',
+  title: 'Principal Engineer Resume: 30+ Years at Scale',
 };
 
 export const leadership = {
@@ -873,20 +882,20 @@ export const preamble = {
     <>
       Most resumes sound the same by the second page. This one is built to be scanned. Principal
       Engineer architecting, building, and scaling production systems across cloud, distributed, and
-      event-driven environments. I define technical direction, design end-to-end architectures, and
-      deliver systems that are reliable, observable, and built to last - the track record the
+      event-driven environments. I define technical direction and design end-to-end architectures. I
+      deliver systems that are reliable, observable, and built to last. The
       <Link href="/" title="Home">
         Home
       </Link>
-      page introduces, the
+      page introduces that track record, the
       <Link href="/portfolio" title="Portfolio">
         Portfolio
       </Link>
-      body of work proves, the
+      body of work proves it, the
       <Link href="/about" title="About">
         About
       </Link>
-      page explains, and the
+      page explains it, and the
       <Link href="/stories" title="Stories">
         Stories
       </Link>

@@ -89,7 +89,7 @@ describe('data.about.layout', () => {
     });
 
     expect(typeof layout.title).toBe('string');
-    expect(layout.title).toMatch(/^About -/);
+    expect(layout.title).toMatch(/^About Ricky -/);
   });
 });
 

@@ -701,8 +701,7 @@ export const faqItems: FaqItems[] = [
     question: 'Is Ricky a generalist or a specialist?',
   },
   {
-    answer:
-      oneLine(`Across a US-Hyderabad split (10.5-hour gap), I protect overlapping hours for
+    answer: oneLine(`Across a US-Hyderabad split (10.5-hour gap), I protect overlapping hours for
       high-impact Agile ceremonies and Parking Lot sessions, keeping them for complex architectural
       alignment and blockers. Basic status updates live in writing. Async continuity is
       non-negotiable: every US evening, we drop detailed context, PR links, and clear priorities

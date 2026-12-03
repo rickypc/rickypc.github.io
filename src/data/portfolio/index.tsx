@@ -225,8 +225,7 @@ export const catalog = [
       },
     ],
     prefix: 'yahoo-tickets',
-    summary:
-      oneLine(`Public-scale ticketing: sellers pushed live event inventory across Yahoo!'s
+    summary: oneLine(`Public-scale ticketing: sellers pushed live event inventory across Yahoo!'s
       ecosystem. It handled high-traffic volume, flexible integrations, and reliable performance.
       The full-stack vision from RazorGator met a global audience here.`),
     tags: ['C#', 'TypeScript', 'SQL Server', 'PHP', 'REST', 'XML'],
@@ -793,8 +792,7 @@ export const faqItems: FaqItems[] = [
     question: 'Is there visual proof for each project, not just descriptions?',
   },
   {
-    answer:
-      oneLine(`Four catalog items have no live link today: Yahoo! Tickets, Fortini, Exhibit
+    answer: oneLine(`Four catalog items have no live link today: Yahoo! Tickets, Fortini, Exhibit
       Transport, and AnchorBlue. The rest link to live production sites. Every underlying claim
       stays verifiable through the testimonial authors on the Stories page, who worked on these
       projects with me.`),

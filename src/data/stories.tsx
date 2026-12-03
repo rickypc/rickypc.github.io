@@ -60,8 +60,7 @@ export const faqItems: FaqItems[] = [
     question: 'Who are the other recommenders and what is their context?',
   },
   {
-    answer:
-      oneLine(`Versatility, reliability, and partnership. Esteban calls out clean, functional,
+    answer: oneLine(`Versatility, reliability, and partnership. Esteban calls out clean, functional,
       expertly crafted code across multiple projects. Phillip calls me a master of all trades on
       every side of the stack. He says it would be your loss not to hire me. Vlad recalls me
       rescuing a frontend component with a clean, flexible, timely implementation. Christos notes a
@@ -80,8 +79,7 @@ export const faqItems: FaqItems[] = [
     question: 'Are these testimonials current, or dated?',
   },
   {
-    answer:
-      oneLine(`Yes - early in my tenure on high-throughput systems, I integrated a popular
+    answer: oneLine(`Yes - early in my tenure on high-throughput systems, I integrated a popular
       open-source dependency for a complex data processing component. It looked like the perfect
       shortcut. When traffic surged to enterprise scale, the architecture of that library proved
       inefficient. Bottleneck latencies and unexpected bugs followed. To protect uptime, I pivoted

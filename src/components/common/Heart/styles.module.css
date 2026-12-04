@@ -90,15 +90,6 @@
   animation-name: sparkles;
 }
 
-.reaction .added.heart:focus {
-  text-shadow:
-    0 0 3px white,
-    0 1px 1px white,
-    0 -1px 1px white,
-    1px 0 1px white,
-    -1px 0 1px white;
-}
-
 .reaction .count {
   padding-left: 0.5rem;
   font-family: Poppins, sans-serif;
@@ -119,6 +110,15 @@
 .reaction .added.heart,
 .reaction .heart:hover {
   color: #ff3040;
+}
+
+.reaction .added.heart:focus {
+  text-shadow:
+    0 0 3px white,
+    0 1px 1px white,
+    0 -1px 1px white,
+    1px 0 1px white,
+    -1px 0 1px white;
 }
 
 @keyframes bubble {

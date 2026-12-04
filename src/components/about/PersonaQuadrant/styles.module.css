@@ -69,22 +69,6 @@
   stroke: rgba(0, 0, 0, 0.12);
 }
 
-.quadrant path:global(.arrow) {
-  stroke-width: 0.125rem;
-}
-
-[data-theme="dark"] .quadrant :global(#arrow) path,
-[data-theme="dark"] .quadrant path:global(.arrow) {
-  fill: #6bcab8;
-  stroke: #7cd4c3;
-}
-
-[data-theme="light"] .quadrant :global(#arrow) path,
-[data-theme="light"] .quadrant path:global(.arrow) {
-  fill: #1f8f7f;
-  stroke: #279e8d;
-}
-
 .quadrant text {
   font-family: Poppins, sans-serif;
   font-weight: 400;
@@ -125,6 +109,14 @@
   stroke-width: 0.085rem;
 }
 
+.quadrant path:global(.grid) {
+  stroke-width: 0.03125rem;
+}
+
+.quadrant path:global(.arrow) {
+  stroke-width: 0.125rem;
+}
+
 [data-theme="dark"] .quadrant path:global(.axis) {
   stroke: rgba(220, 240, 255, 0.65);
 }
@@ -133,16 +125,24 @@
   stroke: rgba(60, 90, 120, 0.75);
 }
 
-.quadrant path:global(.grid) {
-  stroke-width: 0.03125rem;
-}
-
 [data-theme="dark"] .quadrant path:global(.grid) {
   stroke: rgba(220, 240, 255, 0.18);
 }
 
 [data-theme="light"] .quadrant path:global(.grid) {
   stroke: rgba(60, 90, 120, 0.25);
+}
+
+[data-theme="dark"] .quadrant :global(marker#arrow),
+[data-theme="dark"] .quadrant path:global(.arrow) {
+  fill: #6bcab8;
+  stroke: #7cd4c3;
+}
+
+[data-theme="light"] .quadrant :global(marker#arrow),
+[data-theme="light"] .quadrant path:global(.arrow) {
+  fill: #1f8f7f;
+  stroke: #279e8d;
 }
 
 .quadrant circle {
@@ -166,7 +166,7 @@
     animation: none;
   }
 
-  [data-theme] .quadrant :global(#arrow) path,
+  [data-theme] .quadrant :global(marker#arrow),
   [data-theme] .quadrant path:global(.arrow) {
     fill: #1f8f7f;
     stroke: #279e8d;

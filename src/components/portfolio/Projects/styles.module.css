@@ -111,14 +111,6 @@
   color: #c9c9c9;
 }
 
-[data-theme="dark"] .portfolio figcaption h2 > a[class*="link_"]:hover {
-  color: #248aaa;
-}
-
-[data-theme="dark"] .portfolio figcaption span > span[class*="heart_"]:hover {
-  color: #ff3040;
-}
-
 [data-theme="light"] .portfolio figcaption h2,
 [data-theme="light"] .portfolio figcaption h2 > a[class*="link_"],
 [data-theme="light"] .portfolio figcaption span > span[class*="heart_"],
@@ -131,6 +123,14 @@
   margin-left: 1rem;
   font-size: 1.2rem;
   line-height: 1.2rem;
+}
+
+[data-theme="dark"] .portfolio figcaption h2 > a[class*="link_"]:hover {
+  color: #248aaa;
+}
+
+[data-theme="dark"] .portfolio figcaption span > span[class*="heart_"]:hover {
+  color: #ff3040;
 }
 
 .portfolio figcaption p:last-of-type {

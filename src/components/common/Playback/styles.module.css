@@ -53,14 +53,14 @@
   color: color-mix(in oklab, var(--ifm-link-color) 90%, white 10%);
 }
 
+[data-theme="light"] .controls .control {
+  color: color-mix(in oklab, var(--ifm-link-color) 90%, black 10%);
+}
+
 [data-theme="dark"] .controls .control:hover {
   color: color-mix(in oklab, #a8d8e8 90%, white 10%);
   background: color-mix(in oklab, var(--ifm-link-color) 35%, transparent);
   filter: drop-shadow(0.075rem 0.075rem 0.1rem rgba(85, 168, 240, 0.45));
-}
-
-[data-theme="light"] .controls .control {
-  color: color-mix(in oklab, var(--ifm-link-color) 90%, black 10%);
 }
 
 [data-theme="light"] .controls .control:hover {

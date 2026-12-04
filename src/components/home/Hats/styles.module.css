@@ -222,10 +222,6 @@
     line-height: 1.1rem;
   }
 
-  .hats .hat[aria-label="Full Stack Developer"] .details .content p:nth-of-type(2) {
-    margin-right: 4rem;
-  }
-
   .hats .hat h2 [class*="word_"] {
     margin-right: 0.3rem;
   }
@@ -266,6 +262,10 @@
 
   .hats .hat .details .content p:last-of-type {
     margin-bottom: 0;
+  }
+
+  .hats .hat[aria-label="Full Stack Developer"] .details .content p:nth-of-type(2) {
+    margin-right: 4rem;
   }
 
   /* biome-ignore format: FF specific as 2024 */

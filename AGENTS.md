@@ -6,8 +6,9 @@ Because this repository is public, project-specific rules and conventions live i
 knowledge base** (not committed to the repo) to avoid exposing local machine paths and other private
 context. The full project instructions are retrieved on demand.
 
-This repository is owner-frozen against band refill: run the reflow transform in its default
-over-limit mode only, never point `--band` at it, and keep the committed corpus byte-identical.
+The owner committed this repository's wrap deliberately narrower than the band, so do not reflow it
+into the band: run the reflow transform in its default over-limit mode only and never point `--band`
+at it.
 
 ## How to load project conventions
 
@@ -21,6 +22,14 @@ The `<private-kb-root>` is the configured KB root resolved at runtime (platform-
 `agent-knowledge-base` location); the `<repo-search-index>` is this project's indexed name. The
 canonical concept is `preferences/project-conventions.md` under this project's index, with the
 sort/length extraction lesson at `preferences/sort-and-function-length-extraction.md`.
+
+Reflow work has two canonical concepts under this index. Retrieve them before any reflow task that
+could widen below-band prose:
+
+| Topic           | Concept path under this index                      |
+| --------------- | -------------------------------------------------- |
+| Reflow proof    | `lessons/mdx-reflow-invariant-rendered-content.md` |
+| Rewrap contract | `lessons/mdx-summary-rewrap-contract.md`           |
 
 When the runtime cannot resolve the KB root or index automatically, ask the user to confirm them; do
 not hardcode or guess absolute paths.

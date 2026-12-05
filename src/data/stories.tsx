@@ -6,8 +6,13 @@
 import type { LayoutProps } from '@site/src/components/common/Layout';
 import Link from '@site/src/components/common/Link';
 import type { IntroProps } from '@site/src/components/common/Preamble';
-import { type FaqItems, humanizeYears, oneLine, type SchemaType } from '@site/src/data/common';
-import { total } from '@site/src/data/home';
+import {
+  type FaqItems,
+  humanizeYears,
+  oneLine,
+  type SchemaType,
+  tenure,
+} from '@site/src/data/common';
 
 export type StoryProps = {
   affiliation: {
@@ -46,8 +51,7 @@ export const faqItems: FaqItems[] = [
     answer: oneLine(`Esteban Chavez, Creative Director at Headhigh Creative. His words carry the
       most weight because they span the most ground: multiple independent projects (GigaOm, Rainbow
       Guitars, Fortini, Exhibit Transport, S&M Bikes, Clipper, AnchorBlue, WheelBuilder). One
-      client, many delivered projects - that is trust built across the independent stretch of the
-      Timeline.`),
+      client, many delivered projects - the Timeline's independent stretch shows that trust.`),
     question: 'Which testimonial carries the most weight, and why?',
   },
   {
@@ -55,8 +59,8 @@ export const faqItems: FaqItems[] = [
       oneLine(`Phillip Lin, Christos Kakris, and Vlad Podgurschi all worked with me at Experian
       CheetahMail. Phillip also worked with me at Pacifica Services. All three testimonials are
       CheetahMail-specific. Esteban's spans the broader independent work body across many portfolio
-      projects. Together the four cover both halves of the story: CheetahMail-era and Pacifica work
-      on one side, independent projects on the other.`),
+      projects. Together the four cover both halves: CheetahMail-era and Pacifica work on one side,
+      independent projects on the other.`),
     question: 'Who are the other recommenders and what is their context?',
   },
   {
@@ -69,26 +73,22 @@ export const faqItems: FaqItems[] = [
     question: 'What themes repeat across all four testimonials?',
   },
   {
-    answer:
-      oneLine(`They're roughly a decade old. I note that openly. The relationships and the work were
-      genuine, and the performance has compounded since. The person those recommenders describe now
-      maintains a mission-critical service with 5+ years of zero production defects and received a
-      Platinum Aspire Award (top 1% performance) plus roughly 20 EMF Hero and Spot Awards since. The
-      trust didn't peak. It kept compounding - which is exactly what makes the years ahead worth
-      talking about.`),
+    answer: oneLine(`They're roughly a decade old. The relationships and the work were genuine, and
+      the performance has compounded since: the person those recommenders describe now maintains a
+      mission-critical service with 5+ years of zero production defects and changes landing at least
+      every other sprint. He received a Platinum Aspire Award (top 1% performance) plus roughly 20
+      EMF Hero and Spot Awards since. The trust kept compounding.`),
     question: 'Are these testimonials current, or dated?',
   },
   {
     answer: oneLine(`Yes - early in my tenure on high-throughput systems, I integrated a popular
-      open-source dependency for a complex data processing component. It looked like the perfect
-      shortcut. When traffic surged to enterprise scale, the architecture of that library proved
-      inefficient. Bottleneck latencies and unexpected bugs followed. To protect uptime, I pivoted
-      immediately. I stripped out the dependency and rolled out a much simpler, custom-built
-      internal script tailored exactly to our performance needs. Lesson: never let library
-      popularity substitute for deep architectural validation. Today I treat external dependencies
-      as a last resort for mission-critical services. I prefer lightweight, highly optimized
-      internal code that we fully control and can scale predictably. Paid for once, learned for
-      good.`),
+      open-source dependency for a complex data processing component. When traffic surged to
+      enterprise scale, the architecture of that library proved inefficient. Bottleneck latencies
+      and unexpected bugs followed. To protect uptime, I pivoted immediately: I stripped out the
+      dependency and rolled out a much simpler, custom-built internal script tailored exactly to our
+      performance needs. Today I treat external dependencies as a last resort for mission-critical
+      services, and I prefer lightweight, highly optimized internal code that we fully control and
+      can scale predictably.`),
     question: 'Has Ricky ever bet on the wrong technology, and what happened?',
   },
 ];
@@ -97,13 +97,14 @@ export const intro: IntroProps = {
   description: (
     <>
       Anyone can write their own praise. References are harder to fake.
-      {humanizeYears(total, 'decades')} of engineering leaves two kinds of proof: systems that keep
-      running, and colleagues whose trust keeps compounding. The four testimonials below are the
-      second kind. Each one is named, linked, and tied to work you can check: independent work
-      breadth, CheetahMail scale, rescue work, and depth across stacks. The person those peers
-      describe now maintains a mission-critical service with 5+ years of zero production defects. He
-      received a Platinum Aspire Award (top 1% performance) and roughly 20 EMF Hero and Spot Awards
-      since. He was also first in his company to set up
+      {humanizeYears(tenure.total, 'decades')} of engineering leaves two kinds of proof: systems
+      that keep running, and colleagues whose trust keeps compounding. The four testimonials below
+      are the second kind. Each one is named, linked, and tied to work you can check: independent
+      work breadth, CheetahMail scale, rescue work, and depth across stacks. The person those peers
+      describe now maintains a mission-critical service with 5+ years of zero production defects,
+      with changes landing at least every other sprint. He received a Platinum Aspire Award (top 1%
+      performance) and roughly 20 EMF Hero and Spot Awards since. He was also first in his company
+      to set up
       <Link
         href="https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/#what-is-spec-driven-development"
         title="Spec-Driven Development"
@@ -130,7 +131,7 @@ export const intro: IntroProps = {
       <Link href="/resume" title="Resume">
         Resume
       </Link>
-      page is the scannable record that closes the loop.
+      page is the scannable record.
     </>
   ),
   title: 'Stories',
@@ -197,7 +198,7 @@ export const stories: StoryProps[] = [
     header: { children: 'The Invested Partner', href: undefined },
     overview: oneLine(`An invested partner across the independent work logged on the Timeline
       (GigaOm, Rainbow Guitars, Fortini, Exhibit Transport, S&M Bikes, Clipper, AnchorBlue,
-      WheelBuilder). Delivers clean, expertly crafted solutions, project after project.`),
+      WheelBuilder), delivering clean, expertly crafted solutions, project after project.`),
     prefix: 'invested-partner',
     title: {
       children: 'Creative Director, Chief Strategist',

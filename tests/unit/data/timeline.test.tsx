@@ -45,7 +45,7 @@ describe('data.timeline.intro', () => {
     expect(typeof intro).toBe('object');
 
     expect(typeof intro.description).toBe('object');
-    expect((intro.description as any).props.children).toHaveLength(15);
+    expect((intro.description as any).props.children).toHaveLength(17);
 
     expect(intro.title).toBe('Timeline');
   });
@@ -53,7 +53,7 @@ describe('data.timeline.intro', () => {
 
 describe('data.timeline.layout', () => {
   test('description', () => {
-    expect(layout.description).toMatch(/^Thirty-plus years in date order/);
+    expect(layout.description).toMatch(/^30\+ years in date order/);
   });
 
   test('title', () => {

@@ -49,10 +49,10 @@ describe('data.about.faqItems', () => {
     expect(pitch).toMatch(/operating philosophy/);
     expect(pitch).toMatch(/Transformer on people/);
     expect(pitch).toMatch(/Transactor on tasks/);
-    expect(pitch).toMatch(/structural discipline from architecture/);
-    expect(pitch).toMatch(/telemetry rigor from AirIQ/);
-    expect(pitch).toMatch(/planet-scale ceiling from CheetahMail/);
-    expect(pitch).toMatch(/durability bar from the mission-critical Experian service/);
+    expect(pitch).toMatch(/plan the structure before building/);
+    expect(pitch).toMatch(/instrument what I ship/);
+    expect(pitch).toMatch(/traffic at planetary scale/);
+    expect(pitch).toMatch(/bar for how long systems should last/);
   });
 });
 

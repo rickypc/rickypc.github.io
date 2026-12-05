@@ -7,7 +7,7 @@ import type { LayoutProps } from '@site/src/components/common/Layout';
 import Link from '@site/src/components/common/Link';
 import type { IntroProps } from '@site/src/components/common/Preamble';
 import Reveal from '@site/src/components/common/Reveal';
-import { type FaqItems, humanizeYears, oneLine } from '@site/src/data/common';
+import { type FaqItems, humanizeYears, oneLine, tenure } from '@site/src/data/common';
 import type { ComponentType, ReactElement } from 'react';
 import type { IconBaseProps } from 'react-icons';
 import { GenIcon } from 'react-icons/lib';
@@ -17,8 +17,6 @@ export type SocialProps = {
   Icon: ComponentType<IconBaseProps & { className?: string }>;
   title: string;
 };
-
-export const total = new Date().getFullYear() - 1995;
 
 /**
  * Renders the `Github` icon.
@@ -87,29 +85,29 @@ export const faqItems: FaqItems[] = [
     question: 'What stack does Ricky actually run in production today?',
   },
   {
-    answer:
-      oneLine(`${humanizeYears(total, 'plus')} of hands-on engineering, from early web systems to
-      cloud-native, event-driven platforms. Most of that has been continuous tenure at Experian,
-      across three roles since 2013. The Timeline page walks that arc in order. One thing to notice:
-      I tend to stay, because architecture ages well when the same hands keep maintaining it.`),
+    answer: oneLine(`${humanizeYears(tenure.total, 'plus')} of hands-on engineering, from early web
+      systems to cloud-native, event-driven platforms. Most of that has been continuous tenure at
+      Experian, across three roles since ${tenure.experian.ecs.start}. The Timeline page walks that
+      arc in order. I tend to stay: architecture ages well when the same hands keep maintaining
+      it.`),
     question: 'How much experience does Ricky bring, and across what?',
   },
   {
     answer: oneLine(`Four things in one person: engineering leadership, full-stack delivery,
-      smart-creative product thinking, and a forward-looking Innovator's eye. The same person who
-      owns the architecture also ships the code and runs the AI-native, spec-driven development loop
-      with the team. I pick the technology that is still running in five years over the fashionable
-      one that needs replacing next quarter. The Portfolio and Resume pages show what that habit
-      returns.`),
+      smart-creative product thinking, and an Innovator's eye for where technology is heading. The
+      same person who owns the architecture also ships the code and runs the AI-native, spec-driven
+      development loop with the team. I pick the technology that is still running in five years over
+      the fashionable one that needs replacing next quarter. The Portfolio and Resume pages show the
+      results.`),
     question: 'What makes Ricky different from a million other senior engineers?',
   },
   {
     answer:
       oneLine(`Yes. A mission-critical service I maintain holds a 50 ms p99. It processes tens of
-      billions of records monthly with 5+ years of zero production defects. It runs for roughly 5%
-      of what a licensed third-party replacement would cost per year (licensing alone far higher,
-      operations included). That cost ratio is a key theme across this site. You will see it again
-      on the Portfolio page, itemized in the Resume's avoided-cost summary.`),
+      billions of records monthly with 5+ years of zero production defects, and changes to it land
+      at least every other sprint. It runs for roughly 5% of what a licensed third-party replacement
+      would cost per year (licensing alone far higher, operations included). The Portfolio page
+      itemizes the comparison, and the Resume's avoided-cost summary totals it.`),
     question: 'Can Ricky point to a system he maintains that proves the quality bar?',
   },
   {
@@ -117,8 +115,8 @@ export const faqItems: FaqItems[] = [
       observability, and team rituals. Then I find the bottleneck with the most leverage - latency,
       throughput, or reliability - and deliver a measurable fix within the first month. Month two
       scales that pattern. Month three drives team-wide adoption. That cadence took a service with
-      frequent production issues to month-long stability within a month. The Resume page details it,
-      and the Portfolio references it.`),
+      frequent production issues to a month of stable operation. The Resume page details it, and the
+      Portfolio references it.`),
     question: 'What would Ricky focus on in his first 90 days?',
   },
 ];
@@ -133,7 +131,7 @@ export const hats = [
     ),
     description: (
       <>
-        <span>I lead engineering teams with clarity, direction, and </span>
+        <span>I lead engineering teams with clear direction and </span>
         <Link href="/about" title="strong technical judgement">
           strong technical judgement
         </Link>
@@ -142,7 +140,7 @@ export const hats = [
           through complexity
         </Link>
         <span>
-          , lining up architecture, execution, and strategy to reliable, meaningful results.
+          , lining up architecture, execution, and strategy until the results are reliable.
         </span>
       </>
     ),
@@ -158,20 +156,19 @@ export const hats = [
             no longer fits the business. In the first weeks I map the bottleneck. It is usually a
             mix of technical debt, missing standards, and unclear decision rights. Then I put one
             set of drawings on the wall: a single technical vision, named owners, and a quality bar
-            the team can hold itself to. The pattern holds: ambiguity shrinks, decisions get easier,
-            and
+            the team can hold itself to. Ambiguity shrinks, decisions get easier, and
             <Link href="/about" title="people-first leadership">
               people-first leadership
             </Link>
-            bridges intent and shipped work.
+            carries an idea from intent to shipped work.
           </p>
           <p>
             I&#39;m known for stepping into hard situations - unclear requirements, legacy systems,
             production issues, or conflict between teams - and leaving with structure, calm, and a
-            way forward. I mentor engineers at every level. I help them grow their judgment, their
-            technical confidence, and their ability to deliver under pressure. The job might be
-            long-term platform strategy or unblocking a team mid-release. Either way my style stays
-            steady and practical, and the
+            way forward. I mentor engineers at every level, growing their judgment, technical
+            confidence, and ability to deliver under pressure. The job might be long-term platform
+            strategy or unblocking a team mid-release. Either way my style stays steady and
+            practical, and the
             <Link href="/resume" title="Resume">
               Resume
             </Link>
@@ -197,7 +194,7 @@ export const hats = [
     ),
     description: (
       <>
-        <span>I </span>
+        <span>My job is to </span>
         <Link href="/about" title="bridge front-end and back-end development">
           bridge front-end and back-end development
         </Link>
@@ -206,8 +203,8 @@ export const hats = [
           scalable, high-performing applications
         </Link>
         <span>
-          . My work connects systems, teams, and modern tooling to deliver fast iteration and
-          real-world impact.
+          . My work connects systems, teams, and modern tooling, so iteration is fast and the impact
+          is real.
         </span>
       </>
     ),
@@ -219,10 +216,10 @@ export const hats = [
             <Link href="/resume" title="breadth">
               breadth
             </Link>
-            that matters here is depth you can check. I hold a React render boundary, a Go event
-            handler, and a DynamoDB access pattern in the same design loop, then ship the fix across
-            every layer without bouncing the work between owners. Because I see both sides of the
-            call, service boundaries come out tighter. The result is
+            that matters here is depth you can check. I can follow one request from the screen in
+            the browser, through the handler that serves it, down to the database call under it, and
+            ship a fix at whichever layer it belongs to without bouncing the work between owners.
+            Because I see both sides of the call, service boundaries come out tighter. The result is
             <Link href="/portfolio" title="fewer integration surprises">
               fewer integration surprises
             </Link>
@@ -232,21 +229,18 @@ export const hats = [
           </p>
           <p>
             The instinct started with an architecture degree, earned before I ever wrote a service.
-            See every floor, then own the joinery. My work puts performance, reliability, and
-            long-term maintainability first. I build systems that are observable, testable, and
-            ready to change. I pick the boring choice that&#39;s still running five years from now
-            over the fashionable one that needs replacing next quarter.
+            My work puts performance, reliability, and long-term maintainability first: systems that
+            are observable, testable, and ready to change, built to still run five years from now.
           </p>
           <p>
-            Whether I&#39;m implementing a feature, designing a service boundary, or debugging a
-            production issue, I keep a clear picture of how every layer affects the others. This
-            whole-stack view helps teams ship faster and keeps complexity down. It also avoids the
-            hidden costs of systems built in isolation. Those costs show up in dollars, measured, on
-            the
+            Implementing a feature, designing a service boundary, or debugging a production issue -
+            in each, I keep a clear picture of how every layer affects the others. That whole-stack
+            view helps teams ship faster, keeps complexity down, and avoids the hidden costs of
+            systems built in isolation. The
             <Link href="/resume" title="Resume">
               Resume
             </Link>
-            page.
+            page prices those costs.
           </p>
         </>
       ),
@@ -263,23 +257,18 @@ export const hats = [
     ),
     description: (
       <>
-        <span>I combine </span>
+        <span>Well-tested solutions come from combining </span>
         <Link href="/about" title="engineering depth, creative thinking, and business strategy">
           engineering depth, creative thinking, and business strategy
         </Link>
-        <span> to turn ideas into well-tested solutions. </span>
-        <span>
-          I work where innovation meets execution. Modern tools help me explore faster and sharpen
-          the product direction.
-        </span>
+        <span>. Modern tools let me explore faster and sharpen the product direction.</span>
       </>
     ),
     details: {
       content: (
         <>
           <p>
-            Here is the concrete version. When product brings a half-formed idea, I&#39;m usually
-            the one who
+            When product brings a half-formed idea, I&#39;m usually the one who
             <Link href="/portfolio" title="prototypes the first cut">
               prototypes the first cut
             </Link>
@@ -290,20 +279,18 @@ export const hats = [
             <Link href="/resume" title="makes it stick">
               makes it stick
             </Link>
-            is the rigor. The AI moves fast, and the validation loop turns a guess into a decision.
+            is the rigor: the AI moves fast, and the validation loop turns a guess into a decision.
           </p>
           <p>
             I was the first engineer at my company to set up spec-driven development. That loop
-            joins the creativity here to the reliability measured on the Resume. This mindset helps
-            teams move faster without losing quality. Whether we are brainstorming with product,
-            prototyping a feature, or weighing an architectural tradeoff, I challenge assumptions,
-            simplify complexity, and find missed opportunities. The approach stays creative and
-            grounded at the same time, balancing innovation with execution. The result is work that
-            is technically strong and strategically aligned with business goals. The About
+            joins the creativity here to the reliability measured on the Resume. When the team
+            weighs options, I listen for the assumptions behind each one, ask the questions that
+            surface what it misses, and help land on the simplest design that serves the business
+            goal. The
             <Link href="/about" title="About">
               About
             </Link>
-            page codifies as an operating philosophy rather than a happy accident.
+            page codifies this as an operating philosophy.
           </p>
         </>
       ),
@@ -320,7 +307,7 @@ export const hats = [
     ),
     description: (
       <>
-        <span>With {humanizeYears(total, 'over')} of </span>
+        <span>With {humanizeYears(tenure.total, 'over')} of </span>
         <Link href="/timeline" title="experience and a deep foundation">
           experience and a deep foundation
         </Link>
@@ -328,37 +315,36 @@ export const hats = [
         <Link href="/portfolio" title="platforms and forward-looking solutions">
           platforms and forward-looking solutions
         </Link>
-        <span>. I keep up with modern technology so systems stand the test of time.</span>
+        <span>. I keep up with modern technology so systems last.</span>
       </>
     ),
     details: {
       content: (
         <>
           <p>
-            The waves I&#39;ve shipped through -
-            <Link href="/timeline" title={humanizeYears(total, 'decades')}>
-              {humanizeYears(total, 'decades')}
+            I&#39;ve shipped through
+            <Link href="/timeline" title={humanizeYears(tenure.total, 'decades')}>
+              {humanizeYears(tenure.total, 'decades')}
             </Link>
-            of them are not nostalgia. They are why I stop teams from adopting a framework just
-            because it is popular. They are also why I ship the boring choice that is going to run
-            five years from now. I have seen the patterns that aged well - small boundaries,
-            observable behavior, replaceable parts - and the ones that did not. That pattern memory
-            is the unfair advantage I bring to architecture calls.
+            of technology waves, and they are not nostalgia: they are why I stop teams from adopting
+            a framework just because it is popular, and why I choose what will still run five years
+            from now. I have seen the patterns that aged well - small boundaries, observable
+            behavior, replaceable parts - and the ones that did not. That pattern memory is what I
+            bring to architecture calls.
           </p>
           <p>
-            External dependencies stay a last resort for mission-critical systems - a trade the
+            External dependencies stay a last resort for mission-critical systems; the
             <Link href="/stories" title="Stories">
               Stories
             </Link>
-            page tells behind that instinct. My work builds resilient platforms, improves
-            architectural foundations, and helps organizations modernize without losing stability.
-            We might be evolving legacy systems, introducing new patterns, or shaping long-term
-            strategy. In each case I bring a
+            page tells that trade-off. My work builds resilient platforms, improves architectural
+            foundations, and modernizes organizations without losing stability. Evolving legacy
+            systems, introducing new patterns, or shaping long-term strategy - in each case the
             <Link href="/stories" title="forward-looking mindset">
               forward-looking mindset
             </Link>
-            grounded in decades of hands-on experience, so teams adopt new technology thoughtfully
-            instead of reactively and stay ahead of change while keeping reliability and trust.
+            stays grounded in decades of hands-on experience, so teams adopt new technology
+            thoughtfully and keep their reliability and trust.
           </p>
         </>
       ),
@@ -393,23 +379,24 @@ export const image = {
 export const intro: IntroProps = {
   description: (
     <>
-      You need an engineer who can design a system, build it, and keep it running in production.
-      Most profiles can&#39;t prove they can. I started in architecture - the kind with load-bearing
-      walls - and never stopped building that way. Today I design and deliver cloud-native,
-      distributed platforms that power high-volume, business-critical products. I bring clarity,
-      technical depth, and strong architectural judgment to complex problems. The pattern across
-      {humanizeYears(total, 'decades')} of hands-on work taught me one lesson: the same person who
-      designs the system should also build it and run it in production. The measurable result is a
-      mission-critical service I maintain. It holds a 50 ms p99, has run 5+ years with zero
-      production defects, and costs roughly 5% of what a licensed replacement would cost per year. I
-      lead a small delivery team as tech lead, and I was the first in my company to set up
+      You need an engineer who can design a system, build it, and keep it running in production. I
+      started in architecture - the brick-and-mortar kind - and never stopped building that way.
+      Today I design and deliver cloud-native, distributed platforms that power high-volume,
+      business-critical products. I bring clarity, technical depth, and strong architectural
+      judgment to complex problems. The pattern across {humanizeYears(tenure.total, 'decades')} of
+      hands-on work taught me one lesson: the same person who designs the system should also build
+      it and run it in production. The measurable result is a mission-critical service I maintain.
+      It holds a 50 ms p99 and has run 5+ years with zero production defects, with changes landing
+      at least every other sprint, and it costs roughly 5% of what a licensed replacement would cost
+      per year. I lead a small delivery team as tech lead, and I was the first in my company to set
+      up
       <Link
         href="https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/#what-is-spec-driven-development"
         title="Spec-Driven Development"
       >
         spec-driven development
       </Link>
-      . This page is the front door. The same themes carry through the
+      . The same themes carry through the
       <Link href="/about" title="About">
         About
       </Link>
@@ -437,8 +424,8 @@ export const intro: IntroProps = {
 
 export const layout: LayoutProps = {
   description: oneLine(`Ricky Huang - engineering leader and full stack architect with
-    ${humanizeYears(total, 'over')} of durable cloud-native platforms, one running at a 50 ms p99.
-    Reach out anytime.`),
+    ${humanizeYears(tenure.total, 'over')} of durable cloud-native platforms, one running at a 50 ms
+    p99. Reach out anytime.`),
   faq: { items: faqItems, slug: '' },
   keywords: [
     'engineering leader',

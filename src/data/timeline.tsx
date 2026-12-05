@@ -7,7 +7,13 @@ import type { PictureInfo } from '@site/src/components/common/Image';
 import type { LayoutProps } from '@site/src/components/common/Layout';
 import Link from '@site/src/components/common/Link';
 import type { IntroProps } from '@site/src/components/common/Preamble';
-import { type FaqItems, oneLine, type SchemaType } from '@site/src/data/common';
+import {
+  type FaqItems,
+  humanizeYears,
+  oneLine,
+  type SchemaType,
+  tenure,
+} from '@site/src/data/common';
 import type { JSX } from 'react';
 
 export type TimelineProps = {
@@ -29,56 +35,56 @@ export type TimelineProps = {
 
 export const faqItems: FaqItems[] = [
   {
-    answer:
-      oneLine(`Architecture, formally. I earned a Bachelor of Engineering in Architecture from Petra
-      Christian University. I then earned an MS in Software Engineering from Cal State Fullerton,
-      where my final project received the Outstanding Graduate Project Award. The planning and
-      structural discipline trained first. This Timeline is the record of how it carried into
-      software, and the Home page opens on the same instinct.`),
+    answer: oneLine(`My first degree was in architecture. I earned a Bachelor of Engineering in
+      Architecture from Petra Christian University, then an MS in Software Engineering from Cal
+      State Fullerton, where my final project received the Outstanding Graduate Project Award. The
+      habit from both degrees is the same: plan the structure before you build it. That habit runs
+      the software I ship today. The Home page tells the same story from the front.`),
     question: "What was Ricky's original background before software?",
   },
   {
     answer:
-      oneLine(`20+ years at Experian, across two business units: 7+ at Experian CheetahMail and 13+
-      at Experian Consumer Services. Three roles: Automation Engineer, Senior Automation Engineer,
-      and Senior / Principal-level Software Engineer. The recognition kept coming: the Platinum
-      Aspire Award (top 1% performance) and roughly 20 EMF Hero and Spot Awards. Long tenure is the
-      point - the same hands keep maintaining the architecture, so the choices I ship stay
-      dependable years after shipping.`),
+      oneLine(`${humanizeYears(tenure.experian.total, 'plus')} at Experian, across two business
+      units: ${humanizeYears(tenure.experian.cheetahmail.total, 'plus')} at Experian CheetahMail and
+      ${humanizeYears(tenure.experian.ecs.total, 'plus')} at Experian Consumer Services. I have held
+      three roles there: Automation Engineer, Senior Automation Engineer, and Senior /
+      Principal-level Software Engineer. The awards followed the work: the Platinum Aspire Award
+      (top 1% performance) and roughly 20 EMF Hero and Spot Awards. I have stayed because the
+      systems keep growing, and the person who shipped them is still the person who maintains
+      them.`),
     question: 'How long has Ricky been at Experian, and in what roles?',
   },
   {
     answer:
       oneLine(`I joined Experian Consumer Services as an Automation Engineer and was promoted twice.
-      Between those promotions I earned a Stanford Distinction in Mining Massive Datasets, alongside
-      Machine Learning and Automata coursework. That deepened the data-engineering side of my work
-      as the scope kept widening. The pattern repeats: learn the theory, then widen the territory it
-      covers. That same pattern later made me the first in my company to set up spec-driven
-      development, as you will see on the Home page.`),
+      Between promotions, I completed Stanford coursework in Machine Learning, Automata, and Mining
+      Massive Datasets, and earned a Distinction in Mining Massive Datasets. I put the theory to
+      work on the data side of the job. Later, I became the first in my company to set up
+      spec-driven development, as the Home page shows.`),
     question: "What is the cadence of Ricky's promotions and continued learning?",
   },
   {
-    answer: oneLine(`I would not leave lightly - that continuity is the proof. The search is
-      additive: a role with more design leverage, a wider reach for architecture decisions, or an
-      org further along the AI-native, spec-driven path I already lead. The direction for that next
-      step is outlined on the Stories page.`),
-    question: 'Why would Ricky leave Experian after 20+ years?',
+    answer: oneLine(`${humanizeYears(tenure.experian.total, 'plus')} in one place says the work has
+      held me. A move would need to give me more say in design, a broader set of systems to shape,
+      or a team further along the AI-native, spec-driven path I already lead. The Stories page
+      describes what that next step could look like.`),
+    question: oneLine(`Why would Ricky leave Experian after
+      ${humanizeYears(tenure.experian.total, 'plus')}?`),
   },
   {
     answer: oneLine(`Three systems worth checking. At Experian CheetahMail I served as Software
       Development Lead, and the work earned the Pinnacle Award for powering email at the scale of a
-      billion messages a day. Before that: real-time GPS asset tracking at AirIQ, and full-stack
+      billion messages a day. Before that came real-time GPS asset tracking at AirIQ, and full-stack
       ticketing at RazorGator, including Yahoo! Tickets. Freelance projects ran in parallel
-      throughout. The Portfolio page shows every one of those systems, with screenshots - the core
-      body of work that follows this career arc.`),
+      throughout. The Portfolio page shows every one of those systems, with screenshots.`),
     question: 'What did Ricky build before Experian Consumer Services?',
   },
   {
-    answer: oneLine(`No gaps. I joined Experian Consumer Services in 2013, have been promoted twice,
-      and have worn multiple hats across roles there ever since. The earlier Experian CheetahMail
-      tenure fed directly into that move. My real-time GPS work at AirIQ taught the telemetry and
-      high-frequency data patterns I now apply to high-volume pipelines. The record is continuous;
-      the role and scope keep growing.`),
+    answer: oneLine(`No gaps. I joined Experian Consumer Services in ${tenure.experian.ecs.start},
+      was promoted twice, and have moved through several roles there since. The earlier Experian
+      CheetahMail tenure fed directly into that move. My real-time GPS work at AirIQ taught the
+      telemetry and high-frequency data patterns I now apply to high-volume pipelines. The record is
+      continuous, and the scope has grown with every role.`),
     question: 'Are there any unexplained gaps in the timeline?',
   },
 ];
@@ -86,14 +92,13 @@ export const faqItems: FaqItems[] = [
 export const intro: IntroProps = {
   description: (
     <>
-      You read a career history to check three things: tenure, stability, and growth. Most make you
-      dig. These milestones give you all three in order, earliest roots first. The arc starts with
-      an engineering background at
+      These milestones run newest first, with the earliest roots at the bottom. They start at
+      architecture school with
       <Link href="https://petra.ac.id/?lang=en" title="Petra Christian University">
         Petra Christian University
       </Link>
-      , where I learned to plan, design, and construct physical structures. That discipline carried
-      into software as an independent professional in 1995 - through
+      , where I learned to plan, design, and build physical structures. Software came next, as
+      independent work in {tenure.start} - starting with
       <Link href="https://www.tickpick.com" title="RazorGator">
         RazorGator
       </Link>
@@ -101,12 +106,11 @@ export const intro: IntroProps = {
       <Link href="https://www.airiq.com" title="AirIQ">
         AirIQ
       </Link>
-      , Experian CheetahMail, and into
+      , then Experian CheetahMail, then
       <Link href="https://www.experian.com" title="Experian Consumer Services">
         Experian Consumer Services
       </Link>
-      , where the work continues today. Each step widened the scope of what I could build. The
-      opening promises live on the
+      , where I work today. Each step gave me more to build. The whole record sits on the
       <Link href="/" title="Home">
         Home
       </Link>
@@ -114,12 +118,12 @@ export const intro: IntroProps = {
       <Link href="/portfolio" title="Portfolio">
         Portfolio
       </Link>
-      . Read both to see the capabilities this arc built: the telemetry discipline from AirIQ, the
-      billion-message scale of CheetahMail, and the cost-design discipline itemized on the
+      . Read those for the detail: the telemetry at AirIQ, the billion-message scale at CheetahMail,
+      and the cost numbers on the
       <Link href="/resume" title="Resume">
         Resume
       </Link>
-      page as 5% of a licensed replacement.
+      page - 5% of a licensed replacement.
     </>
   ),
   title: 'Timeline',
@@ -129,8 +133,9 @@ export const intro: IntroProps = {
 export const schema: SchemaType = 'ProfilePage';
 
 export const layout: LayoutProps = {
-  description: oneLine(`Thirty-plus years in date order: architecture roots to current cloud
-    platforms, every role and award verifiable at its own entry. Trace the arc, then check it.`),
+  description: oneLine(`${humanizeYears(tenure.total, 'plus')} in date order: architecture roots to
+    current cloud platforms, every role and award verifiable at its own entry. Trace the arc, then
+    check it.`),
   faq: { items: faqItems, slug: 'timeline' },
   keywords: [
     'career timeline',
@@ -164,7 +169,8 @@ export const layout: LayoutProps = {
   ],
   */
   schema,
-  title: 'Career Timeline - 30+ Years, Continuous Arc',
+  title: oneLine(`Career Timeline -
+    ${humanizeYears(tenure.total, 'plus').replace('years', 'Years')}, Continuous Arc`),
 };
 
 export const timelines: TimelineProps[] = [
@@ -176,7 +182,7 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        The role I hold today. I accepted the
+        The role I hold today, and the longest one. I accepted the
         <Link
           href="https://en.wikipedia.org/wiki/Software_engineering"
           title="Senior Software Engineer"
@@ -187,11 +193,11 @@ export const timelines: TimelineProps[] = [
         <Link href="https://www.experian.com" title="Experian Consumer Services">
           Experian Consumer Services
         </Link>
-        to sharpen technical leadership and expand entrepreneurial range. The recognition
-        compounded: multiple Experian Platinum Aspire, EMF Hero - Above and Beyond, and recurring
-        Experian Spot - Excellence in Action awards. Behind the recognition sits the work - the
-        mission-critical service at 50 ms p99, 5+ years of zero defects, running for roughly 5% of a
-        licensed replacement's cost. The
+        to lead the technical work and widen the range of what I build. The recognition followed the
+        work: multiple Experian Platinum Aspire, EMF Hero - Above and Beyond, and recurring Experian
+        Spot - Excellence in Action awards. Behind the recognition sits a mission-critical service
+        holding 50 ms p99, 5+ years of zero defects, and running for about 5% of a licensed
+        replacement's cost. The
         <Link href="/resume" title="Resume">
           Resume
         </Link>
@@ -223,7 +229,7 @@ export const timelines: TimelineProps[] = [
     description: (
       <>
         A deliberate pause for theory, set between two decades of practice. I completed advanced
-        computer science coursework from
+        computer science coursework at
         <Link href="https://www.stanford.edu" title="Stanford University">
           Stanford University
         </Link>
@@ -231,11 +237,9 @@ export const timelines: TimelineProps[] = [
         <Link href="https://en.wikipedia.org/wiki/Machine_learning" title="Machine Learning">
           Machine Learning
         </Link>
-        , and Mining Massive Datasets. The work strengthened theoretical foundations in computation.
-        It gave practical experience with modern ML techniques and built proficiency in large-scale
-        data processing. I earned a Certificate of Completion with Distinction in Mining Massive
-        Datasets for exceptional performance. The same drive later made me the first in my company
-        to set up
+        , and Mining Massive Datasets, and earned a Certificate of Completion with Distinction in
+        Mining Massive Datasets for exceptional performance. Learning the rigor behind the work
+        carried forward: I later became the first in my company to set up
         <Link
           href="https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/#what-is-spec-driven-development"
           title="Spec-Driven Development"
@@ -265,14 +269,13 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        The pivot into
+        The move into
         <Link href="https://www.experian.com" title="Experian">
           Experian
         </Link>
-        . I accepted the Automation Engineer position at Experian Consumer Services to deepen
-        technical versatility and broaden engineering expertise. I was then promoted to Senior
-        Automation Engineer, continuing to drive innovation and efficiency across automated systems.
-        Here the telemetry discipline from tracking
+        . I took the Automation Engineer position at Experian Consumer Services and was promoted to
+        Senior Automation Engineer, keeping the automated systems running and moving faster. Here
+        the telemetry I tracked from
         <Link href="https://en.wikipedia.org/wiki/Global_Positioning_System" title="GPS">
           GPS
         </Link>
@@ -280,8 +283,8 @@ export const timelines: TimelineProps[] = [
         <Link href="https://www.airiq.com" title="AirIQ">
           AirIQ
         </Link>
-        met the throughput discipline of a billion emails a day at CheetahMail. That combination
-        produced the cost-design instinct threaded through every page of this site.
+        met the throughput of a billion emails a day at CheetahMail. Serving both taught me to
+        design for cost, and every system since carries that habit.
       </>
     ),
     picture: {
@@ -304,20 +307,17 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        The bridge between two fields. I graduated from
+        The bridge between architecture and software. I graduated from
         <Link href="https://www.fullerton.edu" title="California State University, Fullerton">
           California State University, Fullerton
         </Link>
-        with a Master's in Software Engineering, gaining expertise in delivering mission-ready,
-        software-enabled systems. Those systems drive productivity, spark innovation, and create
-        competitive advantage. My final project received the Outstanding Graduate Project award for
-        the Master of Science in Software Engineering. This is where the structural-planning
-        discipline from
+        with a Master's in Software Engineering. My final project received the Outstanding Graduate
+        Project award for the Master of Science in Software Engineering. This is where the
+        structural planning I learned at
         <Link href="https://petra.ac.id/?lang=en" title="Petra">
           Petra
         </Link>
-        formally became a system-design discipline - the stepping stone to the CheetahMail work that
-        followed. See
+        became system design - the ground the CheetahMail work that followed stood on. See
         <Link href="/portfolio" title="Portfolio">
           Portfolio
         </Link>
@@ -325,7 +325,8 @@ export const timelines: TimelineProps[] = [
         <Link href="/stories" title="Stories">
           Stories
         </Link>
-        for the people who were there.
+        for the people who were there. The degree papered over nothing; it named what I had already
+        been doing.
       </>
     ),
     picture: {
@@ -348,17 +349,16 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        The first planet-scale test. I accepted the
+        The first system at planet scale. I accepted the
         <Link
           href="https://en.wikipedia.org/wiki/Software_engineering"
           title="Senior Software Engineer"
         >
           Senior Software Engineer
         </Link>
-        role at Experian CheetahMail to strengthen engineering depth and grow as a leader. I earned
-        the Experian CheetahMail Pinnacle award for engineering excellence, and was later promoted
-        to Software Development Lead, driving team performance and technical excellence. The
-        Pinnacle Award itself was earned for powering email at the scale of a billion messages a day
+        role at Experian CheetahMail and was later promoted to Software Development Lead. I earned
+        the Pinnacle award for engineering excellence, and the work behind it powered email at the
+        scale of a billion messages a day
         <span> - traffic that taught me how architecture holds at that volume.</span> That scale is
         still the ceiling I measure new systems against. The
         <Link href="/portfolio" title="Portfolio">
@@ -387,23 +387,23 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        Real-time systems, learned hands-on. I accepted a Software Engineer position at AirIQ,
-        building on the wireless asset management work previously developed under the Aircept name.
-        The role expanded my hands-on experience with
+        I took a Software Engineer position at AirIQ, building on the wireless asset management work
+        previously developed under the Aircept name. The job put
         <Link href="https://en.wikipedia.org/wiki/Global_Positioning_System" title="GPS">
           GPS
         </Link>
-        tracking systems and real-time data platforms. It planted the roots of the high-volume
-        pipeline discipline I later applied at
+        tracking systems and real-time data platforms in my hands. The telemetry patterns I learned
+        here are the same ones that later took a mission-critical service with frequent production
+        issues at
         <Link href="https://www.experian.com" title="Experian Consumer Services">
           Experian Consumer Services
         </Link>
-        . The telemetry patterns learned here are the same ones that later took a mission-critical
-        service with frequent production issues to month-long stability within a month. The
+        to month-long stability within a month. The
         <Link href="/resume" title="Resume">
           Resume
         </Link>
-        page details that turnaround.
+        page details that turnaround. I had not seen a system that size before AirIQ, and the
+        lessons scaled with everything after it.
       </>
     ),
     picture: {
@@ -426,14 +426,13 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        The earliest full-stack role. I accepted a Web Developer position at
+        My earliest full-stack role came at
         <Link href="https://www.tickpick.com" title="RazorGator">
           RazorGator
         </Link>
-        to strengthen front-end and back-end development skills. I deepened my expertise in building
-        dynamic, user-focused web applications within a fast-paced e-commerce environment. This is
-        where the full-stack instinct first clicked: the same person should own the call on both
-        sides. The
+        . I accepted a Web Developer position and built dynamic, user-focused web applications
+        inside an e-commerce environment. This is where the full-stack habit first formed: the same
+        person owns the call on both sides. The
         <Link href="https://www.yahoo.com" title="Yahoo!">
           Yahoo!
         </Link>
@@ -464,24 +463,24 @@ export const timelines: TimelineProps[] = [
     },
     description: (
       <>
-        Where the discipline started. I graduated from
+        The roots of all of it. I graduated from
         <Link href="https://petra.ac.id/?lang=en" title="Petra Christian University">
           Petra Christian University
         </Link>
-        with a Bachelor's degree in Architecture, gaining a deep understanding of planning,
-        designing, and constructing physical structures. Those skills later translated into
+        with a Bachelor's degree in Architecture, learning to plan, design, and construct physical
+        structures. Those skills later moved into
         <Link
           href="https://en.wikipedia.org/wiki/Software_engineering"
           title="Software Development"
         >
           software development
         </Link>
-        , shaping how I approach system design, structure, and user experience. The same
-        planning-before-pouring instinct opens the
+        and still set how I approach system design, structure, and user experience. The habit of
+        planning the structure first opens the
         <Link href="/" title="Home">
           Home
         </Link>
-        page and compounds, decade by decade, into the
+        page and carries, decade by decade, into the
         <Link href="/resume" title="Resume">
           Resume
         </Link>
@@ -504,11 +503,10 @@ export const timelines: TimelineProps[] = [
     affiliation: { children: 'Self Employed', href: '/' },
     description: (
       <>
-        The parallel track. Independent work has run underneath every employed chapter since 1995.
-        As an independent professional I have worn many hats - balancing roles with precision,
-        adapting to shifting challenges, and thriving in fast-paced environments. I bring a wealth
-        of insights, hands-on experience, and technical depth to every partnership and employer I
-        collaborate with. The independent work body is its own sub-arc on
+        The track that ran alongside the jobs. Independent work has run underneath every employed
+        chapter since {tenure.start}. I have held several roles at once, shipping for one client
+        while answering to the next. That body of work is the hands-on experience I bring to every
+        partnership and employer. It runs as its own arc on
         <Link href="/portfolio" title="Portfolio">
           Portfolio
         </Link>

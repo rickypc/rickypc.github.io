@@ -32,7 +32,7 @@ const filterTool = (
   projects: readonly FilterableProject[],
   onFilterClick: (value?: string) => void,
 ): ToolDescriptor => ({
-  description: 'Filters the portfolio grid to one catalog tag through the filter button path.',
+  description: 'Narrows the portfolio grid to one catalog tag, through the filter button path.',
   execute: (args) => {
     const allowed = filterTags(projects);
     const requested = args?.tag;
@@ -53,7 +53,7 @@ const filterTool = (
   },
   inputSchema: {
     properties: {
-      tag: { description: 'One catalog tag, or All for the full grid.', type: 'string' },
+      tag: { description: 'A single catalog tag, or All to show the full grid.', type: 'string' },
     },
     type: 'object',
   },

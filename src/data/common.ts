@@ -28,6 +28,8 @@ const below20: string[] = [
   'nineteen',
 ];
 
+const currentYear = new Date().getFullYear();
+
 const DEFAULT_DESCRIPTION = 'Engineering Leader, Full Stack Developer, Smart Creative, Innovator';
 
 const DEFAULT_KEYWORDS: string[] = [
@@ -50,6 +52,8 @@ const DEFAULT_KEYWORDS: string[] = [
 ];
 
 const DEFAULT_TITLE = 'Engineering Leader, Full Stack Developer, Smart Creative, Innovator';
+
+const milestones = { career: 1995, ecs: 2013, experian: 2005 };
 
 export const PERSON_NODE = {
   '@id': 'https://ricky.one#Person',
@@ -138,6 +142,24 @@ const tens: string[] = [
   'eighty',
   'ninety',
 ];
+
+export const tenure = {
+  experian: {
+    cheetahmail: {
+      end: milestones.ecs,
+      start: milestones.experian,
+      total: milestones.ecs - milestones.experian,
+    },
+    ecs: {
+      start: milestones.ecs,
+      total: currentYear - milestones.ecs,
+    },
+    start: milestones.experian,
+    total: currentYear - milestones.experian,
+  },
+  start: milestones.career,
+  total: currentYear - milestones.career,
+};
 
 const thousands: string[] = [
   '',

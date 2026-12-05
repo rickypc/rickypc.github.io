@@ -19,11 +19,11 @@ describe('home.Hats', () => {
         heading: /^Engineering Leader/,
       },
       {
-        description: /^I bridge front-end and back-end/,
+        description: /^My job is to bridge front-end and back-end/,
         heading: /^Full Stack Developer/,
       },
       {
-        description: /^I combine engineering depth/,
+        description: /^Well-tested solutions come from combining/,
         heading: /^Smart Creative/,
       },
       {

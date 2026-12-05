@@ -45,7 +45,7 @@ export const faqItems: FaqItems[] = [
   {
     answer: oneLine(`On the people axis I am a Transformer: high influence and high adaptability. On
       the task axis I am a Transactor: thoughtful analysis paired with the driven pursuit of goals.
-      I earned influence the slow way, by listening first. I earned adaptability by shipping systems
+      I earned influence the slow way, by listening first, and adaptability by shipping systems
       that are still running years later. The dual position is a working stance, and the graphs on
       this page show where it sits.`),
     question: 'How does Ricky actually work, in measurable terms?',
@@ -55,7 +55,8 @@ export const faqItems: FaqItems[] = [
       rates people adaptability against influence. The other rates task thought against delivery.
       The position comes from the eight characteristic attributes on this page, which span
       people-task balance, social intuition, clear vision, hands-on coordination, and empathy. The
-      Home page explains the structural instinct. This page pins it to a measurable position.`),
+      Home page explains the structural instinct behind it. The graphs here measure where it
+      lands.`),
     question: 'Is the Transformer / Transactor framing based on anything real?',
   },
   {
@@ -65,34 +66,32 @@ export const faqItems: FaqItems[] = [
       replacement would run, operations included, with licensing alone far higher. Peers describe me
       as the heart and brains of the team in 2026 Spot Award nominations. An internal tool I built
       from the ground up now backs a business that grew from under $100K a year to hundreds of
-      millions. The Resume page itemizes this same evidence as a strategic appendix, and the same
-      cost discipline runs across this site.`),
+      millions. The Resume page itemizes this same evidence as a strategic appendix.`),
     question: 'What evidence supports the self-assessment beyond the graphs?',
   },
   {
     answer: oneLine(`Yes. I lean toward planning and long-term vision, and I pick stable full-time
       roles over short contracts. That preference is a strength on teams that value durable
       architecture. I adapt tools, stacks, and process to what the team actually needs. I was the
-      first in my company to set up spec-driven development. The Timeline shows the cadence. This
-      page shows the why.`),
+      first in my company to set up spec-driven development. The Timeline shows the cadence.`),
     question: 'Does Ricky adapt, or does the planner preference read as inflexible?',
   },
   {
-    answer: oneLine(`Honest answer: I can over-engineer. I chase micro-optimizations past what the
-      business needs. Left alone, I will spend extra cycles on nanosecond-level precision, or design
-      pipelines that scale to millions of records, when the project only needs millisecond responses
-      and a few hundred records. So before I write code, I apply a "Value vs. Effort" framework and
-      ask stakeholders what "good enough" looks like this time around. Deep scalability work goes
-      into "Phase 2" notes, which keeps delivery lean. The Portfolio page tells the over-engineering
-      story this lesson came from.`),
+    answer: oneLine(`I can over-engineer. I chase micro-optimizations past what the business needs.
+      Left alone, I will spend extra cycles on nanosecond-level precision, or design pipelines that
+      scale to millions of records, when the project only needs millisecond responses and a few
+      hundred records. So before I write code, I apply a "Value vs. Effort" framework and ask
+      stakeholders what "good enough" looks like on each project. Deep scalability work goes into
+      "Phase 2" notes, which keeps delivery lean. The Portfolio page tells the over-engineering
+      story behind this lesson.`),
     question: 'What is Ricky actively NOT good at, and how does he manage it?',
   },
   {
     answer: oneLine(`I speak Bahasa Indonesia and Melayu, born and raised in Indonesia, and a little
-      Chinese. I am learning Rust for fun, building a real scheduler and a packet IO demo. I hold US
-      citizenship and I am clearance-eligible. I am based in the LA area, and I am open to remote
-      and hybrid work. The same curiosity took me back to Stanford mid-career, and it made me the
-      first in my company to set up spec-driven development at work.`),
+      Standard Chinese. I am learning Rust for fun, building a real scheduler and a packet IO demo.
+      I hold US citizenship and am clearance-eligible, based in the LA area and open to remote and
+      hybrid work. The same curiosity took me back to Stanford mid-career, and it made me the first
+      in my company to set up spec-driven development at work.`),
     question: "What's something about Ricky that doesn't show up on a resume?",
   },
   {
@@ -112,10 +111,11 @@ export const intro: IntroProps = {
     <>
       You need a leader whose people skills show up in the numbers. The two graphs below make that
       case. They plot where I land on a people axis and on a task axis: a Transformer on people, a
-      Transactor on tasks. That position is an operating philosophy, built in four places. It comes
-      from the structural discipline from architecture, the telemetry rigor from AirIQ, the
-      planet-scale ceiling from CheetahMail, and the durability bar from the mission-critical
-      Experian service. Check the systems behind it on the
+      Transactor on tasks. That position is an operating philosophy with four sources: architecture,
+      where I learned to plan the structure before building; AirIQ, where I learned to instrument
+      what I ship; CheetahMail, where I first built for traffic at planetary scale; and the
+      mission-critical Experian service, which set my bar for how long systems should last. Check
+      the systems behind it on the
       <Link href="/portfolio" title="Portfolio">
         Portfolio
       </Link>
@@ -160,7 +160,7 @@ export const layout: LayoutProps = {
   ],
   */
   schema,
-  title: 'About Ricky - Leadership Skills That Deliver',
+  title: 'About Ricky - Measurable Leadership Skills',
 };
 
 export const paragraphs = [

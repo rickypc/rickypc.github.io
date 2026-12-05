@@ -11,10 +11,8 @@ type AdmonitionProps = {
 
 /**
  * Minimal mock \@theme/Admonition component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The \@theme/Admonition component.
+ * @param props - The component props.
+ * @returns The \@theme/Admonition component.
  */
 export default function Admonition({
   children,

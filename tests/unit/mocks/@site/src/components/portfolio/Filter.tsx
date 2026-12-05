@@ -13,10 +13,8 @@ type FilterProps = {
 
 /**
  * Minimal mock portfolio/Filter component that renders children.
- * @param {FilterProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The portfolio/Filter component.
+ * @param props - The component props.
+ * @returns The portfolio/Filter component.
  */
 export default function PortfolioFilter({ current, onClick }: FilterProps): ReactElement {
   const combine = [

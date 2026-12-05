@@ -16,10 +16,8 @@ type PillsProps = {
 
 /**
  * Minimal mock common/Pills component that renders children.
- * @param {PillsProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Pills component.
+ * @param props - The component props.
+ * @returns The common/Pills component.
  */
 export default function Pills({
   active,

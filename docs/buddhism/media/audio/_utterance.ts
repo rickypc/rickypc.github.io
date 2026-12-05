@@ -81,8 +81,8 @@ const transliterations = {
 
 /**
  * Prepares text for TTS by transliterating and adjusting pronunciation.
- * @param {string} value - Raw input text.
- * @returns {string} Normalized text for TTS.
+ * @param value - Raw input text.
+ * @returns Normalized text for TTS.
  */
 export default function utterance(value: string) {
   let response = value.toLowerCase();

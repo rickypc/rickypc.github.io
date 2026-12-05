@@ -9,6 +9,12 @@ type Commentary = { color?: string; style?: string; text: string };
 
 type Commentaries = Array<Commentary | string> | string;
 
+/**
+ * Joins a phrase's children into newline-separated text with an infix between them.
+ * @param phrase - The React phrase node whose children carry the text.
+ * @param infix - The separator inserted between non-final children.
+ * @returns The joined phrase text, one child per line.
+ */
 export const body = (phrase: PropsWithChildren, infix: string = '।') => {
   const group = Array.isArray(phrase.children) ? phrase.children : [phrase.children];
   const last = group.length - 1;
@@ -20,6 +26,11 @@ export const body = (phrase: PropsWithChildren, infix: string = '।') => {
     .join('\n');
 };
 
+/**
+ * Wraps commentary entries into an instruction block.
+ * @param commentaries - The commentary text, or a list of commentary entries.
+ * @returns A pdfMake object holding the instruction entries.
+ */
 export const instruction = (commentaries: Commentaries) => ({
   text: [
     ...(Array.isArray(commentaries) ? commentaries : [commentaries]).map((text) =>
@@ -29,6 +40,12 @@ export const instruction = (commentaries: Commentaries) => ({
 });
 
 // After instruction assignment.
+/**
+ * Builds a section header from a title and its optional commentaries.
+ * @param title - The section heading text.
+ * @param commentaries - The optional commentary text, or a list of commentary entries.
+ * @returns The header pdfMake object.
+ */
 export const header = (title: string, commentaries: Commentaries = '') =>
   commentaries?.length
     ? {
@@ -37,6 +54,13 @@ export const header = (title: string, commentaries: Commentaries = '') =>
       }
     : { style: ['section', 'section-set'], text: title };
 
+/**
+ * Builds the main body rows for a phrase and its repetition count.
+ * @param sanskrit - The Sanskrit phrase content.
+ * @param transliteration - The transliterated phrase content.
+ * @param repetition - How many times the phrase repeats.
+ * @returns The phrase rows, with the repetition row when repeated.
+ */
 export const main = (sanskrit: Commentaries, transliteration: Commentaries, repetition = 0) => [
   { style: 'sanskrit', text: sanskrit },
   repetition
@@ -50,6 +74,14 @@ export const main = (sanskrit: Commentaries, transliteration: Commentaries, repe
     : { style: ['phrase', 'phrase-set'], text: transliteration },
 ];
 
+/**
+ * Loads a phrase module and builds its header and main rows.
+ * @param path - The phrase module path to import.
+ * @param commentaries - The optional commentary text, or a list of commentary entries.
+ * @param repetition - The repeat count, defaulting to the module value.
+ * @param title - The title overriding the module title.
+ * @returns The header and main rows for the phrase.
+ */
 export const phrase = async (
   path: string,
   commentaries: Commentaries = '',
@@ -72,6 +104,14 @@ export const phrase = async (
   ];
 };
 
+/**
+ * Loads a phrase module and splits it into two continued halves.
+ * @param path - The phrase module path to import.
+ * @param commentaries - The optional commentary text, or a list of commentary entries.
+ * @param repetition - The repeat count, defaulting to the module value.
+ * @param title - The title overriding the module title.
+ * @returns Two row groups, the second one marked as continued.
+ */
 export const phrases = async (
   path: string,
   commentaries: Commentaries = '',
@@ -103,8 +143,8 @@ export const phrases = async (
 
 /**
  * Converts a string to proper case: first uppercase, the rest lowercase.
- * @param {string} value - The input text to transform.
- * @returns {string} The properly cased string.
+ * @param value - The input text to transform.
+ * @returns The properly cased string.
  */
 export function properCase(value: string) {
   return `${value?.length ? value?.[0]?.toUpperCase() : ''}${value?.slice(1)?.toLowerCase()}`;

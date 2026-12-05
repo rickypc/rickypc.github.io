@@ -9,10 +9,8 @@ import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Minimal mock common/Intro component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Intro component.
+ * @param props - The component props.
+ * @returns The common/Intro component.
  */
 export function Intro({ children, ...rest }: PropsWithChildren): ReactElement {
   return (
@@ -24,10 +22,8 @@ export function Intro({ children, ...rest }: PropsWithChildren): ReactElement {
 
 /**
  * Minimal mock common/Preamble component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Preamble component.
+ * @param props - The component props.
+ * @returns The common/Preamble component.
  */
 export default function Preamble({
   children,

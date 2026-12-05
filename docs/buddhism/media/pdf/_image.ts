@@ -23,13 +23,12 @@ const pixels = 300 / 72;
 
 /**
  * Generates image object compatible with pdfMake document.
- * @param {object} img - Image metadata.
- * @param {number} img.height - Desired image height.
- * @param {string} img.path - Path to the image file.
- * @param {number} img.width - Desired image width.
- * @param {(path: string) => string} resolver - A module resolution function
- *   used to locate the image file.
- * @returns {object} pdfMake compatible image object.
+ * @param img - Image metadata.
+ * @param img.height - Desired image height.
+ * @param img.path - Path to the image file.
+ * @param img.width - Desired image width.
+ * @param resolver - A module resolution function used to locate the image file.
+ * @returns pdfMake compatible image object.
  */
 export default async function image(
   img: Image,

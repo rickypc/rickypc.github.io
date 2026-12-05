@@ -66,10 +66,8 @@ export const animate = mock();
 
 /**
  * Minimal mock motion/react/AnimatePresence component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The motion/react/AnimatePresence component.
+ * @param props - The component props.
+ * @returns The motion/react/AnimatePresence component.
  */
 export function AnimatePresence({ children }: PropsWithChildren): ReactElement {
   return <>{children}</>;
@@ -81,10 +79,8 @@ export const domMax = {};
 
 /**
  * Minimal mock motion/react/LayoutGroup component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The motion/react/LayoutGroup component.
+ * @param props - The component props.
+ * @returns The motion/react/LayoutGroup component.
  */
 export function LayoutGroup({ children }: PropsWithChildren): ReactElement {
   return <>{children}</>;
@@ -92,10 +88,8 @@ export function LayoutGroup({ children }: PropsWithChildren): ReactElement {
 
 /**
  * Minimal mock motion/react/LazyMotion component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The motion/react/LazyMotion component.
+ * @param props - The component props.
+ * @returns The motion/react/LazyMotion component.
  */
 export function LazyMotion({ children }: PropsWithChildren): ReactElement {
   return <>{children}</>;
@@ -226,10 +220,8 @@ export const motionConfigProps: { [key: string]: unknown } = {};
 
 /**
  * Minimal mock motion/react/MotionConfig component that records props and renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The motion/react/MotionConfig component.
+ * @param props - The component props.
+ * @returns The motion/react/MotionConfig component.
  */
 export function MotionConfig({ children, ...props }: PropsWithChildren): ReactElement {
   Object.assign(motionConfigProps, props);

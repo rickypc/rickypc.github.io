@@ -29,9 +29,9 @@ const getDuration = (ref: RefObject<HTMLAudioElement | null>) => {
 
 /**
  * Custom hook for managing audio playback.
- * @param {string} path - The source URL of the audio definition file.
- * @param {number} [volume] - Initial volume level (0-1).
- * @returns {AudioResponse} Audio controls and state.
+ * @param path - The source URL of the audio definition file.
+ * @param [volume] - Initial volume level (0-1).
+ * @returns Audio controls and state.
  */
 export default function useAudio(path: string, volume = 1): AudioResponse {
   const alias = `#${tail(path, '/buddhism')}`;

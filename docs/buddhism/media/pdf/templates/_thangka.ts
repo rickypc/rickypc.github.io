@@ -53,9 +53,22 @@ export const BASE_GEOMETRY = Object.freeze({
   lineHeight: 0.85,
 });
 
+/**
+ * Resolves the thangka font sizes for a language.
+ * @param context - The language props carrying its typography overrides.
+ * @returns The resolved font sizes.
+ */
 export const languageFontSizes = (context: LanguageProps): Typography =>
   context?.typography?.thangka || BASE_GEOMETRY.fontSizes;
 
+/**
+ * Resolves the merged geometry for a language.
+ * @param lang - The language code selecting the geometry.
+ * @param sanskrit - The Sanskrit language props.
+ * @param tibetan - The Tibetan language props.
+ * @param transliteration - The transliteration props, used as the fallback.
+ * @returns The geometry for the language.
+ */
 export const languageGeometry = (
   lang: string,
   sanskrit: LanguageProps,
@@ -93,8 +106,8 @@ export const languageGeometry = (
 
 /**
  * Generates a pdfMake object for `thangka backside mantra`.
- * @param {string} path - Multilingual file path.
- * @returns {object} A pdfMake compatible object.
+ * @param path - Multilingual file path.
+ * @returns A pdfMake compatible object.
  */
 export default async function thangka(path: string) {
   const {

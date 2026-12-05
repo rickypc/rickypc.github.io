@@ -7,8 +7,7 @@ import type { ReactElement } from 'react';
 
 /**
  * Minimal mock timeline/Content component that renders children.
- * @returns {ReactElement}
- *   The timeline/Content component.
+ * @returns The timeline/Content component.
  */
 export default function TimelineContent(): ReactElement {
   return <div data-testid="content">timeline.content</div>;

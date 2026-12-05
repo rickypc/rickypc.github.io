@@ -20,11 +20,11 @@ export type PlaybackProps = {
 
 /**
  * Renders the `Pause` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrPause(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -46,11 +46,11 @@ function GrPause(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Play` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrPlay(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -68,11 +68,11 @@ function GrPlay(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Resume` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrResume(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -94,11 +94,11 @@ function GrResume(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Stop` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrStop(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -121,8 +121,8 @@ const strokeDasharray = 2 * Math.PI * radius;
  * Pronunciation player under the home greeting and beside each phrase: a play, pause, or resume
  * button, a stop button while playback runs, and a ring tracking how much of the clip is left. The
  * ring's dash offset is a spring-driven motion value derived from the audio hook's progress.
- * @param {PlaybackProps} props - The clip path, an optional class, and the volume multiplier.
- * @returns {ReactElement | null} The controls, or nothing when the clip is missing.
+ * @param props - The clip path, an optional class, and the volume multiplier.
+ * @returns The controls, or nothing when the clip is missing.
  */
 export default memo(function Playback({
   className,

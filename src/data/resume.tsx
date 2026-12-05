@@ -24,11 +24,11 @@ type HeadingType = HeadingProps['as'];
 
 /**
  * Renders the `Testimonials` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function BsChatQuote(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -55,11 +55,11 @@ function BsChatQuote(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Leadership` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function BsGraphUpArrow(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -80,11 +80,11 @@ function BsGraphUpArrow(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Location` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function FaLocationDot(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -104,11 +104,11 @@ function FaLocationDot(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Certifications` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrCertificate(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -129,11 +129,11 @@ function GrCertificate(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Summary` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function HiOutlineIdentification(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -161,11 +161,11 @@ function HiOutlineIdentification(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Skills` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function HiOutlineWrenchScrewdriver(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -193,11 +193,11 @@ function HiOutlineWrenchScrewdriver(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Globe` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function LiaGlobeAmericasSolid(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -217,11 +217,11 @@ function LiaGlobeAmericasSolid(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Experience` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function MdOutlineWorkHistory(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -249,11 +249,11 @@ function MdOutlineWorkHistory(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Education` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function PiGraduationCapBold(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -273,11 +273,11 @@ function PiGraduationCapBold(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Core Strengths` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function TbTargetArrow(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -324,8 +324,7 @@ export const certifications = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <GrCertificate />
-        Certifications
+        <GrCertificate /> Certifications
       </>
     ),
   },
@@ -516,8 +515,7 @@ export const educations = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <PiGraduationCapBold />
-        Education
+        <PiGraduationCapBold /> Education
       </>
     ),
   },
@@ -631,8 +629,7 @@ export const experiences = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <MdOutlineWorkHistory />
-        Experience
+        <MdOutlineWorkHistory /> Experience
       </>
     ),
   },
@@ -774,8 +771,8 @@ export const faqItems: FaqItems[] = [
 
 /**
  * Assembles the resume page header: contact icons and links, the name heading, and the role line.
- * @param {HeaderProps} props - The site config; its navbar items supply the social hrefs.
- * @returns {object} The contacts, heading, and roles fragments.
+ * @param props - The site config; its navbar items supply the social hrefs.
+ * @returns The contacts, heading, and roles fragments.
  */
 export const header = ({ siteConfig }: HeaderProps) => {
   const items = (siteConfig.themeConfig as ThemeConfig).navbar?.items || [];
@@ -869,8 +866,7 @@ export const leadership = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <BsGraphUpArrow />
-        Leadership
+        <BsGraphUpArrow /> Leadership
       </>
     ),
   },
@@ -908,8 +904,7 @@ export const preamble = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <HiOutlineIdentification />
-        Summary
+        <HiOutlineIdentification /> Summary
       </>
     ),
   },
@@ -919,40 +914,33 @@ export const skills = {
   children: (
     <ul>
       <li>
-        <strong>Cloud & Infrastructure:</strong>
-        AWS Fargate, Lambda, API Gateway, ALB, Route 53, S3, VPC
+        <strong>Cloud & Infrastructure:</strong> AWS Fargate, Lambda, API Gateway, ALB, Route 53,
+        S3, VPC
       </li>
       <li>
-        <strong>Event-Driven Systems:</strong>
-        Kinesis, Firehose, EventBridge, SQS, SNS
+        <strong>Event-Driven Systems:</strong> Kinesis, Firehose, EventBridge, SQS, SNS
       </li>
       <li>
-        <strong>Databases:</strong>
-        DynamoDB, MySQL, Oracle, SQL Server
+        <strong>Databases:</strong> DynamoDB, MySQL, Oracle, SQL Server
       </li>
       <li>
-        <strong>Languages:</strong>
-        Python, Go (Golang), C#, PHP, TypeScript, Node.js
+        <strong>Languages:</strong> Python, Go (Golang), C#, PHP, TypeScript, Node.js
       </li>
       <li>
-        <strong>AI & Modern Tooling:</strong>
-        AWS Bedrock
+        <strong>AI & Modern Tooling:</strong> AWS Bedrock
       </li>
       <li>
-        <strong>Observability:</strong>
-        Datadog (APM, logs, metrics, dashboards)
+        <strong>Observability:</strong> Datadog (APM, logs, metrics, dashboards)
       </li>
       <li>
-        <strong>Architecture:</strong>
-        Distributed systems, microservices, event-driven design, serverless
+        <strong>Architecture:</strong> Distributed systems, microservices, event-driven design,
+        serverless
       </li>
       <li>
-        <strong>DevOps:</strong>
-        Docker, CI/CD, Git workflows
+        <strong>DevOps:</strong> Docker, CI/CD, Git workflows
       </li>
       <li>
-        <strong>Front-End:</strong>
-        React, HTML5, CSS
+        <strong>Front-End:</strong> React, HTML5, CSS
       </li>
     </ul>
   ),
@@ -960,8 +948,7 @@ export const skills = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <HiOutlineWrenchScrewdriver />
-        Skills
+        <HiOutlineWrenchScrewdriver /> Skills
       </>
     ),
   },
@@ -1039,8 +1026,7 @@ export const strengths = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <TbTargetArrow />
-        Core Strengths
+        <TbTargetArrow /> Core Strengths
       </>
     ),
   },
@@ -1057,8 +1043,7 @@ export const testimonials = {
     as: 'h2' as HeadingType,
     children: (
       <>
-        <BsChatQuote />
-        Testimonials
+        <BsChatQuote /> Testimonials
       </>
     ),
   },

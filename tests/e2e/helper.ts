@@ -45,6 +45,11 @@ export type Options = Partial<PlaywrightTestArgs> &
     url?: string;
   };
 
+/**
+ * Closes the serial browser context created for the surrounding suite.
+ * @param context - The browser context to close.
+ * @returns A promise resolved once the context is closed.
+ */
 export const afterAll = async (context: BrowserContext) => context?.close();
 
 // Measurement endpoints never settle in some environments and skew real analytics; block the
@@ -148,6 +153,12 @@ const audioSpectrogram = (path: string): Promise<Buffer> =>
       .on('error', reject);
   });
 
+/**
+ * Runs a callback over every index below count in parallel.
+ * @param count - The number of indices to generate.
+ * @param callback - The callback invoked with each index.
+ * @returns A promise resolved with every mapped result.
+ */
 export const band = async <T>(count: number, callback: BandCallback<number, T>) =>
   Promise.all([...Array(count).keys()].map(callback));
 
@@ -159,6 +170,11 @@ const blockTrackers = async (target: Page | BrowserContext): Promise<void> => {
   await target.route(COLLECT, (route: Route) => route.abort());
 };
 
+/**
+ * Provisions the serial browser context and page for the surrounding suite.
+ * @param options - The suite options carrying the browser and target url.
+ * @returns A promise resolved with the new context and page.
+ */
 export const beforeAll = async (options: Options) => {
   const context = await (options.browser as Browser).newContext();
   await blockTrackers(context);
@@ -200,6 +216,11 @@ const drawn = async ({ page, selector, timeout = 775 }: Options): Promise<void> 
 
 export { type BrowserContext, expect, type Page };
 
+/**
+ * Asserts the audio signature and spectrogram against stored snapshots.
+ * @param options - The assertion options carrying url, file, and testInfo.
+ * @returns A promise resolved once both snapshots match.
+ */
 export const hasAudio = async (options: Options) => {
   const signature = Buffer.from(
     JSON.stringify(await audioMetadata(options.url as string), null, 2),
@@ -254,6 +275,11 @@ const hasDesktopNavigations = async (nav: Locators, theme: Locators) => {
   await expect(theme.mobile.getByRole('button', { name: 'light mode' })).toBeHidden();
 };
 
+/**
+ * Asserts the header headline and description against stored snapshots.
+ * @param options - The assertion options carrying the page under test.
+ * @returns A promise resolved once both snapshots match.
+ */
 export const hasHeader = async (options: Options) => {
   expect(await (options.page as Page).textContent('main header h1')).toMatchSnapshot(
     'header-headline.txt',
@@ -263,6 +289,11 @@ export const hasHeader = async (options: Options) => {
   );
 };
 
+/**
+ * Asserts the JSON-LD graph exposes the expected schema types and FAQ id.
+ * @param options - The assertion options carrying the page and expected types.
+ * @returns A promise resolved once every expected type is present.
+ */
 export const hasJsonLd = async (options: Options) => {
   const scripts = await (options.page as Page).$$eval('script[type="application/ld+json"]', (els) =>
     els.map((el) => el.textContent || ''),
@@ -288,6 +319,11 @@ export const hasJsonLd = async (options: Options) => {
   });
 };
 
+/**
+ * Asserts the head metadata and document title against stored snapshots.
+ * @param options - The assertion options carrying the page under test.
+ * @returns A promise resolved once every snapshot matches.
+ */
 export const hasMetadatas = async (options: Options) => {
   expect(
     // biome-ignore lint/security/noSecrets: -
@@ -345,6 +381,11 @@ const hasMobileNavigations = async (nav: Locators, theme: Locators) => {
   await expect(theme.mobile.getByRole('button', { name: 'light mode' })).toBeVisible();
 };
 
+/**
+ * Asserts every converted PDF page image against stored snapshots.
+ * @param options - The assertion options carrying url, pages, and file.
+ * @returns A promise resolved once every page snapshot matches.
+ */
 export const hasPdf = async (options: Options) => {
   const images = await pdfToPng(options.url as string);
   expect(images).toHaveLength(options.pages as number);
@@ -363,6 +404,11 @@ export const hasPdf = async (options: Options) => {
   );
 };
 
+/**
+ * Drives the media play/pause toggle and asserts its title transitions.
+ * @param options - The assertion options carrying the page and control selector.
+ * @returns A promise resolved once playback toggles back to play.
+ */
 export const hasPlayback = async (options: Options) => {
   await (options.page as Page).goto(`${options.url}?docusaurus-data-volume=silent`, {
     waitUntil: 'domcontentloaded',
@@ -386,6 +432,11 @@ export const hasPlayback = async (options: Options) => {
   await expect(toggle).toHaveAttribute('title', /play/i);
 };
 
+/**
+ * Prints the current page to PDF and asserts the resulting page images.
+ * @param options - The print options carrying the page, url, and browser name.
+ * @returns A promise resolved once every printed page snapshot matches.
+ */
 export const hasPrint = async (options: Options) => {
   test.skip(options.browserName !== 'chromium', 'Print only works in Chromium');
   (options.testInfo as TestInfo).setTimeout(60000);
@@ -417,6 +468,11 @@ export const hasPrint = async (options: Options) => {
   );
 };
 
+/**
+ * Asserts the full-page theme screenshot against stored snapshots.
+ * @param options - The screenshot options carrying the page, url, and theme.
+ * @returns A promise resolved once the screenshot matches.
+ */
 export const hasScreenshot = async (options: Options) => {
   const screenshotOptions: PageScreenshotOptions = { fullPage: true, scale: 'css' };
   const themeLower = (options.theme as string).toLowerCase();
@@ -442,6 +498,11 @@ export const hasScreenshot = async (options: Options) => {
   );
 };
 
+/**
+ * Asserts the current page url matches the configured base url.
+ * @param options - The assertion options carrying the page and target url.
+ * @returns A promise resolved with the url assertion result.
+ */
 export const hasUrl = async (options: Options) =>
   expect(options.page as Page).toHaveURL(`${options.baseURL}${options.url}`);
 
@@ -449,6 +510,11 @@ const mobile = (testInfo: Options['testInfo']) =>
   /^mobile/i.test(testInfo?.project?.name as string);
 
 // After mobile assingment.
+/**
+ * Asserts the active navigation link carries the expected active class.
+ * @param options - The navigation options carrying the page and testInfo.
+ * @returns A promise resolved once the active class assertion passes.
+ */
 export const hasActiveNavigation = async (options: Options) => {
   const patterns: Record<string, RegExp> = {};
   if (mobile(options.testInfo)) {
@@ -464,6 +530,11 @@ export const hasActiveNavigation = async (options: Options) => {
   }
 };
 
+/**
+ * Asserts the desktop or mobile navigation links and the theme toggle.
+ * @param options - The navigation options carrying the page, url, and testInfo.
+ * @returns A promise resolved once every navigation assertion passes.
+ */
 export const hasNavigations = async (options: Options) => {
   await (options.page as Page).goto(options.url as string, { waitUntil: 'domcontentloaded' });
 

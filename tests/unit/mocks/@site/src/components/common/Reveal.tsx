@@ -7,10 +7,8 @@ import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Minimal mock common/Reveal component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Reveal component.
+ * @param props - The component props.
+ * @returns The common/Reveal component.
  */
 export default function Reveal({ children, ...rest }: PropsWithChildren): ReactElement {
   return (

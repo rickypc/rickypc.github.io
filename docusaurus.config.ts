@@ -16,7 +16,7 @@ const config: Config = {
   baseUrl: '/',
   deploymentBranch: 'gh-pages',
   favicon: 'img/favicon.ico',
-  future: { faster: { swcJsLoader: false }, v4: true },
+  future: { v4: true },
   /*
   headTags: [
     { attributes: { href: 'https://counterapi.com', rel: 'preconnect' }, tagName: 'link' },
@@ -43,6 +43,7 @@ const config: Config = {
   plugins: [
     require.resolve('#root/src/plugins/article-schema.ts'),
     require.resolve('#root/src/plugins/media/index.ts'),
+    require.resolve('#root/src/plugins/smart-space.ts'),
   ],
   presets: [
     [

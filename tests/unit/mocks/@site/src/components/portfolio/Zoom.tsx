@@ -12,10 +12,8 @@ type ZoomProps = {
 
 /**
  * Minimal mock portfolio/Zoom component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The portfolio/Zoom component.
+ * @param props - The component props.
+ * @returns The portfolio/Zoom component.
  */
 export default function PortfolioZoom({
   children,

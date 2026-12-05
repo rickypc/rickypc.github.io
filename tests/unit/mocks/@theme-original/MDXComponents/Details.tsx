@@ -7,10 +7,8 @@ import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Minimal mock \@theme-original/MDXComponents/Details component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The \@theme-original/MDXComponents/Details component.
+ * @param props - The component props.
+ * @returns The \@theme-original/MDXComponents/Details component.
  */
 export default function Details({ children }: PropsWithChildren): ReactElement {
   return <div data-testid="mdx-details">{children}</div>;

@@ -56,8 +56,7 @@ const capOutcome = (outcome: ToolOutcome | undefined): ToolOutcome => {
 
 /**
  * Reads the host `modelContext` object that WebMCP tool registration needs.
- * @returns {ModelContext | undefined} The context, or undefined during SSR and on hosts that
- *   expose none.
+ * @returns The context, or undefined during SSR and on hosts that expose none.
  */
 export const getModelContext = (): ModelContext | undefined => {
   if (typeof document === 'undefined') {
@@ -79,13 +78,13 @@ const messageOf = (error: unknown): string =>
 export const MODEL_CONTEXT_RESULT_CAP = 12;
 
 /**
- * Builds the same-origin navigation tool for one domain so the pages and docs mounts
- * share one matcher and one allowance of routes.
- * @param {object} options - The routes the agent may reach, the router push, and the domain.
- * @param {readonly string[]} options.routes - The domain's allowlisted routes.
- * @param {(path: string) => void} options.navigate - The router push wrapper.
- * @param {NavigateDomain} options.domain - Either 'doc' or 'page'.
- * @returns {ToolDescriptor} The domain-scoped navigate tool descriptor.
+ * Builds the same-origin navigation tool for one domain so the pages and docs mounts share one
+ * matcher and one allowance of routes.
+ * @param options - The routes the agent may reach, the router push, and the domain.
+ * @param options.routes - The domain's allowlisted routes.
+ * @param options.navigate - The router push wrapper.
+ * @param options.domain - Either 'doc' or 'page'.
+ * @returns The domain-scoped navigate tool descriptor.
  */
 export const navigateTool = (options: {
   domain: NavigateDomain;
@@ -134,14 +133,14 @@ const wrapTool = (descriptor: ToolDescriptor, signal: AbortSignal): ToolDescript
 });
 
 /**
- * Registers validated tool descriptors with the host model context and returns the
- * cancellation handle. The return union is deliberate: `undefined` means the context is
- * absent (or the caller's signal already aborted), `{ error }` means the descriptor list
- * was rejected, and an `AbortController` is a live registration.
- * @param {readonly ToolDescriptor[]} tools - The descriptors to register.
- * @param {object} [options] - A caller-owned abort signal that unregisters the tools early.
- * @param {AbortSignal} [options.signal] - The signal itself.
- * @returns {AbortController | { error: string } | undefined} Cancellation handle, or the failure reason.
+ * Registers validated tool descriptors with the host model context and returns the cancellation
+ * handle. The return union is deliberate: `undefined` means the context is absent (or the caller's
+ * signal already aborted), `{ error }` means the descriptor list was rejected, and an
+ * `AbortController` is a live registration.
+ * @param tools - The descriptors to register.
+ * @param [options] - A caller-owned abort signal that unregisters the tools early.
+ * @param [options.signal] - The signal itself.
+ * @returns Cancellation handle, or the failure reason.
  */
 export const registerTools = (
   tools: readonly ToolDescriptor[],

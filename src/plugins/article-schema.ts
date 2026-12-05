@@ -13,10 +13,10 @@ type ArticleDatesContent = { dates: ArticleDates };
 
 /**
  * Derives each routed page's publish and modify dates from git history.
- * @param {string[]} sources - Content file paths relative to the site directory.
- * @param {string} siteDir - Absolute site directory used to resolve each source on disk.
- * @returns {Promise<ArticleDates>} The dates map keyed by routed URL (see `urlFor`), falling back
- *   to `now` for untracked or git-unavailable files.
+ * @param sources - Content file paths relative to the site directory.
+ * @param siteDir - Absolute site directory used to resolve each source on disk.
+ * @returns The dates map keyed by routed URL (see `urlFor`), falling back to `now` for untracked or
+ *   git-unavailable files.
  */
 async function articleDates(sources: string[], siteDir: string): Promise<ArticleDates> {
   const dates: ArticleDates = {};
@@ -40,11 +40,9 @@ async function articleDates(sources: string[], siteDir: string): Promise<Article
 
 /**
  * Fetches a file's oldest or newest git commit date.
- * @param {string} file - Absolute path of the file to inspect.
- * @param {'oldest' | 'newest'} age - 'oldest' selects the first commit (publish date), 'newest' the
- *   last (modify date).
- * @returns {Promise<Date | null>} The commit date, or null when the file is untracked or git is
- *   unavailable.
+ * @param file - Absolute path of the file to inspect.
+ * @param age - 'oldest' selects the first commit (publish date), 'newest' the last (modify date).
+ * @returns The commit date, or null when the file is untracked or git is unavailable.
  */
 async function commitDate(file: string, age: 'oldest' | 'newest'): Promise<Date | null> {
   try {
@@ -57,10 +55,10 @@ async function commitDate(file: string, age: 'oldest' | 'newest'): Promise<Date 
 
 /**
  * Maps a content file path to its routed URL.
- * @param {string} source - File path relative to the site directory, such as
- *   `docs/buddhism/x/y.mdx` or `src/pages/about/index.tsx`.
- * @returns {string | undefined} The routed URL with a trailing slash (the home page maps to `/`),
- *   or undefined for non-routed sources.
+ * @param source - File path relative to the site directory, such as `docs/buddhism/x/y.mdx` or
+ *   `src/pages/about/index.tsx`.
+ * @returns The routed URL with a trailing slash (the home page maps to `/`), or undefined for
+ *   non-routed sources.
  */
 export function urlFor(source: string): string | undefined {
   const docs = source.match(/^docs\/(.+)\.(mdx|md)$/);
@@ -78,9 +76,9 @@ export function urlFor(source: string): string | undefined {
  * routed docs and pages source (skipping `_`-prefixed partials), derives each file's oldest and
  * newest commit dates, and publishes them under the `dates` key so
  * `usePluginData('article-schema')` can drive `BlogPosting` schema emission at render time.
- * @param {LoadContext} siteDir - The absolute site directory from the Docusaurus load context.
- * @returns {Promise<Plugin<ArticleDatesContent>>} The plugin definition whose `loadContent`
- *   computes and `contentLoaded` publishes the dates map.
+ * @param siteDir - The absolute site directory from the Docusaurus load context.
+ * @returns The plugin definition whose `loadContent` computes and `contentLoaded` publishes the
+ *   dates map.
  */
 export default async function articleSchema({ siteDir }: LoadContext) {
   return {

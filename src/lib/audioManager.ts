@@ -19,16 +19,11 @@ class AudioManager {
   }
 
   /**
-   * Gradually increases an audio volume from its current level up to the
-   * original volume.
-   * @param {HTMLAudioElement} audio - The audio element whose volume will be
-   *   faded in.
-   * @param {number} volume - The final volume level to reach at the end of the
-   *   fade.
-   * @param {number} duration - Number of incremental steps used to reach
-   *   the original volume.
-   * @returns {Promise<void>} A promise that resolves once the fade-in
-   *   completes.
+   * Gradually increases an audio volume from its current level up to the original volume.
+   * @param audio - The audio element whose volume will be faded in.
+   * @param volume - The final volume level to reach at the end of the fade.
+   * @param duration - Number of incremental steps used to reach the original volume.
+   * @returns A promise that resolves once the fade-in completes.
    */
   private static fadeIn(audio: HTMLAudioElement, volume: number, duration: number): Promise<void> {
     const step = volume / duration;
@@ -46,11 +41,10 @@ class AudioManager {
 
   /**
    * Gradually reduces the audio volume to zero over a specified duration.
-   * @param {HTMLAudioElement} audio - The audio element whose volume will be
-   *   faded out.
-   * @param {number} volume - The starting volume before fading begins.
-   * @param {number} duration - Number of steps used to fade out the volume.
-   * @returns {Promise<void>} Resolves when the fade-out process completes.
+   * @param audio - The audio element whose volume will be faded out.
+   * @param volume - The starting volume before fading begins.
+   * @param duration - Number of steps used to fade out the volume.
+   * @returns Resolves when the fade-out process completes.
    */
   private static fadeOut(audio: HTMLAudioElement, volume: number, duration: number): Promise<void> {
     const step = volume / duration;
@@ -66,12 +60,11 @@ class AudioManager {
   }
 
   /**
-   * Fades out the audio volume, pauses playback, and restores the original
-   * volume. Ensures a smooth pause without producing click or pop artifacts.
-   * @param {MaybeAudio} audio - The audio element to pause, or
-   *   null/undefined.
-   * @param {number} [duration] - Number of steps used to fade out the volume.
-   * @returns {Promise<void>} Resolves once fading and pausing are complete.
+   * Fades out the audio volume, pauses playback, and restores the original volume. Ensures a smooth
+   * pause without producing click or pop artifacts.
+   * @param audio - The audio element to pause, or null/undefined.
+   * @param [duration] - Number of steps used to fade out the volume.
+   * @returns Resolves once fading and pausing are complete.
    */
   // biome-ignore lint/style/useThisInClassMethods: -
   async pause(audio: MaybeAudio, duration = 30) {
@@ -85,16 +78,12 @@ class AudioManager {
   }
 
   /**
-   * Plays an audio with a smooth fade-in. If another audio element is
-   * currently active, it is faded out and paused first. The method sets the
-   * active audio, starts playback at zero volume, and fades it up to its
-   * original volume.
-   * @param {MaybeAudio} audio - The audio element to play, or
-   *   null/undefined.
-   * @param {number} [duration] - Number of incremental steps used to fade in
-   *   the volume.
-   * @returns {Promise<void>} A promise that resolves once playback and fade-in
-   *   are complete.
+   * Plays an audio with a smooth fade-in. If another audio element is currently active, it is faded
+   * out and paused first. The method sets the active audio, starts playback at zero volume, and
+   * fades it up to its original volume.
+   * @param audio - The audio element to play, or null/undefined.
+   * @param [duration] - Number of incremental steps used to fade in the volume.
+   * @returns A promise that resolves once playback and fade-in are complete.
    */
   async play(audio: MaybeAudio, duration = 30) {
     if (!audio) {

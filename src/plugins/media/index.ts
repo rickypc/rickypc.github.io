@@ -84,8 +84,6 @@ type Track = {
   track: number;
 };
 
-type WebpackRule = { test?: unknown; use?: unknown[] };
-
 const algorithm = 'sha256';
 // 24 * 60 * 60 * 1000.
 export const MS_PER_DAY = 86400000;
@@ -98,9 +96,9 @@ const provenance = Buffer.from(readFileSync('.provenance', 'utf8').trim(), 'base
 /**
  * Resolve a file path relative to the site directory, applying custom import mappings if the path
  * matches a configured prefix.
- * @param {string} path - The original file path to resolve.
- * @param {string} siteDir - The root directory of the site.
- * @returns {string} The resolved absolute file path.
+ * @param path - The original file path to resolve.
+ * @param siteDir - The root directory of the site.
+ * @returns The resolved absolute file path.
  * @example
  * // Given imports = { 'alias/*': 'src/*' }
  * // fileResolve('alias/utils.ts', '/root')
@@ -121,7 +119,7 @@ export function fileResolve(path: string, siteDir: string): string {
 
 /**
  * Generates port and track metadata from audio entries.
- * @returns {AudioMetadata} Audio metadata.
+ * @returns Audio metadata.
  */
 export function generateAudioMetadata(): AudioMetadata {
   return audio.reduce(
@@ -171,15 +169,15 @@ export function generateAudioMetadata(): AudioMetadata {
 
 /**
  * Generate a single audio track using the configured context.
- * @param {AudioTrack} options - Options for audio track generator.
- * @param {string} options.generator - The audio generator engine to use.
- * @param {string} options.model - The model identifier used by the generator.
- * @param {string} options.path - The source file path.
- * @param {Map<string, number>} options.ports - Ports map.
- * @param {DocusaurusConfig} options.siteConfig - The site configuration.
- * @param {string} options.siteDir - Absolute path to the site directory.
- * @param {string} options.target - Path to the target file.
- * @param {Map<string, object>} options.tracks - Track metadata keyed by source path.
+ * @param options - Options for audio track generator.
+ * @param options.generator - The audio generator engine to use.
+ * @param options.model - The model identifier used by the generator.
+ * @param options.path - The source file path.
+ * @param options.ports - Ports map.
+ * @param options.siteConfig - The site configuration.
+ * @param options.siteDir - Absolute path to the site directory.
+ * @param options.target - Path to the target file.
+ * @param options.tracks - Track metadata keyed by source path.
  */
 export async function generateAudioTrack({
   generator,
@@ -282,10 +280,9 @@ export async function generateAudioTrack({
 
 /**
  * Get the last modified time of a file in milliseconds.
- * @param {string} path - The file system path to check.
- * @returns {Promise<number>} A promise that resolves to the file's last modified time in
- *   milliseconds since the UNIX epoch. If the file does not exist or an error occurs, the promise
- *   resolves to `0`.
+ * @param path - The file system path to check.
+ * @returns A promise that resolves to the file's last modified time in milliseconds since the UNIX
+ *   epoch. If the file does not exist or an error occurs, the promise resolves to `0`.
  */
 export async function lastModified(path: string): Promise<number> {
   // eslint-disable-next-line security/detect-non-literal-fs-filename
@@ -297,9 +294,9 @@ export async function lastModified(path: string): Promise<number> {
 /**
  * Recursively collects file paths from a given output directory and filters them using a glob
  * pattern.
- * @param {string} outDir - The root output directory to search within.
- * @param {string} pattern - A glob pattern used to filter files.
- * @returns {Promise<string[]>} An array of matching file paths.
+ * @param outDir - The root output directory to search within.
+ * @param pattern - A glob pattern used to filter files.
+ * @returns An array of matching file paths.
  */
 export async function outputPaths(outDir: string, pattern: string): Promise<string[]> {
   return glob(`**/${pattern}`, { absolute: true, cwd: outDir });
@@ -307,9 +304,9 @@ export async function outputPaths(outDir: string, pattern: string): Promise<stri
 
 /**
  * Inline above-the-fold CSS into generated HTML files.
- * @param {string} outDir - The output directory containing built HTML files.
- * @param {MultiBar} bars - A MultiBar instance used to render progress bars.
- * @returns {Promise<void>} Resolves when all HTML files have been processed.
+ * @param outDir - The output directory containing built HTML files.
+ * @param bars - A MultiBar instance used to render progress bars.
+ * @returns Resolves when all HTML files have been processed.
  */
 export async function inlineAboveFold(outDir: string, bars: MultiBar): Promise<void> {
   const bar = bars.create(
@@ -352,10 +349,10 @@ export async function inlineAboveFold(outDir: string, bars: MultiBar): Promise<v
 
 /**
  * Start a Piper HTTP server for a given model.
- * @param {string} siteDir - Absolute path to the site directory.
- * @param {string} model - Piper model filename (e.g. 'en_US-amy-medium').
- * @param {number} port - Port to run the server on.
- * @returns {Promise<ChildProcessWithoutNullStreams>} Resolves once the server is ready.
+ * @param siteDir - Absolute path to the site directory.
+ * @param model - Piper model filename (e.g. 'en_US-amy-medium').
+ * @param port - Port to run the server on.
+ * @returns Resolves once the server is ready.
  */
 export async function piperServer(
   siteDir: string,
@@ -407,12 +404,12 @@ export async function piperServer(
 /**
  * Determine whether a target file is considered stale based on the modification time of its
  * associated model file.
- * @param {object} options - Options for the model staleness check.
- * @param {string} options.model - Model name used to generate the target.
- * @param {string} options.siteDir - Root directory of the site.
- * @param {number} options.targetModified - Last modified timestamp of the target file.
- * @returns {Promise<boolean>} A promise that resolves to `true` if the model is newer than the
- *   target, otherwise `false`.
+ * @param options - Options for the model staleness check.
+ * @param options.model - Model name used to generate the target.
+ * @param options.siteDir - Root directory of the site.
+ * @param options.targetModified - Last modified timestamp of the target file.
+ * @returns A promise that resolves to `true` if the model is newer than the target, otherwise
+ *   `false`.
  */
 async function staleModel({ model, siteDir, targetModified }: StaleModel): Promise<boolean> {
   if (!model) {
@@ -429,12 +426,12 @@ async function staleModel({ model, siteDir, targetModified }: StaleModel): Promi
 /**
  * Determine whether a target file is considered stale based on the modification time of its
  * associated template file.
- * @param {object} options - Options for the template staleness check.
- * @param {string} options.siteDir - Root directory of the site.
- * @param {number} options.targetModified - Last modified timestamp of the target file.
- * @param {string} options.template - Template name used to generate the target.
- * @returns {Promise<boolean>} A promise that resolves to `true` if the template is newer than the
- *   target, otherwise `false`.
+ * @param options - Options for the template staleness check.
+ * @param options.siteDir - Root directory of the site.
+ * @param options.targetModified - Last modified timestamp of the target file.
+ * @param options.template - Template name used to generate the target.
+ * @returns A promise that resolves to `true` if the template is newer than the target, otherwise
+ *   `false`.
  */
 async function staleTemplate({
   siteDir,
@@ -451,15 +448,15 @@ async function staleTemplate({
 /**
  * Determine whether a target file is considered stale based on its existence, modification times of
  * related files, and a maximum age threshold.
- * @param {object} options - Options for staleness check.
- * @param {string} options.data - Path to the data file.
- * @param {number} options.maxAgeDays - Maximum allowed age in days before the target is stale.
- * @param {string} options.model - Model name used to generate the target.
- * @param {string} options.siteDir - Root directory of the site.
- * @param {string} options.template - Template name used to generate the target.
- * @param {string} options.target - Path to the target file.
- * @returns {Promise<boolean>} A promise that resolves to `true` if the target is missing, older
- *   than its data, model, or template, or past the age cutoff.
+ * @param options - Options for staleness check.
+ * @param options.data - Path to the data file.
+ * @param options.maxAgeDays - Maximum allowed age in days before the target is stale.
+ * @param options.model - Model name used to generate the target.
+ * @param options.siteDir - Root directory of the site.
+ * @param options.template - Template name used to generate the target.
+ * @param options.target - Path to the target file.
+ * @returns A promise that resolves to `true` if the target is missing, older than its data, model,
+ *   or template, or past the age cutoff.
  */
 export async function stale({
   data,
@@ -505,12 +502,12 @@ export async function stale({
 
 /**
  * Generate audio files.
- * @param {object} context - The Docusaurus load context.
- * @param {string} context.outDir - The output directory where generated files are located.
- * @param {object} context.siteConfig - The site configuration object.
- * @param {string} context.siteDir - The root directory of the site.
- * @param {MultiBar} bars - A MultiBar instance used to render progress bars.
- * @returns {Promise<void>} Resolves when all audios have been generated.
+ * @param context - The Docusaurus load context.
+ * @param context.outDir - The output directory where generated files are located.
+ * @param context.siteConfig - The site configuration object.
+ * @param context.siteDir - The root directory of the site.
+ * @param bars - A MultiBar instance used to render progress bars.
+ * @returns Resolves when all audios have been generated.
  */
 export async function generateAudio(
   { outDir, siteConfig, siteDir }: LoadContext,
@@ -605,12 +602,12 @@ export async function generateAudio(
 
 /**
  * Generate PDF files.
- * @param {object} context - The Docusaurus load context.
- * @param {string} context.outDir - The output directory where generated files are located.
- * @param {object} context.siteConfig - The site configuration object.
- * @param {string} context.siteDir - The root directory of the site.
- * @param {MultiBar} bars - A MultiBar instance used to render progress bars.
- * @returns {Promise<void>} Resolves when all PDFs have been generated.
+ * @param context - The Docusaurus load context.
+ * @param context.outDir - The output directory where generated files are located.
+ * @param context.siteConfig - The site configuration object.
+ * @param context.siteDir - The root directory of the site.
+ * @param bars - A MultiBar instance used to render progress bars.
+ * @returns Resolves when all PDFs have been generated.
  */
 export async function generatePdf(
   { outDir, siteConfig, siteDir }: LoadContext,
@@ -654,10 +651,10 @@ export async function generatePdf(
 
 /**
  * Generates PDFs and inline above-the-fold CSS, with progress bar.
- * @param {object} options - Post-build configuration.
- * @param {string} options.outDir - Directory to output generated PDFs.
- * @param {object} options.siteConfig - Docusaurus site configuration object.
- * @param {string} options.siteDir - Docusaurus site directory.
+ * @param options - Post-build configuration.
+ * @param options.outDir - Directory to output generated PDFs.
+ * @param options.siteConfig - Docusaurus site configuration object.
+ * @param options.siteDir - Docusaurus site directory.
  */
 export async function postBuild({ outDir, siteConfig, siteDir }: LoadContext): Promise<void> {
   const bars = new MultiBar({
@@ -684,35 +681,16 @@ export async function postBuild({ outDir, siteConfig, siteDir }: LoadContext): P
 }
 
 /**
- * Main entry for custom Docusaurus plugin. The configureWebpack lifecycle rewires the stock
- * Docusaurus JS rule to babel.config.ts before returning its webpack fragment, so JSX text keeps
- * HTML whitespace semantics.
- * @param {object} context - Docusaurus build context (e.g. webpack, CLI).
- * @returns {Plugin} The plugin interface with its lifecycle methods and name.
+ * Main entry for custom Docusaurus plugin. The configureWebpack lifecycle leaves the stock
+ * Docusaurus JS rule (SWC under v4/faster) untouched and returns its webpack fragment as-is.
+ * @param context - Docusaurus build context (e.g. webpack, CLI).
+ * @returns The plugin interface with its lifecycle methods and name.
  */
 export default function plugin(context: LoadContext): Plugin {
   return {
-    configureWebpack(config, isServer) {
-      // Replaces the stock Docusaurus JS rule loader so JSX text in .ts/.tsx sources keeps HTML
-      // whitespace semantics through babel.config.ts, wired to babelSmartSpace from
-      // src/plugins/smart-space. Docusaurus only consumes webpack.jsLoader from siteConfig, never
-      // from plugin fragments, so the rule must be rewired in place on the base config passed to
-      // this lifecycle.
-      const rules = config.module?.rules as WebpackRule[] | undefined;
-      const tsRule = rules?.find((rule) => String(rule?.test) === String(/\.[jt]sx?$/i));
-      if (!tsRule) {
-        throw new Error('Unable to find the Docusaurus JS rule to attach babel.config.ts.');
-      }
-      tsRule.use = [
-        {
-          loader: require.resolve('babel-loader'),
-          options: {
-            babelrc: false,
-            caller: { name: isServer ? 'server' : 'client' },
-            configFile: require.resolve('#root/babel.config.ts'),
-          },
-        },
-      ];
+    configureWebpack(_config, isServer) {
+      // The stock Docusaurus JS rule (SWC under v4/faster) is left untouched. Docusaurus only
+      // consumes webpack.jsLoader from siteConfig, never from plugin fragments.
       return {
         devServer: {
           compress: true,

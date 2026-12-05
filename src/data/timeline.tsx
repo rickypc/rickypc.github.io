@@ -359,8 +359,8 @@ export const timelines: TimelineProps[] = [
         the Experian CheetahMail Pinnacle award for engineering excellence, and was later promoted
         to Software Development Lead, driving team performance and technical excellence. The
         Pinnacle Award itself was earned for powering email at the scale of a billion messages a day
-        <span> - traffic that taught me how architecture holds at that volume.</span>
-        That scale is still the ceiling I measure new systems against. The
+        <span> - traffic that taught me how architecture holds at that volume.</span> That scale is
+        still the ceiling I measure new systems against. The
         <Link href="/portfolio" title="Portfolio">
           Portfolio
         </Link>

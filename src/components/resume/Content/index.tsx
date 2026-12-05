@@ -196,8 +196,7 @@ const Strengths = memo(function Strengths() {
 const Testimonial = memo(function Testimonial({ testimonial }: TestimonialProps) {
   return (
     <li>
-      &#34;
-      <Link href={`/stories#${testimonial.key}`}>{storyMap[testimonial.key].overview}</Link>
+      &#34; <Link href={`/stories#${testimonial.key}`}>{storyMap[testimonial.key].overview}</Link>
       &#34;
     </li>
   );

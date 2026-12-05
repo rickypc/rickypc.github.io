@@ -48,11 +48,11 @@ type WordsProps = {
 
 /**
  * Renders the `prayer wheel` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrCycle(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -74,11 +74,11 @@ function GrCycle(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `thangka backside mantra` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrDocumentImage(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -100,11 +100,11 @@ function GrDocumentImage(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `condensed prayer roll` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrDocumentStore(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -126,11 +126,11 @@ function GrDocumentStore(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `prayer roll` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function GrDocumentText(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -152,11 +152,11 @@ function GrDocumentText(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `print` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 export function GrPrint(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -178,8 +178,8 @@ export function GrPrint(props: IconBaseProps): ReactElement {
 
 /**
  * Instruction block: a collapsible picture when an image exists, otherwise the plain instruction.
- * @param {InstructionProps} props - The optional image and text plus the phrase transliteration.
- * @returns {ReactElement | undefined} The block, or nothing when neither image nor text is given.
+ * @param props - The optional image and text plus the phrase transliteration.
+ * @returns The block, or nothing when neither image nor text is given.
  */
 export const Instruction = memo(function Instruction({
   image,
@@ -271,9 +271,9 @@ const Support = memo(function Support({
 
 /**
  * One prayer phrase: its instruction, the transliterated block, and the download/playback row.
- * @param {PhraseProps} props - Source path, optional image/instruction/repetition, and the
- *   transliteration record that drives the phrase.
- * @returns {ReactElement | null} Nothing when the transliteration is missing.
+ * @param props - Source path, optional image/instruction/repetition, and the transliteration record
+ *   that drives the phrase.
+ * @returns Nothing when the transliteration is missing.
  */
 export default memo(function Phrase({
   image,
@@ -293,8 +293,8 @@ export default memo(function Phrase({
 
 /**
  * Formats the words of a transliteration as an inline comma-separated list.
- * @param {WordsProps} props - The transliteration record whose `children` hold the words.
- * @returns {ReactElement[]} One node per word, with `and ` before the last one.
+ * @param props - The transliteration record whose `children` hold the words.
+ * @returns One node per word, with `and ` before the last one.
  */
 export const Words = memo(function Words({ transliteration }: WordsProps) {
   return transliteration.children.split(' ').map((word: string, index: number, arr: string[]) => {

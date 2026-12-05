@@ -14,10 +14,8 @@ type CollapsibleProps = {
 
 /**
  * Minimal mock common/Collapsible component that renders children.
- * @param {CollapsibleProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Collapsible component.
+ * @param props - The component props.
+ * @returns The common/Collapsible component.
  */
 export default function Collapsible({
   active,

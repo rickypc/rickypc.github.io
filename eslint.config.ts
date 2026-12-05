@@ -58,10 +58,9 @@ const config: Linter.Config[] = [
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: { ecmaVersion: 2024, parser, sourceType: 'module' },
-  },
-  {
-    files: ['src/**/*.{ts,tsx}'],
     rules: {
+      'jsdoc/check-param-names': ['error', { checkDestructured: false }],
+      'jsdoc/no-types': 'error',
       'jsdoc/require-description': ['error', { contexts: requireJsdocContexts }],
       'jsdoc/require-jsdoc': [
         'error',
@@ -77,6 +76,9 @@ const config: Linter.Config[] = [
           },
         },
       ],
+      'jsdoc/require-param': ['error', { checkDestructured: false }],
+      'jsdoc/require-param-type': 'off',
+      'jsdoc/require-returns-type': 'off',
     },
   },
 ];

@@ -13,14 +13,11 @@ type LayoutProps = PropsWithChildren<{
 }>;
 
 /**
- * Minimal mock common/Layout component that renders children. Only the
- * DOM-safe props asserted by page tests are forwarded onto the wrapper
- * div; non-DOM props (faq, metadatas, schema) are dropped so React does
- * not warn about unknown attributes.
- * @param {LayoutProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Layout component.
+ * Minimal mock common/Layout component that renders children. Only the DOM-safe props asserted by
+ * page tests are forwarded onto the wrapper div; non-DOM props (faq, metadatas, schema) are dropped
+ * so React does not warn about unknown attributes.
+ * @param props - The component props.
+ * @returns The common/Layout component.
  */
 export default function Layout({
   children,

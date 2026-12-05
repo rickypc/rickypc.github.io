@@ -13,10 +13,8 @@ type PlaybackProps = {
 
 /**
  * Minimal mock common/Playback component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Playback component.
+ * @param props - The component props.
+ * @returns The common/Playback component.
  */
 export default function Playback({
   children,

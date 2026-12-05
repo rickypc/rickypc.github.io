@@ -49,7 +49,7 @@ const suffix = '༎';
 
 /**
  * Generates a pdfMake object for `prayer wheel life force pillar`.
- * @returns {object} A pdfMake compatible object.
+ * @returns A pdfMake compatible object.
  */
 export default async function cintamaniDharmacakraYasti() {
   return {

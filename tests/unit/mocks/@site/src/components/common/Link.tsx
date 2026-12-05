@@ -15,10 +15,8 @@ type LinkProps = {
 
 /**
  * Minimal mock common/Link component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Link component.
+ * @param props - The component props.
+ * @returns  The common/Link component.
  */
 export default function Link({
   children,

@@ -30,10 +30,8 @@ type PictureProps = {
 
 /**
  * Minimal mock common/Picture component that renders children.
- * @param {PictureProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Picture component.
+ * @param props - The component props.
+ * @returns The common/Picture component.
  */
 function Picture({ alt, live, picture, ...rest }: PictureProps): ReactElement {
   const fallback = picture?.fallback;
@@ -61,10 +59,8 @@ function Picture({ alt, live, picture, ...rest }: PictureProps): ReactElement {
 
 /**
  * Minimal mock common/Image component that renders children.
- * @param {ImageProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Image component.
+ * @param props - The component props.
+ * @returns The common/Image component.
  */
 export default function Image({ link, picture, whileTap, ...rest }: ImageProps): ReactElement {
   if (link) {

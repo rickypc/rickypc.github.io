@@ -10,7 +10,7 @@ const width = 155.4;
 
 /**
  * Generates a pdfMake object for `5 mandala wheels in a strip`.
- * @returns {object} A pdfMake compatible object.
+ * @returns A pdfMake compatible object.
  */
 export default async function mandalaWheelsStrip() {
   const layout = {

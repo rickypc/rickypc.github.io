@@ -7,10 +7,8 @@ import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Minimal mock about/Figure component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The about/Figure component.
+ * @param props - The component props.
+ * @returns The about/Figure component.
  */
 export default function AboutFigure({ children, ...rest }: PropsWithChildren): ReactElement {
   return (

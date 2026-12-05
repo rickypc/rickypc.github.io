@@ -42,10 +42,10 @@ const templates = {
 
 /**
  * Generate a PDF document from a template definition.
- * @param {Options} options - PDF generation options.
- * @param {string} options.path - Source path used to build the PDF definition.
- * @param {string} options.target - Destination path the PDF will be written.
- * @param {string} options.template - Template name.
+ * @param options - PDF generation options.
+ * @param options.path - Source path used to build the PDF definition.
+ * @param options.target - Destination path the PDF will be written.
+ * @param options.template - Template name.
  */
 export default async function run({ path, target, template }: Options) {
   // if (!printer) {

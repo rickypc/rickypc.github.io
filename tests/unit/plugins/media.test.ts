@@ -122,20 +122,15 @@ mock.module('#root/package.json', () => ({
 /**
  * Create a chainable CLI mock implementing the fluent API used by the plugin.
  *
- * The returned object provides action, command, description, and option methods.
- * Each method returns the CLI object (this) so calls can be chained exactly like
- * real CLI builders (e.g. command(...).description(...).option(...).action(...)).
- * @param {object} actions - An object that will be populated with registration info.
- *   The function assigns the following keys on this object:
+ * The returned object provides action, command, description, and option methods. Each method
+ * returns the CLI object (this) so calls can be chained exactly like real CLI builders
+ * (e.g. command(...).description(...).option(...).action(...)).
+ * @param actions - An object that will be populated with registration info. The function assigns
+ *   the following keys on this object:
  *   - actions.action: {Function} the function passed to .action(...)
  *   - actions.command: {string} the command string passed to .command(...)
- * @returns {{
- *   action: function(() => void): this,
- *   command: function(string): this,
- *   description: function(string): this,
- *   option: function(string, string|object): this,
- * }} A chainable mock CLI object. Methods store the provided values on the
- * `actions` parameter (command and action) and return `this` for chaining.
+ * @returns A chainable mock CLI object. Methods store the provided values on the `actions`
+ *   parameter (command and action) and return `this` for chaining.
  * @example
  * const actions = {};
  * const cli = makeCli(actions);
@@ -882,7 +877,7 @@ describe(`plugins.${name}.postBuild`, () => {
 });
 
 describe(`plugins.${name}.plugin API (default export)`, () => {
-  test('configureWebpack rewires the Docusaurus JS rule loader to babel.config.ts', () => {
+  test('configureWebpack leaves the Docusaurus JS rule untouched (stock SWC)', () => {
     const plugin = Plugin.default({ outDir: 'out' });
     const tsRule = { test: /\.[jt]sx?$/i, use: [{ loader: 'builtin:swc-loader', options: {} }] };
     const cw = plugin.configureWebpack({ module: { rules: [tsRule] } }, false);
@@ -896,26 +891,10 @@ describe(`plugins.${name}.plugin API (default export)`, () => {
       ]),
     );
     expect(plugin.name).toBe(name);
-    const loader = {
-      loader: require.resolve('babel-loader'),
-      options: {
-        babelrc: false,
-        caller: { name: 'client' },
-        configFile: require.resolve('#root/babel.config.ts'),
-      },
-    };
-    expect(tsRule.use).toEqual([loader]);
-    const serverRule = {
-      test: /\.[jt]sx?$/i,
-      use: [{ loader: 'builtin:swc-loader', options: {} }],
-    };
-    plugin.configureWebpack({ module: { rules: [serverRule] } }, true);
-    expect(serverRule.use).toEqual([
-      { ...loader, options: { ...loader.options, caller: { name: 'server' } } },
-    ]);
-    expect(() => plugin.configureWebpack({}, false)).toThrow(
-      /Unable to find the Docusaurus JS rule/,
-    );
+    // No babel rewire: the passed-in JS rule keeps its stock SWC loader untouched.
+    expect(tsRule.use).toEqual([{ loader: 'builtin:swc-loader', options: {} }]);
+    // The rewire's missing-rule throw is gone with the rewire itself.
+    expect(() => plugin.configureWebpack({}, false)).not.toThrow();
   });
 
   test('extendCli action: explicit args resolve config path and invoke postBuild side-effects', async () => {

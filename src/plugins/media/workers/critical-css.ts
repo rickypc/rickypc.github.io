@@ -16,9 +16,8 @@ let beasties: Beasties | null = null;
 
 /**
  * Generates critical CSS for a single HTML file.
- * @param {Options} options - Execution options for the Critical CSS
- *   worker.
- * @param {string} options.path - The HTML file to process.
+ * @param options - Execution options for the Critical CSS worker.
+ * @param options.path - The HTML file to process.
  */
 export default async function run({ path }: Options) {
   // eslint-disable-next-line security/detect-non-literal-fs-filename

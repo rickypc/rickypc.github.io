@@ -8,7 +8,7 @@ import { oneLine } from '#root/src/data/common';
 
 /**
  * Generates a pdfMake object for `prayer wheel mandalas`.
- * @returns {object} A pdfMake compatible object.
+ * @returns A pdfMake compatible object.
  */
 export default async function prayerWheel() {
   return {

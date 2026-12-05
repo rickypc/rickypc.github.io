@@ -27,11 +27,11 @@ export type HatProps = {
 
 /**
  * Renders the `Plus` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 function FaPlus(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -99,7 +99,7 @@ const Hat = memo(function Hat({
 /**
  * Role cards stacked in the home page body, one per entry of the site's hat data, each showing its
  * animated label, a description, and a collapsible detail note.
- * @returns {ReactElement} The container listing every role card.
+ * @returns The container listing every role card.
  */
 export default memo(function Hats() {
   return (

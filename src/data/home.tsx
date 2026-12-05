@@ -22,11 +22,11 @@ export const total = new Date().getFullYear() - 1995;
 
 /**
  * Renders the `Github` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 export function FaGithub(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -46,11 +46,11 @@ export function FaGithub(props: IconBaseProps): ReactElement {
 
 /**
  * Renders the `Linkedin` icon.
- * @param {object} props - React props passed to the icon component.
- * @param {string} [props.className] - Optional CSS class for styling.
- * @param {object} [props.style] - Optional inline styles.
- * @param {string} [props.title] - Optional title for accessibility.
- * @returns {object} The icon.
+ * @param props - React props passed to the icon component.
+ * @param [props.className] - Optional CSS class for styling.
+ * @param [props.style] - Optional inline styles.
+ * @param [props.title] - Optional title for accessibility.
+ * @returns The icon.
  */
 export function FaLinkedin(props: IconBaseProps): ReactElement {
   return GenIcon({
@@ -191,8 +191,7 @@ export const hats = [
           src={require('@site/src/pages/img/technologist.webp').default}
         />
         <Reveal coeff={2.5}>
-          <i aria-hidden="true">Full Stack</i>
-          Developer
+          <i aria-hidden="true">Full Stack</i> Developer
         </Reveal>
       </>
     ),
@@ -228,9 +227,8 @@ export const hats = [
               fewer integration surprises
             </Link>
             {/* Keep leading whitespace to prevent JSX from stripping it */}
-            <span> - I write the contracts I live with -</span>
-            and faster decisions when one production issue crosses layers and providers at the same
-            time.
+            <span> - I write the contracts I live with -</span> and faster decisions when one
+            production issue crosses layers and providers at the same time.
           </p>
           <p>
             The instinct started with an architecture degree, earned before I ever wrote a service.

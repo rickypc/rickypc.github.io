@@ -27,8 +27,7 @@ export default memo(function Content(): ReactElement {
         whileInView={{ opacity: [0, 1], scale: [0.85, 1] }}
       >
         <Heading as="h2">
-          {headline}
-          {/* biome-ignore lint/correctness/useUniqueElementIds: - */}
+          {headline} {/* biome-ignore lint/correctness/useUniqueElementIds: - */}
           <Heart id="about-landing" />
         </Heading>
         {paragraphs.map((paragraph) => (

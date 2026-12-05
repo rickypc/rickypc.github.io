@@ -5,8 +5,8 @@
 
 /**
  * Generates a pdfMake object for `generic content`.
- * @param {string} path - Multilingual file path.
- * @returns {object} A pdfMake compatible object.
+ * @param path - Multilingual file path.
+ * @returns A pdfMake compatible object.
  */
 export default async function base(path: string) {
   const { definition = {} } = await (await import(path)).default();

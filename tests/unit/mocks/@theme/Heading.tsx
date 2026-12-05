@@ -12,10 +12,8 @@ type HeadingProps = {
 
 /**
  * Minimal mock \@theme/Heading component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The \@theme/Heading component.
+ * @param props - The component props.
+ * @returns The \@theme/Heading component.
  */
 export default function Heading({
   as = 'div',

@@ -7,10 +7,8 @@ import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Minimal mock home/Hats component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The home/Hats component.
+ * @param props - The component props.
+ * @returns The home/Hats component.
  */
 export default function HomeHats({ children, ...rest }: PropsWithChildren): ReactElement {
   return (

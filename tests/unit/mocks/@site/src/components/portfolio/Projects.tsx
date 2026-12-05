@@ -11,10 +11,8 @@ type ProjectsProps = {
 
 /**
  * Minimal mock portfolio/Projects component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The portfolio/Projects component.
+ * @param props - The component props.
+ * @returns The portfolio/Projects component.
  */
 export default function PortfolioProjects({
   children,

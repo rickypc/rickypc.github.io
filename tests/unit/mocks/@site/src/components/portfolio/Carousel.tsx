@@ -8,10 +8,8 @@ import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Minimal mock portfolio/Carousel component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The portfolio/Carousel component.
+ * @param props - The component props.
+ * @returns The portfolio/Carousel component.
  */
 export default function PortfolioCarousel({
   children,

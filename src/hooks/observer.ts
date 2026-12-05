@@ -19,8 +19,8 @@ type Visibility<T> = {
 
 /**
  * Tracks media query change status using matchMedia and useState.
- * @param {string} query - CSS media query string.
- * @returns {[boolean]} React tuple: [change].
+ * @param query - CSS media query string.
+ * @returns React tuple: [change].
  */
 export function useMedia(query: string) {
   const [change, setChange] = useState(false);
@@ -38,7 +38,7 @@ export function useMedia(query: string) {
 
 /**
  * Detects when the page is being printed.
- * @returns {[boolean]} React tuple: [printing].
+ * @returns React tuple: [printing].
  */
 export function usePrint() {
   const [printing, setPrinting] = useState(false);
@@ -59,14 +59,11 @@ export function usePrint() {
 
 /**
  * Calculates estimated reading time for the text content of a DOM element.
- * @param {string} selector - A CSS selector used to locate the target element.
- * @param {string} [locale] - The locale passed to `Intl.Segmenter`
- *   (default: 'en').
- * @param {'grapheme'|'sentence'|'word'} [granularity] - The segmentation
- *   granularity (default: 'word').
- * @param {number} [wordPerMinute] - Words-per-minute used to compute reading
- *   time (default: 300).
- * @returns {[number]} React tuple: [readingTime].
+ * @param selector - A CSS selector used to locate the target element.
+ * @param [locale] - The locale passed to `Intl.Segmenter` (default: 'en').
+ * @param [granularity] - The segmentation granularity (default: 'word').
+ * @param [wordPerMinute] - Words-per-minute used to compute reading time (default: 300).
+ * @returns React tuple: [readingTime].
  */
 export function useReadingTime(
   selector: string,
@@ -101,9 +98,9 @@ export function useReadingTime(
 
 /**
  * Detects when the page is being resized.
- * @param {number} [delay] - The debounce delay (in milliseconds) after the
- *   last resize event before `resizing` is set back to false.
- * @returns {[boolean]} React tuple: [resizing].
+ * @param [delay] - The debounce delay (in milliseconds) after the last resize event before
+ *   `resizing` is set back to false.
+ * @returns React tuple: [resizing].
  */
 export function useResize(delay = 250) {
   const [resizing, setResizing] = useState(false);
@@ -135,11 +132,10 @@ export const useSafeLayoutEffect = typeof window !== 'undefined' ? useLayoutEffe
 
 /**
  * Detects if a DOM ref is visible using IntersectionObserver.
- * @param {object} [options] - Options for visibility detection.
- * @param {object} [options.ref] - React ref to observe (default: useRef()).
- * @param {number} [options.threshold] - Visibility threshold (default: 1.0).
- * @returns {{ref: object, visible: boolean}} Object with ref and visibility
- *   state.
+ * @param [options] - Options for visibility detection.
+ * @param [options.ref] - React ref to observe (default: useRef()).
+ * @param [options.threshold] - Visibility threshold (default: 1.0).
+ * @returns Object with ref and visibility state.
  */
 export function useVisibility<T>({ ref, threshold = 1.0, ...rest }: Visibility<T> = {}) {
   // Element is visible.
@@ -195,9 +191,8 @@ export function useVisibility<T>({ ref, threshold = 1.0, ...rest }: Visibility<T
 
 /**
  * Reveals page after validation to prevent automated abuse.
- * @param {object} [options] - Configuration options.
- * @param {boolean} [options.navigation] - Whether to enable navigation
- *   handling (default: true).
+ * @param [options] - Configuration options.
+ * @param [options.navigation] - Whether to enable navigation handling (default: true).
  */
 export function useWelcome({ navigation = true } = {}) {
   const browser = useIsBrowser();

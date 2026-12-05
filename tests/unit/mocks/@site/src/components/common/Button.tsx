@@ -18,10 +18,8 @@ type ButtonRefHandler = HTMLButtonElement & { _handler?: ReactEventHandler<HTMLB
 
 /**
  * Minimal mock common/Button component that renders children.
- * @param {PropsWithChildren} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/Button component.
+ * @param props - The component props.
+ * @returns The common/Button component.
  */
 export default function Button({
   'aria-label': ariaLabel,

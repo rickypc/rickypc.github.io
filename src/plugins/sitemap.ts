@@ -18,9 +18,9 @@ type SitemapItem = SitemapItems[number];
 
 /**
  * Extends sitemap items with generated PDFs.
- * @param {object} options - Configuration options.
- * @param {(...args: object[]) => object[]} options.defaultCreateSitemapItems - Sitemap generator.
- * @returns {Array} Combined array of default items and PDF entries.
+ * @param options - Configuration options.
+ * @param options.defaultCreateSitemapItems - Sitemap generator.
+ * @returns Combined array of default items and PDF entries.
  */
 export async function createSitemapItems({
   defaultCreateSitemapItems,

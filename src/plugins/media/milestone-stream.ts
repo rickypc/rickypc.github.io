@@ -49,8 +49,8 @@ export class MilestoneStream extends Writable {
 
   /**
    * Decides whether a cleaned payload is a reportable milestone.
-   * @param {string} text - The cleaned payload text.
-   * @returns {string | null} The text to emit, or null when it should be swallowed.
+   * @param text - The cleaned payload text.
+   * @returns The text to emit, or null when it should be swallowed.
    */
   private milestone(text: string): string | null {
     const percent = Number(/(\d{1,3})%/.exec(text)?.[1] ?? Number.NaN);

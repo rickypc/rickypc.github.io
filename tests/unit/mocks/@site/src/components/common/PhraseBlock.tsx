@@ -20,10 +20,8 @@ type PhraseProps = {
 
 /**
  * Minimal mock common/PhraseBlock component that renders children.
- * @param {PhraseBlockProps} props
- *   The component props.
- * @returns {ReactElement}
- *   The common/PhraseBlock component.
+ * @param props - The component props.
+ * @returns The common/PhraseBlock component.
  */
 export default function PhraseBlock({
   infix,

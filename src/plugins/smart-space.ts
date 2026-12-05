@@ -3,6 +3,8 @@
  * All rights reserved.
  */
 
+import type { Plugin } from '@docusaurus/types';
+
 /**
  * Applies HTML whitespace semantics to JSX text without altering the rendered layout.
  *
@@ -13,8 +15,10 @@
  *
  * This module owns the shared smart-space rules and both pipeline adapters:
  *
- * 1. babelSmartSpace: The Babel plugin for .ts/.tsx sources (wired through babel.config.ts via
- *    the Docusaurus preset). It operates as the twin to the remark adapter with two exceptions:
+ * 1. babelSmartSpace: The Babel plugin for the site's own .ts/.tsx sources plus the JSX shipped by
+ *    the Docusaurus packages (wired through the babel-loader pre-rule in this module's plugin
+ *    entry, which runs before the stock SWC JSX transform). It operates as the twin to the remark
+ *    adapter with two exceptions:
  *    - A JSX expression container counts as an inline sibling.
  *    - The generator's `extra.rawValue` must stay in sync with the rewritten value.
  * 2. remarkSmartSpace: The remark attacher for MDX sources (registered in docusaurus.config.ts).
@@ -39,7 +43,7 @@ type BabelJsxTextNode = JsxTextNode & { extra?: { raw?: unknown; rawValue?: unkn
 
 type BabelPlugin = {
   name: string;
-  visitor: { JSXText(path: NodePath): void };
+  visitor: Record<string, ((path: NodePath) => void) | { exit(path: NodePath): void }>;
 };
 
 type JsxTextNode = TextNode & UnknownNode;
@@ -240,8 +244,14 @@ const visits = (node: unknown): void => {
 };
 
 /**
- * Babel adapter for .ts/.tsx sources: rewrites each JSXText run and keeps `extra.rawValue` in sync.
- * @returns {BabelPlugin} The plugin consumed by babel.config.ts.
+ * Babel adapter: applies the shared rule table to every JSXText run in the site's own .ts/.tsx
+ * sources and in the JSX shipped by the Docusaurus packages, keeping `extra.rawValue` in sync so
+ * the generator prints the rewritten value.
+ *
+ * It runs as a `babel-loader` pre-rule (see the configureWebpack rule in the plugin entry below)
+ * ahead of the stock SWC JSX transform. It re-inserts the space that SWC deletes, which is also
+ * why the corpus needs no hand-written `{' '}` joins between wrapped words.
+ * @returns The plugin consumed by the pre-loader rule in this module's entry.
  */
 export const babelSmartSpace = (): BabelPlugin => ({
   name: 'smart-space',
@@ -262,6 +272,40 @@ export const babelSmartSpace = (): BabelPlugin => ({
 
 /**
  * Remark adapter for MDX sources: runs the same shared rules over the parsed tree.
- * @returns {(tree: unknown) => void} The transformer that visits every JSX text node.
+ * @returns The transformer that visits every JSX text node.
  */
 export const remarkSmartSpace = (): ((tree: unknown) => void) => visits;
+
+/**
+ * Docusaurus plugin entry. The stock SWC JS loader (enabled by future.v4) compiles the site's own
+ * .ts/.tsx sources, but it also compiles the JSX shipped inside `@docusaurus` packages, and stock
+ * JSX deletes the whitespace-only text nodes between inline elements that the theme relies on for
+ * its word joins (navbar items, footer, sidebar, tags). This pre-loader restores those nodes with
+ * babelSmartSpace before the SWC transform runs, mirroring the rule table above.
+ * @returns The plugin interface with its lifecycle methods.
+ */
+export default function smartSpacePlugin(): Plugin {
+  return {
+    configureWebpack: (_config: unknown, isServer: boolean) => ({
+      mergeStrategy: { 'module.rules': 'prepend' },
+      module: {
+        rules: [
+          {
+            enforce: 'pre',
+            exclude: /node_modules\/(?!@docusaurus)/,
+            loader: require.resolve('babel-loader'),
+            options: {
+              babelrc: false,
+              caller: { name: isServer ? 'server' : 'client' },
+              configFile: false,
+              plugins: [babelSmartSpace()],
+              presets: [require.resolve('@docusaurus/core/lib/babel/preset')],
+            },
+            test: /\.[jt]sx?$/i,
+          },
+        ],
+      },
+    }),
+    name: 'smart-space',
+  };
+}

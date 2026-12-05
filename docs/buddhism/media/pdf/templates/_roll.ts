@@ -34,8 +34,8 @@ const trimMarker = (index: number, lastRoll: number) =>
 
 /**
  * Generates a pdfMake object for `mantra roll`.
- * @param {string} path - Multilingual file path.
- * @returns {object} A pdfMake compatible object.
+ * @param path - Multilingual file path.
+ * @returns A pdfMake compatible object.
  */
 export default async function roll(path: string) {
   const {

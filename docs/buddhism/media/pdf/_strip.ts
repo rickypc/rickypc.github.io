@@ -86,6 +86,16 @@ export const BASE_GEOMETRY = Object.freeze({
   text: '' as Substance,
 });
 
+/**
+ * Builds the prefix, roll, and suffix rows for a phrase.
+ * @param infix - The separator wrapped around each phrase.
+ * @param lastPhrase - The index of the final phrase in the roll.
+ * @param prefix - The Siddhaṃ sign prefixed to the first phrase.
+ * @param repeat - How many times the phrase repeats.
+ * @param suffix - The sign suffixed to the roll.
+ * @param text - The phrase content, a string or a list of strings.
+ * @returns The prefix, roll, and suffix rows.
+ */
 export const body = (
   infix: string,
   lastPhrase: number,
@@ -120,11 +130,29 @@ export const CONDENSED_GEOMETRY = Object.freeze({
   height: 36.7925,
 });
 
+/**
+ * Resolves the font sizes for a language and a typography key.
+ * @param context - The language props carrying its typography overrides.
+ * @param key - The typography key to resolve.
+ * @returns The resolved font sizes.
+ */
 export const languageFontSizes = (context: LanguageProps, key: TypographyKey): Typography => {
   const fallback = key === 'condensed' ? CONDENSED_GEOMETRY : BASE_GEOMETRY;
   return context?.typography?.[key as TypographyKey] || fallback.fontSizes;
 };
 
+/**
+ * Builds the continuation rows for a repeated phrase.
+ * @param fontSizes - The resolved font sizes for the roll.
+ * @param infix - The separator wrapped around each phrase.
+ * @param prefix - The Siddhaṃ sign prefixed to the first phrase.
+ * @param repeat - The language repeat counts by key.
+ * @param repeatKey - The repeat key whose count applies.
+ * @param suffix - The sign suffixed to the roll.
+ * @param text - The phrase content, a string or a list of strings.
+ * @param transliteration - The transliteration props supplying the title.
+ * @returns The continuation rows for the phrase.
+ */
 export const subsequentBody = (
   fontSizes: Typography,
   infix: string,
@@ -151,12 +179,26 @@ export const subsequentBody = (
   ];
 };
 
+/**
+ * Extracts the substance text from rendered children.
+ * @param props - The rendered children to unwrap.
+ * @returns The plain string, or the list of strings.
+ */
 export const substance = ({ children }: PropsWithChildren): Substance =>
   Array.isArray(children) || typeof children === 'string'
     ? children
     : (children as ReactElement<{ children: Substance }>)?.props?.children;
 
 // After substance assignment.
+/**
+ * Resolves the merged geometry for a language.
+ * @param fontSizesKey - The typography key driving the font sizes and condensation.
+ * @param lang - The language code selecting the geometry.
+ * @param sanskrit - The Sanskrit language props.
+ * @param tibetan - The Tibetan language props.
+ * @param transliteration - The transliteration props, used as the fallback.
+ * @returns The geometry for the language.
+ */
 export const languageGeometry = (
   fontSizesKey: TypographyKey,
   lang: string,

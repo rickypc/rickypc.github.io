@@ -35,7 +35,7 @@ const articleFacts = {
   datePublished: '2025-06-01T00:00:00.000Z',
   description: 'Article description',
   keywords: ['buddhism', 'karma'],
-  title: 'Why We Are Born',
+  title: 'Why We Are Born: Karma, Rebirth, and the Mind',
   url: 'https://ricky.one/docs/buddhism/foundations-core-view/why-we-are-born/',
 };
 const defaultKeywords =
@@ -294,7 +294,7 @@ describe('data.common.graph article node', () => {
       dateModified: '2026-10-01T00:00:00.000Z',
       datePublished: '2025-06-01T00:00:00.000Z',
       description: 'Article description',
-      headline: 'Why We Are Born',
+      headline: 'Why We Are Born: Karma, Rebirth, and the Mind',
       image: 'https://ricky.one/img/self.png',
       inLanguage: 'en-US',
       keywords: 'buddhism,karma',
@@ -302,7 +302,7 @@ describe('data.common.graph article node', () => {
         '@id': 'https://ricky.one/docs/buddhism/foundations-core-view/why-we-are-born/',
         '@type': 'WebPage',
       },
-      name: 'Why We Are Born',
+      name: 'Why We Are Born: Karma, Rebirth, and the Mind',
       publisher: personRef,
       url: 'https://ricky.one/docs/buddhism/foundations-core-view/why-we-are-born/',
     });

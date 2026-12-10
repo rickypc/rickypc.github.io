@@ -34,6 +34,22 @@ could widen below-band prose:
 When the runtime cannot resolve the KB root or index automatically, ask the user to confirm them; do
 not hardcode or guess absolute paths.
 
+## Editor-only type diagnostics are a gate
+
+`tests/unit/**` uses bun:test and `tests/e2e/**` uses Playwright, and their `expect` implementations
+differ: `await expect(p).rejects.toThrow(...)` is correct in e2e and silently broken in unit tests,
+because bun-types types every matcher as returning `void` (for example
+`toThrow(expected?: unknown): void`), so awaiting the chain awaits a void and the assertion never
+reaches the test. `bun check` cannot see this: the compiler never prints the 80000-series suggestion
+diagnostics that editors run through the language service.
+
+So `test:type` runs a second check, `bun run test:type:hints`, which drives the same TypeScript
+language service over the same program and fails on any 80000-series diagnostic. A rejection
+assertion in a unit test uses the shared `tests/unit/helper/Rejection.ts` helper: capture the
+reason, then assert on the value. A top-level `require` of the SUT (used to defer the import until
+after `mock.module` registration) becomes `await import(...)`, which is not hoisted; requires inside
+`mock.module` factories stay as they are.
+
 ---
 
 All code © Richard Huang.

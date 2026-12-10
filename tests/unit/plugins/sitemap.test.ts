@@ -37,7 +37,11 @@ mock.module('#lib/path/three.md', () => ({
 // Sync.
 const audio = require('#buddhism/media/audio/_index').default ?? audioIndex;
 const pdf = require('#buddhism/media/pdf/_index').default ?? pdfIndex;
-const Plugin = require('@site/src/plugins/sitemap');
+const Plugin = await import('@site/src/plugins/sitemap');
+// Only url matters to the sitemap entries under test.
+const siteConfig = { url: 'https://mysite.test' } as Parameters<
+  typeof Plugin.createSitemapItems
+>[0]['siteConfig'];
 
 describe('plugins.sitemap', () => {
   describe('createSitemapItems', () => {
@@ -52,7 +56,8 @@ describe('plugins.sitemap', () => {
 
       const result = await Plugin.createSitemapItems({
         defaultCreateSitemapItems,
-        siteConfig: { url: 'https://mysite.test' },
+        routes: [],
+        siteConfig,
       });
 
       expect(spy).not.toHaveBeenCalled();
@@ -94,7 +99,8 @@ describe('plugins.sitemap', () => {
 
       const result = await Plugin.createSitemapItems({
         defaultCreateSitemapItems,
-        siteConfig: { url: 'https://x.y' },
+        routes: [],
+        siteConfig,
       });
 
       const today = new Date().toISOString().split('T')[0];
@@ -128,7 +134,8 @@ describe('plugins.sitemap', () => {
 
       const result = await Plugin.createSitemapItems({
         defaultCreateSitemapItems,
-        siteConfig: { url: 'https://mysite.test' },
+        routes: [],
+        siteConfig,
       });
 
       expect(spy).not.toHaveBeenCalled();

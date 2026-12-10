@@ -30,11 +30,11 @@ describe('audioManager', () => {
 
   test('constructor respects document volume dataset (silent)', async () => {
     expect(silentAudioManager.volume).toBe(0);
-    await expect(silentAudioManager.play(null)).resolves.toBeUndefined();
+    expect(await silentAudioManager.play(null)).toBeUndefined();
   });
 
   test('pause() does nothing when audio is null', async () => {
-    await expect(audioManager.pause(null, 10)).resolves.toBeUndefined();
+    expect(await audioManager.pause(null, 10)).toBeUndefined();
   });
 
   test('pause() fades out, pauses, and restores volume', async () => {

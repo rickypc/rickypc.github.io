@@ -7,6 +7,7 @@ import { mock, spyOn } from 'bun:test';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pdfmake, { write } from 'pdfmake';
+import { captureRejection } from '#root/tests/unit/helper/Rejection';
 
 mock.module('node:worker_threads', () => {
   const original = require('node:worker_threads');
@@ -63,9 +64,12 @@ describe('plugins.media.workers.generate-pdf', () => {
     const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
     write.mockRejectedValueOnce(new Error('error'));
 
-    await expect(
+    const failure = (await captureRejection(
       Worker({ path: '#lib/path/one.md', target: `${outDir}/pdf/one-base.pdf`, template: 'base' }),
-    ).rejects.toThrow();
+    )) as Error;
+
+    expect(failure).toBeInstanceOf(Error);
+    expect(failure.message).toBe('error');
 
     expect(consoleMock).toHaveBeenCalledTimes(1);
     expect(consoleMock).toHaveBeenNthCalledWith(

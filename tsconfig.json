@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "strict": true
   },
-  "include": ["*.config.ts", "docs", "src", "tests"]
+  "include": ["*.config.ts", "docs", "scripts", "src", "tests"]
 }

@@ -258,7 +258,10 @@ describe('data.common.fetchAsJson()', () => {
       new Error('network failure'),
     ) as unknown as typeof fetch;
 
-    await expect(fetchAsJson('/bad')).rejects.toThrow('network failure');
+    const failure = (await fetchAsJson('/bad').catch((reason: unknown) => reason)) as Error;
+
+    expect(failure).toBeInstanceOf(Error);
+    expect(failure.message).toBe('network failure');
     expect(global.fetch).toHaveBeenCalledWith('/bad');
   });
 });

@@ -4,14 +4,10 @@
  */
 
 import { mock, spyOn } from 'bun:test';
-import { execSync, spawn } from 'node:child_process';
-import { EventEmitter } from 'node:events';
 import type { Stats } from 'node:fs';
 import { access, mkdir, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Writable } from 'node:stream';
-import { ReadableStream } from 'node:stream/web';
 import { DEFAULT_CONFIG_FILE_NAME, loadFreshModule } from '@docusaurus/utils';
 import { barsUpdate, barUpdate, create, increment, MultiBar, setTotal, stop } from 'cli-progress';
 import { glob } from 'fast-glob';
@@ -24,74 +20,25 @@ type CliActions = {
   command?: string;
 };
 
-type Piper = EventEmitter & {
-  kill: Mocked<any>;
-  stderr: EventEmitter;
-};
-
-const ffmpeg = (error = 0) => {
-  const emitter = new EventEmitter() as any;
-  emitter.end = mock();
-  emitter.kill = mock();
-  emitter.stdin = emitter;
-  setImmediate(() => {
-    if (error) {
-      emitter.emit('error', new Error('error'));
-    }
-    emitter.emit('close', error);
-  });
-  return emitter;
-};
 const globMock = glob as Mocked<typeof glob>;
-const piper = (port: number, action: 'close' | 'error' | 'success' | 'wildcard' = 'success') => {
-  const emitter = new EventEmitter() as any;
-  emitter.kill = mock();
-  emitter.stderr = emitter;
-  setImmediate(() => {
-    if (action === 'close') {
-      emitter.emit('data', Buffer.from('Address already in use'));
-      emitter.emit('close', 1);
-    }
-    if (action === 'error') {
-      emitter.emit('error', new Error('Spawn failed'));
-    }
-    // Emit wildcard first, before success.
-    if (action === 'wildcard') {
-      emitter.emit('data', Buffer.from('Running on all addresses (0.0.0.0)'));
-    }
-    if (action === 'success' || action === 'wildcard') {
-      emitter.emit('data', Buffer.from(`Running on http://127.0.0.1:${port}`));
-    }
-  });
-  return emitter;
-};
 const siteConfig = { title: 'site-title', url: 'https://example.com' };
-const stream = () =>
-  new ReadableStream({
-    start(controller) {
-      controller.enqueue(new Uint8Array([]));
-      controller.close();
-    },
-  });
-const successFetch = () => Promise.resolve({ body: stream(), ok: true, status: 200 });
 
-mock.module('node:child_process', () => ({ execSync: mock(), spawn: mock() }));
+// The audio lane delegates synthesis and ffmpeg packaging to ./synthesize, so the plugin suite
+// mocks that module boundary instead of the retired python server and the ffmpeg child process.
+const synthesizeMocks = {
+  closeSynthesizers: mock(async () => {}),
+  synthesizeTrack: mock(async () => [new Uint8Array([1, 0])]),
+  toM4a: mock((_options: unknown) => Promise.resolve()),
+};
 
-mock.module('node:fs', () => {
-  const original = require('node:fs');
-  return {
-    ...original,
-    createWriteStream: mock(() => {
-      const w = new Writable({
-        write(_, __, cb) {
-          cb();
-        },
-      });
-      w.pipe = () => w as any;
-      return w;
-    }),
-  };
-});
+mock.module('@site/src/plugins/media/synthesize', () => ({
+  closeSynthesizers: synthesizeMocks.closeSynthesizers,
+  generatorString: () => 'piper:onnxruntime-node@1.31.1 piper-phonemize-node@1.6.1',
+  PCM_CHANNELS: 1,
+  PCM_SAMPLE_RATE: 22050,
+  synthesizeTrack: synthesizeMocks.synthesizeTrack,
+  toM4a: synthesizeMocks.toM4a,
+}));
 
 mock.module('node:fs/promises', () => {
   const original = require('node:fs/promises');
@@ -105,8 +52,6 @@ mock.module('node:fs/promises', () => {
 
 // Bun's mock.module is not hoisted: read the live bindings only after registration.
 const accessMock = access as Mocked<typeof access>;
-const execSyncMock = execSync as Mocked<typeof execSync>;
-const spawnMock = spawn as Mocked<typeof spawn>;
 const statMock = stat as Mocked<typeof stat>;
 
 mock.module('#root/package.json', () => ({
@@ -203,33 +148,7 @@ for (const phrase of phrases) {
 // Sync.
 const audio = require('#buddhism/media/audio/_index').default ?? audioIndex;
 const pdf = require('#buddhism/media/pdf/_index').default ?? pdfIndex;
-const piperRequests = expect.arrayContaining([
-  [
-    'http://127.0.0.1:5001/synthesize',
-    {
-      body: JSON.stringify({ text: 'one' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    },
-  ],
-  [
-    'http://127.0.0.1:5002/synthesize',
-    {
-      body: JSON.stringify({ text: 'two' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    },
-  ],
-  [
-    'http://127.0.0.1:5001/synthesize',
-    {
-      body: JSON.stringify({ text: 'thr-ee' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    },
-  ],
-]);
-const Plugin = require(`@site/src/plugins/${name}`);
+const Plugin = await import(`@site/src/plugins/${name}`);
 
 describe(`plugins.${name}.generateAudio: progress bar on update`, () => {
   const { length } = audio;
@@ -240,19 +159,8 @@ describe(`plugins.${name}.generateAudio: progress bar on update`, () => {
 
   test('writes audio files and updates progress bar once per m4a', async () => {
     const beforeIncrements = increment.mock.calls.length;
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    const pipers: Piper[] = [];
-    let port = 5001;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        const server = piper(port);
-        pipers.push(server);
-        port += 1;
-        return server;
-      }
-      return ffmpeg();
-    });
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
 
     await Plugin.generateAudio({ outDir, siteConfig, siteDir }, MultiBar());
 
@@ -266,26 +174,10 @@ describe(`plugins.${name}.generateAudio: progress bar on update`, () => {
       { format: '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m' },
     );
     expect(mkdir).toHaveBeenCalledWith(join(outDir, 'audio'), { recursive: true });
-    expect(global.fetch).toHaveBeenCalledTimes(length);
-    expect((global.fetch as Mocked<typeof global.fetch>).mock.calls).toEqual(piperRequests);
+    // One in-process synthesis and one ffmpeg packaging per stale track.
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(length);
     expect(increment.mock.calls.length - beforeIncrements).toBe(length + 1);
-    expect(pipers[0].kill).toHaveBeenCalledTimes(1);
-    expect(pipers[1].kill).toHaveBeenCalledTimes(1);
     expect(setTotal).toHaveBeenCalledWith(length);
-    expect(spawnMock).toHaveBeenCalledTimes(length + 2);
-    expect(spawnMock).toHaveBeenNthCalledWith(
-      1,
-      `${process.env.HOME}/.venv/default/bin/python`,
-      expect.any(Array),
-    );
-    expect(spawnMock).toHaveBeenNthCalledWith(
-      2,
-      `${process.env.HOME}/.venv/default/bin/python`,
-      expect.any(Array),
-    );
-    expect(spawnMock).toHaveBeenNthCalledWith(3, 'ffmpeg', expect.any(Array));
-    expect(spawnMock).toHaveBeenNthCalledWith(4, 'ffmpeg', expect.any(Array));
-    expect(spawnMock).toHaveBeenNthCalledWith(5, 'ffmpeg', expect.any(Array));
     expect(stop).toHaveBeenCalledTimes(1);
   });
 });
@@ -299,22 +191,11 @@ describe(`plugins.${name}.generateAudio: progress bar on skipped`, () => {
 
   test('skip recent audio files, but updates progress bar once per m4a', async () => {
     const beforeIncrements = increment.mock.calls.length;
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
     const now = Date.now();
-    const pipers: Piper[] = [];
-    let port = 5001;
 
     accessMock.mockResolvedValueOnce(undefined);
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        const server = piper(port);
-        pipers.push(server);
-        port += 1;
-        return server;
-      }
-      return ffmpeg();
-    });
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
     statMock.mockImplementation((path: string) =>
       Promise.resolve({
         mtimeMs: String(path).includes('/audio/') ? now : 50,
@@ -333,259 +214,83 @@ describe(`plugins.${name}.generateAudio: progress bar on skipped`, () => {
       { format: '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m' },
     );
     expect(mkdir).toHaveBeenCalledWith(join(outDir, 'audio'), { recursive: true });
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(synthesizeMocks.toM4a).not.toHaveBeenCalled();
     expect(increment.mock.calls.length - beforeIncrements).toBe(length + 1);
-    expect(pipers).toHaveLength(0);
     expect(setTotal).toHaveBeenCalledTimes(1);
-    expect(spawnMock).not.toHaveBeenCalled();
     expect(stop).toHaveBeenCalledTimes(1);
 
     statMock.mockImplementation(() => Promise.resolve(undefined as any));
   });
 });
 
-describe(`plugins.${name}.generateAudio: piper failed`, () => {
+describe(`plugins.${name}.generateAudio: synthesis failed`, () => {
   const { length } = audio;
   const out = `${name}-test-out`;
   const siteDir = tmpdir();
   // After siteDir assignment.
   const outDir = join(siteDir, out);
 
-  test('logs error and returns early when Piper is missing', async () => {
-    const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    execSyncMock.mockReturnValueOnce('');
-
-    await Plugin.generateAudio({ outDir, siteConfig, siteDir }, MultiBar());
-
-    expect(barUpdate).not.toHaveBeenCalled();
-    expect(consoleMock).toHaveBeenCalledWith(expect.stringContaining('Piper not found'));
-    expect(create).not.toHaveBeenCalled();
-    expect(spawnMock).not.toHaveBeenCalled();
-  });
-
-  test('logs error and returns early when Piper failed to start', async () => {
-    const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    const pipers: Piper[] = [];
-    let port = 5001;
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        const server = piper(port, 'close');
-        pipers.push(server);
-        port += 1;
-        return server;
-      }
-      return ffmpeg();
-    });
-
-    await Plugin.generateAudio({ outDir, siteConfig, siteDir }, MultiBar());
-
-    expect(barUpdate).toHaveBeenCalledWith(0, { task: 'Make Audio' });
-    expect(barsUpdate).toHaveBeenCalledTimes(length + 3);
-    expect(consoleMock).toHaveBeenCalledTimes(length);
-    for (let i = 1; i <= length; i++) {
-      expect(consoleMock).toHaveBeenNthCalledWith(
-        i,
-        expect.stringMatching(
-          /Failed writing .*\.m4a: Piper exited with 1: Address already in use/,
-        ),
-      );
-    }
-    expect(create).toHaveBeenCalledWith(
-      1,
-      0,
-      { color: '\x1B[35m', task: 'Map Tracks' },
-      // biome-ignore lint/security/noSecrets: -
-      { format: '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m' },
-    );
-    expect(mkdir).toHaveBeenCalledWith(join(outDir, 'audio'), { recursive: true });
-    expect(global.fetch).toHaveBeenCalledTimes(length);
-    expect((global.fetch as Mocked<typeof global.fetch>).mock.calls).toEqual(piperRequests);
-    expect(setTotal).toHaveBeenCalledWith(length);
-    expect(stop).toHaveBeenCalledTimes(1);
-  });
-
-  test('logs error when piper responded with failure', async () => {
+  test('logs the failure per track and keeps the batch running', async () => {
     const beforeIncrements = increment.mock.calls.length;
     const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockResolvedValue({
-      body: null,
-      ok: false,
-      status: 400,
-    }) as unknown as typeof fetch;
-    const pipers: Piper[] = [];
-    let port = 5001;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        const server = piper(port);
-        pipers.push(server);
-        port += 1;
-        return server;
-      }
-      return ffmpeg();
-    });
+    const error = new Error('session load failed');
+    synthesizeMocks.toM4a.mockRejectedValueOnce(error);
 
     await Plugin.generateAudio({ outDir, siteConfig, siteDir }, MultiBar());
 
     expect(barUpdate).toHaveBeenCalledWith(0, { task: 'Make Audio' });
     expect(barsUpdate).toHaveBeenCalledTimes(length + 3);
-    expect(consoleMock).toHaveBeenCalledTimes(length);
-    for (let i = 1; i <= length; i++) {
-      expect(consoleMock).toHaveBeenNthCalledWith(
-        i,
-        expect.stringMatching(/Failed writing .*\.m4a: Piper responded with 400/),
-      );
-    }
-    expect(create).toHaveBeenCalledWith(
+    expect(consoleMock).toHaveBeenCalledTimes(1);
+    expect(consoleMock).toHaveBeenNthCalledWith(
       1,
-      0,
-      { color: '\x1B[35m', task: 'Map Tracks' },
-      // biome-ignore lint/security/noSecrets: -
-      { format: '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m' },
+      expect.stringMatching(/Failed writing .*\.m4a:/),
+      error,
     );
-    expect(mkdir).toHaveBeenCalledWith(join(outDir, 'audio'), { recursive: true });
-    expect(global.fetch).toHaveBeenCalledTimes(length);
-    expect((global.fetch as Mocked<typeof global.fetch>).mock.calls).toEqual(piperRequests);
     expect(increment.mock.calls.length - beforeIncrements).toBe(length + 1);
-    expect(pipers[0].kill).toHaveBeenCalledTimes(1);
-    expect(pipers[1].kill).toHaveBeenCalledTimes(1);
     expect(setTotal).toHaveBeenCalledWith(length);
-    expect(spawnMock).toHaveBeenCalledTimes(2);
-    expect(spawnMock).toHaveBeenNthCalledWith(
-      1,
-      `${process.env.HOME}/.venv/default/bin/python`,
-      expect.any(Array),
-    );
-    expect(spawnMock).toHaveBeenNthCalledWith(
-      2,
-      `${process.env.HOME}/.venv/default/bin/python`,
-      expect.any(Array),
-    );
     expect(stop).toHaveBeenCalledTimes(1);
   });
 });
 
-describe(`plugins.${name}.generateAudio: exits error`, () => {
+describe(`plugins.${name}.generateAudio: ffmpeg failed`, () => {
   const { length } = audio;
   const out = `${name}-test-out`;
   const siteDir = tmpdir();
   // After siteDir assignment.
   const outDir = join(siteDir, out);
 
-  test('logs error when ffmpeg exits non-zero', async () => {
+  test('logs error when the packaging exits non-zero', async () => {
     const beforeIncrements = increment.mock.calls.length;
     const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    const pipers: Piper[] = [];
-    let port = 5001;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        const server = piper(port);
-        pipers.push(server);
-        port += 1;
-        return server;
-      }
-      return ffmpeg(1);
-    });
+    const error = new Error('ffmpeg exited with 254');
+    synthesizeMocks.toM4a.mockRejectedValueOnce(error);
 
     await Plugin.generateAudio({ outDir, siteConfig, siteDir }, MultiBar());
 
     expect(barUpdate).toHaveBeenCalledWith(0, { task: 'Make Audio' });
     expect(barsUpdate).toHaveBeenCalledTimes(length + 3);
-    expect(consoleMock).toHaveBeenCalledTimes(length);
-    for (let i = 1; i <= length; i++) {
-      expect(consoleMock).toHaveBeenNthCalledWith(
-        i,
-        expect.stringMatching(/Failed writing .*\.m4a:/),
-        expect.objectContaining({ message: 'ffmpeg error' }),
-      );
-    }
-    expect(create).toHaveBeenCalledWith(
+    expect(consoleMock).toHaveBeenCalledTimes(1);
+    expect(consoleMock).toHaveBeenNthCalledWith(
       1,
-      0,
-      { color: '\x1B[35m', task: 'Map Tracks' },
-      // biome-ignore lint/security/noSecrets: -
-      { format: '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m' },
+      expect.stringMatching(/Failed writing .*\.m4a:/),
+      error,
     );
-    expect(mkdir).toHaveBeenCalledWith(join(outDir, 'audio'), { recursive: true });
-    expect(global.fetch).toHaveBeenCalledTimes(length);
-    expect((global.fetch as Mocked<typeof global.fetch>).mock.calls).toEqual(piperRequests);
     expect(increment.mock.calls.length - beforeIncrements).toBe(length + 1);
-    expect(pipers[0].kill).toHaveBeenCalledTimes(1);
-    expect(pipers[1].kill).toHaveBeenCalledTimes(1);
     expect(setTotal).toHaveBeenCalledWith(length);
-    expect(spawnMock).toHaveBeenCalledTimes(length + 2);
-    expect(spawnMock).toHaveBeenNthCalledWith(
-      1,
-      `${process.env.HOME}/.venv/default/bin/python`,
-      expect.any(Array),
-    );
-    expect(spawnMock).toHaveBeenNthCalledWith(
-      2,
-      `${process.env.HOME}/.venv/default/bin/python`,
-      expect.any(Array),
-    );
-    expect(spawnMock).toHaveBeenNthCalledWith(3, 'ffmpeg', expect.any(Array));
-    expect(spawnMock).toHaveBeenNthCalledWith(4, 'ffmpeg', expect.any(Array));
-    expect(stop).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe(`plugins.${name}.generateAudio: cleanup`, () => {
-  const { length } = audio;
-  const out = `${name}-test-out`;
-  const siteDir = tmpdir();
-  // After siteDir assignment.
-  const outDir = join(siteDir, out);
-
-  test('ignores piper kill failures so the remaining servers still get cleaned up', async () => {
-    const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    const pipers: Piper[] = [];
-    let port = 5001;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        const server = piper(port);
-        if (pipers.length === 0) {
-          // The first piper is already dead: its kill throws and the cleanup
-          // catch must swallow the failure without rejecting generateAudio.
-          server.kill.mockImplementationOnce(() => {
-            throw new Error('ESRCH');
-          });
-        }
-        pipers.push(server);
-        port += 1;
-        return server;
-      }
-      return ffmpeg();
-    });
-
-    await Plugin.generateAudio({ outDir, siteConfig, siteDir }, MultiBar());
-
-    expect(barUpdate).toHaveBeenCalledWith(0, { task: 'Make Audio' });
-    expect(consoleMock).not.toHaveBeenCalled();
-    expect(global.fetch).toHaveBeenCalledTimes(length);
-    expect(pipers[0].kill).toHaveBeenCalledTimes(1);
-    expect(pipers[0].kill).toHaveBeenCalledWith('SIGTERM');
-    expect(pipers[1].kill).toHaveBeenCalledTimes(1);
     expect(stop).toHaveBeenCalledTimes(1);
   });
 });
 
 describe(`plugins.${name}.generateAudioMetadata`, () => {
-  test('generates counters, ports, and tracks metadata correctly', () => {
+  test('generates counters and tracks metadata without ports', () => {
     const result = Plugin.generateAudioMetadata();
 
     // counters.
     expect(result.counters.get('id_ID-news_tts-medium')).toBe(2);
     expect(result.counters.get('en_US-hfc_male-medium')).toBe(1);
 
-    // ports.
-    expect(result.ports.get('id_ID-news_tts-medium')).toBe(5001);
-    expect(result.ports.get('en_US-hfc_male-medium')).toBe(5002);
+    // No port map survives the in-process lane.
+    expect(result.ports).toBeUndefined();
 
     // tracks.
     expect(result.tracks.get('#lib/path/one.md')).toEqual({
@@ -610,80 +315,65 @@ describe(`plugins.${name}.generateAudioMetadata`, () => {
 });
 
 describe(`plugins.${name}.generateAudioTrack`, () => {
-  const generator = 'piper:1.2.3';
+  const generator = 'piper:onnxruntime-node@1.31.1 piper-phonemize-node@1.6.1';
   const model = 'id_ID-news_tts-medium';
   const path = '#lib/path/one.md';
-  const ports = new Map([[model, 5001]]);
   const siteDir = tmpdir();
   const target = join(siteDir, `${name}-test-out`, 'audio', 'one.m4a');
   const tracks = new Map([
     [path, { album: 'album', description: 'description', genre: 'genre', track: 1 }],
   ]);
 
-  test('writes audio file', async () => {
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    spawnMock.mockReturnValue(ffmpeg());
+  test('streams the synthesized PCM into the m4a packaging', async () => {
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
     await Plugin.generateAudioTrack({
       generator,
       model,
       path,
-      ports,
       siteConfig,
       siteDir,
       target,
       tracks,
     });
 
-    expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenNthCalledWith(1, 'http://127.0.0.1:5001/synthesize', {
-      body: JSON.stringify({ text: 'one' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    });
-    expect(spawnMock).toHaveBeenCalledTimes(1);
-    expect(spawnMock).toHaveBeenNthCalledWith(1, 'ffmpeg', expect.any(Array));
-  });
-
-  test('logs error when piper responded with failure', async () => {
-    const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    global.fetch = mock().mockResolvedValue({
-      body: null,
-      ok: false,
-      status: 400,
-    }) as unknown as typeof fetch;
-    await Plugin.generateAudioTrack({
-      generator,
-      model,
-      path,
-      ports,
-      siteConfig,
-      siteDir,
-      target,
-      tracks,
-    });
-
-    expect(consoleMock).toHaveBeenCalledTimes(1);
-    expect(consoleMock).toHaveBeenNthCalledWith(
-      1,
-      expect.stringMatching(/Failed writing .*\.m4a: Piper responded with 400/),
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(1);
+    const options = synthesizeMocks.toM4a.mock.calls[0][0] as {
+      channels: number;
+      cover: string;
+      metadata: string[];
+      sampleRate: number;
+      target: string;
+    };
+    expect(options.channels).toBe(1);
+    expect(options.sampleRate).toBe(22050);
+    expect(options.target).toBe(target);
+    expect(options.cover).toContain('cover.jpg');
+    expect(options.metadata).toEqual(
+      expect.arrayContaining([
+        '-metadata',
+        'album=album',
+        '-metadata',
+        'album_artist=site-title',
+        '-metadata',
+        'artist=site-title',
+        '-metadata',
+        'genre=genre',
+        '-metadata',
+        'track=1',
+      ]),
     );
-    expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenNthCalledWith(1, 'http://127.0.0.1:5001/synthesize', {
-      body: JSON.stringify({ text: 'one' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    });
   });
 
-  test('logs error when ffmpeg exits non-zero', async () => {
+  test('logs error when the packaging throws', async () => {
     const consoleMock = spyOn(console, 'error').mockImplementation(() => {});
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    spawnMock.mockReturnValue(ffmpeg(1));
+    const error = new Error('ffmpeg exited with 1');
+    synthesizeMocks.toM4a.mockRejectedValueOnce(error);
+
     await Plugin.generateAudioTrack({
       generator,
       model,
       path,
-      ports,
       siteConfig,
       siteDir,
       target,
@@ -694,40 +384,27 @@ describe(`plugins.${name}.generateAudioTrack`, () => {
     expect(consoleMock).toHaveBeenNthCalledWith(
       1,
       expect.stringMatching(/Failed writing .*\.m4a:/),
-      expect.objectContaining({ message: 'ffmpeg error' }),
+      error,
     );
-    expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenNthCalledWith(1, 'http://127.0.0.1:5001/synthesize', {
-      body: JSON.stringify({ text: 'one' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    });
-    expect(spawnMock).toHaveBeenCalledTimes(1);
-    expect(spawnMock).toHaveBeenNthCalledWith(1, 'ffmpeg', expect.any(Array));
   });
 
   test('should handle a missing track gracefully using the fallback object', async () => {
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    spawnMock.mockReturnValue(ffmpeg());
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
     await Plugin.generateAudioTrack({
       generator,
       model,
       path: '#lib/path/_ricky_huang.md',
-      ports,
       siteConfig,
       siteDir,
       target,
       tracks,
     });
 
-    expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenNthCalledWith(1, 'http://127.0.0.1:5001/synthesize', {
-      body: JSON.stringify({ text: 'two' }),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    });
-    expect(spawnMock).toHaveBeenCalledTimes(1);
-    expect(spawnMock).toHaveBeenNthCalledWith(1, 'ffmpeg', expect.any(Array));
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(1);
+    const options = synthesizeMocks.toM4a.mock.calls[0][0] as { metadata: string[] };
+    // A missing track keeps the metadata keys present with undefined values.
+    expect(options.metadata).toEqual(expect.arrayContaining(['-metadata', 'album=undefined']));
   });
 });
 
@@ -795,23 +472,15 @@ describe(`plugins.${name}.postBuild`, () => {
 
   test('runs generators and inlineAboveFold concurrently when trailingSlash is true', async () => {
     const ctx = { ...base, siteConfig: { trailingSlash: true } };
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
     globMock.mockResolvedValue([`${ctx.outDir}/file1.html`, `${ctx.outDir}/file2.html`]);
-    let port = 5000;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        port += 1;
-        return piper(port);
-      }
-      return ffmpeg();
-    });
 
     await Plugin.postBuild(ctx);
 
-    // generateAudio.
+    // generateAudio: one in-process packaging call per stale track, no child process.
     expect(mkdir).toHaveBeenNthCalledWith(1, join(ctx.outDir, 'audio'), { recursive: true });
-    expect(spawnMock.mock.calls).toHaveLength(audio.length + 2);
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(audio.length);
 
     // generatePdf.
     const pdfPool = pools['generate-pdf.ts'];
@@ -837,22 +506,14 @@ describe(`plugins.${name}.postBuild`, () => {
   });
 
   test('skips inlineAboveFold when trailingSlash is false', async () => {
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    let port = 5000;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        port += 1;
-        return piper(port);
-      }
-      return ffmpeg();
-    });
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
 
     await Plugin.postBuild(base);
 
     // generateAudio.
     expect(mkdir).toHaveBeenNthCalledWith(1, join(base.outDir, 'audio'), { recursive: true });
-    expect(spawnMock.mock.calls).toHaveLength(audio.length + 2);
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(audio.length);
 
     // generatePdf.
     const pdfPool = pools['generate-pdf.ts'];
@@ -915,16 +576,9 @@ describe(`plugins.${name}.plugin API (default export)`, () => {
     (loadFreshModule as Mocked<typeof loadFreshModule>).mockResolvedValue(siteConfig);
 
     plugin.extendCli(cli);
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    let port = 5000;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        port += 1;
-        return piper(port);
-      }
-      return ffmpeg();
-    });
+    plugin.extendCli(cli);
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
 
     await actions.action?.('./some/dir', { config: 'myconf.ts', outDir: 'custom-build' });
 
@@ -941,7 +595,7 @@ describe(`plugins.${name}.plugin API (default export)`, () => {
       target: expect.stringContaining('some/dir/custom-build/pdf/ricky-huang.pdf'),
       template: 'book',
     });
-    expect(spawnMock).toHaveBeenCalledTimes(audio.length + 2);
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(audio.length);
   });
 });
 
@@ -954,16 +608,8 @@ describe(`plugins.${name}.plugin API (default export): error handling`, () => {
     (loadFreshModule as Mocked<typeof loadFreshModule>).mockResolvedValue(siteConfig);
     pluginA.extendCli(cliA);
 
-    execSyncMock.mockReturnValueOnce('1.2.3');
-    global.fetch = mock().mockImplementation(successFetch) as unknown as typeof fetch;
-    let port = 5000;
-    spawnMock.mockImplementation((cmd: string) => {
-      if (cmd.endsWith('python')) {
-        port += 1;
-        return piper(port);
-      }
-      return ffmpeg();
-    });
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
 
     await actionsA.action?.(undefined, undefined);
 
@@ -979,8 +625,9 @@ describe(`plugins.${name}.plugin API (default export): error handling`, () => {
       target: expect.stringContaining('build/pdf/ricky-huang.pdf'),
       template: 'book',
     });
-    expect(spawnMock).toHaveBeenCalledTimes(audio.length + 2);
-    spawnMock.mockClear();
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(audio.length);
+    synthesizeMocks.toM4a.mockClear();
+    synthesizeMocks.synthesizeTrack.mockClear();
 
     // Falsy cliSiteDir -> fallback to context.siteDir and default filenames.
     const context = { siteDir: '/fallback/context/site' };
@@ -988,9 +635,6 @@ describe(`plugins.${name}.plugin API (default export): error handling`, () => {
     const actionsB: CliActions = {};
     const cliB = makeCli(actionsB);
     pluginB.extendCli(cliB);
-    // Reset the port.
-    port = 5000;
-
     await actionsB.action?.('', {});
 
     expect(loadFreshModule).toHaveBeenCalledWith(join(context.siteDir, DEFAULT_CONFIG_FILE_NAME));
@@ -1006,6 +650,6 @@ describe(`plugins.${name}.plugin API (default export): error handling`, () => {
       target: expect.stringContaining('build/pdf/ricky-huang.pdf'),
       template: 'book',
     });
-    expect(spawnMock).toHaveBeenCalledTimes(audio.length + 2);
+    expect(synthesizeMocks.toM4a).toHaveBeenCalledTimes(audio.length);
   });
 });

@@ -3,13 +3,10 @@
  * All rights reserved.
  */
 
-import { type ChildProcessWithoutNullStreams, execSync, spawn } from 'node:child_process';
 import { createHash, createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { access, mkdir, stat } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
-import { Readable } from 'node:stream';
-import type { ReadableStream } from 'node:stream/web';
 import { fileURLToPath } from 'node:url';
 import sharpAdapter from '@docusaurus/responsive-loader/sharp';
 import type { DocusaurusConfig, LoadContext, Plugin } from '@docusaurus/types';
@@ -32,18 +29,24 @@ import pdf from '#buddhism/media/pdf/_index';
 import { devDependencies, imports } from '#root/package.json';
 import { fileName, oneLine } from '#root/src/data/common';
 import { MilestoneStream } from './milestone-stream';
+import {
+  closeSynthesizers,
+  generatorString,
+  PCM_CHANNELS,
+  PCM_SAMPLE_RATE,
+  synthesizeTrack,
+  toM4a,
+} from './synthesize';
 
 type AudioDetails = {
   album: string;
   description: string;
   genre: string;
-  port: number;
 };
 
 type AudioMetadata = {
   counters?: Map<string, number>;
   meta?: Map<string, AudioDetails>;
-  ports: Map<string, number>;
   tracks: Map<string, Track>;
 };
 
@@ -118,7 +121,7 @@ export function fileResolve(path: string, siteDir: string): string {
 }
 
 /**
- * Generates port and track metadata from audio entries.
+ * Generates track metadata from audio entries.
  * @returns Audio metadata.
  */
 export function generateAudioMetadata(): AudioMetadata {
@@ -128,9 +131,6 @@ export function generateAudioMetadata(): AudioMetadata {
       accumulator.counters.set(model, next);
       // After counters.set.
       const details = accumulator.meta.get(model) as AudioDetails;
-      if (!accumulator.ports.has(model)) {
-        accumulator.ports.set(model, details.port);
-      }
       accumulator.tracks.set(path, {
         album: details.album,
         description: details.description,
@@ -148,7 +148,6 @@ export function generateAudioMetadata(): AudioMetadata {
             album: 'Mantra Pronunciations',
             description: 'and confident and accurate recitation.',
             genre: 'Mantra',
-            port: 5001,
           },
         ],
         [
@@ -157,11 +156,9 @@ export function generateAudioMetadata(): AudioMetadata {
             album: 'Name Pronunciations',
             description: 'and precise name articulation.',
             genre: 'Speech',
-            port: 5002,
           },
         ],
       ]),
-      ports: new Map<string, number>(),
       tracks: new Map<string, Track>(),
     },
   );
@@ -173,7 +170,6 @@ export function generateAudioMetadata(): AudioMetadata {
  * @param options.generator - The audio generator engine to use.
  * @param options.model - The model identifier used by the generator.
  * @param options.path - The source file path.
- * @param options.ports - Ports map.
  * @param options.siteConfig - The site configuration.
  * @param options.siteDir - Absolute path to the site directory.
  * @param options.target - Path to the target file.
@@ -183,7 +179,6 @@ export async function generateAudioTrack({
   generator,
   model,
   path,
-  ports,
   siteConfig,
   siteDir,
   target,
@@ -195,17 +190,9 @@ export async function generateAudioTrack({
   const titleLower = transliteration?.title?.toLowerCase();
   const utteranceText = transliteration?.utterance || utterance(body(transliteration));
   // After utteranceText assignment.
-  const response = await fetch(`http://127.0.0.1:${ports.get(model)}/synthesize`, {
-    body: JSON.stringify({ text: utteranceText }),
-    headers: { 'Content-Type': 'application/json' },
-    method: 'POST',
-  });
-  if (!response.ok || !response.body) {
-    console.error(
-      `\x1b[31mFailed writing ${target}: Piper responded with ${response.status}\x1b[0m`,
-    );
-    return;
-  }
+  // Language identifier.
+  const prefix = model.split('_')[0].toLowerCase();
+  const voice = fileResolve(`#root/models/${prefix}/${model}.onnx`, siteDir);
   const { album, description, genre, track } = tracks.get(path) ?? {};
   const date = new Date();
   const stamp = createHash(algorithm)
@@ -239,43 +226,18 @@ export async function generateAudioTrack({
     `track=${track}`,
   ];
   // After metadata assignment.
-  const ffmpeg = spawn('ffmpeg', [
-    '-hide_banner',
-    '-i',
-    '-',
-    '-f',
-    'image2',
-    '-i',
-    fileResolve('#root/cover.jpg', siteDir),
-    '-loglevel',
-    'quiet',
-    '-map',
-    '0:a',
-    '-map',
-    '1',
-    '-disposition:v',
-    'attached_pic',
-    ...metadata,
-    '-b:a',
-    '128k',
-    '-c:a',
-    'aac',
-    '-c:v',
-    'mjpeg',
-    '-y',
-    target,
-  ]);
-  await new Promise<void>((settle, reject) => {
-    ffmpeg.on('close', (code) => {
-      if (code === 0) {
-        settle();
-      } else {
-        reject(new Error(`ffmpeg exited with ${code}`));
-      }
+  try {
+    await toM4a({
+      channels: PCM_CHANNELS,
+      chunks: await synthesizeTrack(voice, utteranceText),
+      cover: fileResolve('#root/cover.jpg', siteDir),
+      metadata,
+      sampleRate: PCM_SAMPLE_RATE,
+      target,
     });
-    ffmpeg.on('error', (ex) => reject(new Error('ffmpeg error', ex)));
-    Readable.fromWeb(response.body as unknown as ReadableStream).pipe(ffmpeg.stdin);
-  }).catch((ex) => console.error(`\x1b[31mFailed writing ${target}:\x1b[0m`, ex));
+  } catch (ex) {
+    console.error(`\x1b[31mFailed writing ${target}:\x1b[0m`, ex);
+  }
 }
 
 /**
@@ -345,60 +307,6 @@ export async function inlineAboveFold(outDir: string, bars: MultiBar): Promise<v
     '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m';
   bars.update();
   bar.stop();
-}
-
-/**
- * Start a Piper HTTP server for a given model.
- * @param siteDir - Absolute path to the site directory.
- * @param model - Piper model filename (e.g. 'en_US-amy-medium').
- * @param port - Port to run the server on.
- * @returns Resolves once the server is ready.
- */
-export async function piperServer(
-  siteDir: string,
-  model: string,
-  port: number,
-): Promise<ChildProcessWithoutNullStreams> {
-  // Language identifier.
-  const prefix = model.split('_')[0].toLowerCase();
-  const server = spawn(`${process.env.HOME}/.venv/default/bin/python`, [
-    '-m',
-    'piper.http_server',
-    `--data-dir=${fileResolve(`#root/models/${prefix}/`, siteDir)}`,
-    '--model',
-    model,
-    '--port',
-    String(port),
-  ]);
-  await new Promise<void>((resolve, reject) => {
-    const datas: string[] = [];
-    const onClose = (code: number | null) => {
-      cleanup();
-      reject(new Error(`Piper exited with ${code}: ${datas.join('').trim()}`));
-    };
-    const onData = (data: Buffer) => {
-      const dataStr = data.toString();
-      if (dataStr.includes(`Running on http://127.0.0.1:${port}`)) {
-        cleanup();
-        resolve();
-      }
-      datas.push(dataStr);
-    };
-    const onError = (ex: Error) => {
-      cleanup();
-      reject(new Error(`Piper encountered an error: ${ex.message}`));
-    };
-    // After onClose, onData, and onError assignments.
-    const cleanup = () => {
-      server.off('close', onClose);
-      server.stderr.off('data', onData);
-      server.off('error', onError);
-    };
-    server.on('close', onClose);
-    server.stderr.on('data', onData);
-    server.on('error', onError);
-  });
-  return server;
 }
 
 /**
@@ -513,18 +421,6 @@ export async function generateAudio(
   { outDir, siteConfig, siteDir }: LoadContext,
   bars: MultiBar,
 ): Promise<void> {
-  const generator = `piper:${execSync(
-    // Python is whitespace-sensitive; newlines/indent must stay exact.
-    `${process.env.HOME}/.venv/default/bin/python -c "from importlib.metadata import version;v=''\ntry: v=version('piper-tts')\nexcept: pass\nprint(v)"`,
-    { encoding: 'utf8' },
-  )?.trim()}`;
-
-  if (generator === 'piper:') {
-    // biome-ignore lint/security/noSecrets: -
-    console.error('\x1B[31mPiper not found - activate the correct venv.\x1B[0m');
-    return;
-  }
-
   const bar = bars.create(
     1,
     0,
@@ -533,7 +429,7 @@ export async function generateAudio(
     { format: '{color}● {task} {bar}\x1B[0m ({percentage}%) \x1B[2m{value}/{total}\x1B[0m' },
   );
   bars.update();
-  const { ports, tracks } = generateAudioMetadata();
+  const { tracks } = generateAudioMetadata();
   bar.increment();
   bars.update();
   bar.setTotal(audio.length);
@@ -544,10 +440,9 @@ export async function generateAudio(
 
   // Ensure the folder exist.
   const audioDir = join(outDir, 'audio');
+  const generator = generatorString(devDependencies);
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   await mkdir(audioDir, { recursive: true });
-  const servers = new Map<string, Promise<ChildProcessWithoutNullStreams>>();
-
   try {
     await concurrent(
       audio,
@@ -556,18 +451,10 @@ export async function generateAudio(
           batch.map(async ([model, path]) => {
             const target = join(audioDir, `${fileName(path)}.m4a`);
             if (await stale({ data: path, model, siteDir, target })) {
-              if (!servers.has(model)) {
-                servers.set(model, piperServer(siteDir, model, ports.get(model) as number));
-              }
-              await servers.get(model)?.catch((ex: Error) => {
-                servers.delete(model);
-                console.error(`\x1b[31mFailed writing ${target}: ${ex.message}\x1b[0m`);
-              });
               await generateAudioTrack({
                 generator,
                 model,
                 path,
-                ports,
                 siteConfig,
                 siteDir,
                 target,
@@ -582,16 +469,7 @@ export async function generateAudio(
       5,
     );
   } finally {
-    await Promise.all(
-      Array.from(servers.values(), async (server) => {
-        try {
-          (await server)?.kill('SIGTERM');
-        } catch {
-          // Ignore failures.
-        }
-      }),
-    );
-    servers.clear();
+    await closeSynthesizers();
   }
   (bar as any).options.format =
     // biome-ignore lint/security/noSecrets: -

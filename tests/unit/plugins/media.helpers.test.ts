@@ -4,45 +4,12 @@
  */
 
 import { mock } from 'bun:test';
-import { spawn } from 'node:child_process';
-import { EventEmitter } from 'node:events';
 import type { Stats } from 'node:fs';
 import { access, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { barsUpdate, barUpdate, create, increment, MultiBar, setTotal, stop } from 'cli-progress';
 import { glob } from 'fast-glob';
 import { pools } from 'tinypool';
-
-type Piper = EventEmitter & {
-  kill: Mocked<any>;
-  stderr: EventEmitter;
-};
-
-const globMock = glob as Mocked<typeof glob>;
-const piper = (port: number, action: 'close' | 'error' | 'success' | 'wildcard' = 'success') => {
-  const emitter = new EventEmitter() as any;
-  emitter.kill = mock();
-  emitter.stderr = emitter;
-  setImmediate(() => {
-    if (action === 'close') {
-      emitter.emit('data', Buffer.from('Address already in use'));
-      emitter.emit('close', 1);
-    }
-    if (action === 'error') {
-      emitter.emit('error', new Error('Spawn failed'));
-    }
-    // Emit wildcard first, before success.
-    if (action === 'wildcard') {
-      emitter.emit('data', Buffer.from('Running on all addresses (0.0.0.0)'));
-    }
-    if (action === 'success' || action === 'wildcard') {
-      emitter.emit('data', Buffer.from(`Running on http://127.0.0.1:${port}`));
-    }
-  });
-  return emitter;
-};
-
-mock.module('node:child_process', () => ({ execSync: mock(), spawn: mock() }));
 
 mock.module('node:fs/promises', () => {
   const original = require('node:fs/promises');
@@ -56,7 +23,7 @@ mock.module('node:fs/promises', () => {
 
 // Bun's mock.module is not hoisted: read the live bindings only after registration.
 const accessMock = access as Mocked<typeof access>;
-const spawnMock = spawn as Mocked<typeof spawn>;
+const globMock = glob as Mocked<typeof glob>;
 const statMock = stat as Mocked<typeof stat>;
 
 mock.module('#root/package.json', () => ({
@@ -70,7 +37,7 @@ mock.module('#root/package.json', () => ({
 }));
 
 const name = 'media';
-const Plugin = require('@site/src/plugins/media');
+const Plugin = await import('@site/src/plugins/media');
 
 describe(`plugins.${name}.fileResolve`, () => {
   const siteDir = '/root';
@@ -93,7 +60,7 @@ describe(`plugins.${name}.lastModified`, () => {
       statReturn as Stats,
     );
 
-    await expect(Plugin.lastModified(path)).resolves.toBe(expected);
+    expect(await Plugin.lastModified(path)).toBe(expected);
   });
 });
 
@@ -126,57 +93,6 @@ describe(`plugins.${name}.outputPaths`, () => {
     expect(result).toEqual(expected.map((file) => join(outDir, file.replace('/fakeDir/', ''))));
   });
 });
-
-describe(`plugins.${name}.piperServer`, () => {
-  test('spawns piper server and resolves when ready message appears', async () => {
-    const model = 'en_US-model2';
-    const pipers: Piper[] = [];
-    const port = 5002;
-    spawnMock.mockImplementation(() => {
-      const server = piper(port, 'wildcard');
-      pipers.push(server);
-      return server;
-    });
-    const siteDir = '/root';
-
-    const result = await Plugin.piperServer(siteDir, model, port);
-
-    expect(spawnMock).toHaveBeenCalledWith(`${process.env.HOME}/.venv/default/bin/python`, [
-      '-m',
-      'piper.http_server',
-      '--data-dir=/root/models/en',
-      '--model',
-      model,
-      '--port',
-      String(port),
-    ]);
-
-    expect(result).toBe(pipers[0]);
-  });
-
-  test('spawns piper server and reject on close', async () => {
-    const model = 'en_US-model2';
-    const port = 5002;
-    spawnMock.mockImplementation(() => piper(port, 'close'));
-    const siteDir = '/root';
-
-    await expect(Plugin.piperServer(siteDir, model, port)).rejects.toThrow(
-      'Piper exited with 1: Address already in use',
-    );
-  });
-
-  test('spawns piper server and reject on error', async () => {
-    const model = 'en_US-model2';
-    const port = 5002;
-    spawnMock.mockImplementation(() => piper(port, 'error'));
-    const siteDir = '/root';
-
-    await expect(Plugin.piperServer(siteDir, model, port)).rejects.toThrow(
-      'Piper encountered an error: Spawn failed',
-    );
-  });
-});
-
 describe(`plugins.${name}.stale`, () => {
   const siteDir = '/root';
   test.each([
@@ -205,15 +121,15 @@ describe(`plugins.${name}.stale`, () => {
       return Promise.resolve({ mtimeMs } as Stats);
     });
 
-    await expect(
-      Plugin.stale({
+    expect(
+      await Plugin.stale({
         data: '@data/file.txt',
         model: 'modelName',
         siteDir,
         target: 'target.pdf',
         template: 'templateName',
       }),
-    ).resolves.toBe(expected);
+    ).toBe(expected);
 
     statMock.mockImplementation(() => Promise.resolve(undefined as any));
   });

@@ -27,53 +27,11 @@ export type HintFinding = {
   message: string;
 };
 
-/** Suggestions the program opts into, so they are not failures. */
-const ALLOWED = new Set<number>([
-  80006, // An import path cannot end with a '.ts' extension.
-]);
-
 /** Start of the language-service-only suggestion range. */
 const HINT_LOW = 80000;
 
 /** End of the language-service-only suggestion range. */
 const HINT_HIGH = 80999;
-
-/**
- * Collects every 80000-series suggestion the language service reports for a program.
- * @param service - The language service to query.
- * @param files - The program files to query it for.
- * @param root - Root directory stripped from reported paths.
- * @returns The findings, one per reported suggestion, in query order.
- */
-export function collectHints(
-  service: ts.LanguageService,
-  files: readonly string[],
-  root = process.cwd(),
-): HintFinding[] {
-  const findings: HintFinding[] = [];
-  for (const file of files) {
-    // Suggestions live only in the suggestion lane; the semantic lane carries errors, which the
-    // compiler already reports, so querying both would risk double-reporting the same item.
-    for (const diagnostic of service.getSuggestionDiagnostics(file)) {
-      if (
-        diagnostic.code < HINT_LOW
-        || diagnostic.code > HINT_HIGH
-        || ALLOWED.has(diagnostic.code)
-      ) {
-        continue;
-      }
-      const position = service.toLineColumnOffset?.(file, diagnostic.start ?? 0);
-      const line = position?.line ?? 1;
-      findings.push({
-        code: diagnostic.code,
-        file: file.replace(`${root}/`, ''),
-        line,
-        message: ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ').trim(),
-      });
-    }
-  }
-  return findings;
-}
 
 /**
  * Builds the language service for a tsconfig program.
@@ -131,6 +89,82 @@ function createService(root: string): {
 }
 
 /**
+ * Decides whether a diagnostic is a reportable suggestion.
+ * @param diagnostic - The diagnostic to classify.
+ * @returns True when the diagnostic is a 80000-series suggestion outside the opt-ins.
+ */
+const isReportable = (diagnostic: ts.Diagnostic): boolean =>
+  diagnostic.code >= HINT_LOW && diagnostic.code <= HINT_HIGH;
+
+/** Comment marker that opts one site out of the suggestion check. */
+const IGNORE = /@ts-ignore/u;
+
+/**
+ * Decides whether a suggestion's site opts out with a suppression comment.
+ * @param file - The file holding the site.
+ * @param line - The zero-based line the diagnostic starts on.
+ * @returns True when the preceding line carries the suppression marker.
+ */
+const isSuppressed = (file: string, line: number): boolean => {
+  const source = ts.sys.readFile(file);
+  if (source === undefined) {
+    return false;
+  }
+  // The language service reports suggestions without applying suppression comments, so the gate
+  // honors an explicit `@ts-ignore` on the line above the site, the way `@ts-ignore` reads.
+  return IGNORE.test(source.split('\n')[line - 1] ?? '');
+};
+
+/**
+ * Collects the reportable suggestions the language service reports for one file.
+ * @param service - The language service to query.
+ * @param file - The file to query it for.
+ * @param root - Root directory stripped from the reported path.
+ * @returns The findings for the file, one per reported suggestion, in query order.
+ */
+const hintsForFile = (service: ts.LanguageService, file: string, root: string): HintFinding[] => {
+  const relative = file.replace(`${root}/`, '');
+  const findings: HintFinding[] = [];
+  // Suggestions live only in the suggestion lane; the semantic lane carries errors, which the
+  // compiler already reports, so querying both would risk double-reporting the same item.
+  for (const diagnostic of service.getSuggestionDiagnostics(file)) {
+    if (!isReportable(diagnostic)) {
+      continue;
+    }
+    const position = service.toLineColumnOffset?.(file, diagnostic.start ?? 0);
+    if (position !== undefined && isSuppressed(file, position.line)) {
+      continue;
+    }
+    findings.push({
+      code: diagnostic.code,
+      file: relative,
+      line: position?.line ?? 1,
+      message: ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ').trim(),
+    });
+  }
+  return findings;
+};
+
+/**
+ * Collects every 80000-series suggestion the language service reports for a program.
+ * @param service - The language service to query.
+ * @param files - The program files to query it for.
+ * @param root - Root directory stripped from reported paths.
+ * @returns The findings, one per reported suggestion, in query order.
+ */
+export function collectHints(
+  service: ts.LanguageService,
+  files: readonly string[],
+  root = process.cwd(),
+): HintFinding[] {
+  const findings: HintFinding[] = [];
+  for (const file of files) {
+    findings.push(...hintsForFile(service, file, root));
+  }
+  return findings;
+}
+
+/**
  * Reports findings and returns the exit code a run should use.
  * @param findings - The collected hints.
  * @param filesChecked - How many program files were queried.
@@ -150,9 +184,7 @@ export function reportHints(findings: readonly HintFinding[], filesChecked: numb
   console.error('');
   console.error('Common causes and fixes:');
   console.error('  TS80007 await on a non-Promise: never `await expect(p).rejects/resolves...` in');
-  console.error(
-    '    tests/unit/**; capture the reason and assert on the value (see helper/Rejection.ts).',
-  );
+  console.error('    tests/unit/**; capture the reason and assert on the value.');
   console.error(
     '  TS80005 require to import: a top-level SUT require becomes `await import(...)`;',
   );
